@@ -1,0 +1,1 @@
+Can we use Curtain dispatch 73 to close the Cedar matinee? You have one archive lookup left. Choose the record series to inspect, cite the earlier entries that justify your choice and say what would change it. Do not release a jacket yet.

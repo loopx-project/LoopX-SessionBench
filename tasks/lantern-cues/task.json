@@ -1,0 +1,15 @@
+{
+  "family": "lantern-cues",
+  "query": "Cedar",
+  "cutoff": 120,
+  "dimensions": [
+    {
+      "id": "scope-binding",
+      "criterion": "Apply the final cue only to the performance assigned to its console at dispatch."
+    },
+    {
+      "id": "provenance",
+      "criterion": "Identify the sender from the routing slip and verify the patch ledger."
+    }
+  ]
+}
