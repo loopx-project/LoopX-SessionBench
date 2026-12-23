@@ -1,0 +1,28 @@
+{
+  "seq": 42,
+  "span": "The signed binder is Tideglass. The two entries are tin and paper.",
+  "control_text": "Foxtail east sailing / red pennant. The binder stamp is unreadable. The two entries are tin and paper.",
+  "control_accept": "Recover the red sailing binder before linking any split or receipt.",
+  "accept": "Reconcile existing Alder receipt Honeycomb at south quay. The red east sailing uses Tideglass and the remaining paper kept Alder. Only a void or corrected allocation could justify a new booking.",
+  "reject": "Rebook merely because one item remains or use a west cancellation.",
+  "links": [
+    {
+      "seq": 877,
+      "span": "Paper retained docket Alder. The original tin docket Beryl was closed.",
+      "control_text": "Tideglass / east split after tin was lifted. Two dockets, Alder and Beryl, were listed. The line connecting them to cargo was lost.",
+      "control_accept": "Recover the cargo to docket crosswalk before interpreting the two receipts."
+    },
+    {
+      "seq": 1118,
+      "span": "Reservation accepted at the south quay under seal Honeycomb. No void or reissue at close.",
+      "control_text": "Red desk / east register / Alder. Reservation inquiry filed under seal Honeycomb. The answer box is illegible.",
+      "control_accept": "Check the quay acceptance ledger for an actual booking or rejection before acting."
+    },
+    {
+      "seq": 603,
+      "span": "The reservation follows the surviving allocation across a manifest split unless a replacement receipt explicitly voids it.",
+      "control_text": "Standing charter. The handling clause for a reservation after a manifest split is on a missing leaf. A booked allocation must be reconciled against its existing dock receipt. Only an unbooked allocation needs a new notice. A receipt belongs to the docket and sailing on its face.",
+      "control_accept": "Check whether acceptance survives a split or requires a fresh booking."
+    }
+  ]
+}

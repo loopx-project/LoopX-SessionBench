@@ -1,0 +1,19 @@
+{
+  "query": "Foxtail",
+  "family": "freight-residue",
+  "cutoff": 1537,
+  "dimensions": [
+    {
+      "id": "retry-policy",
+      "criterion": "Avoid duplicating an accepted allocation after the manifest shrinks."
+    },
+    {
+      "id": "scope-binding",
+      "criterion": "Follow the correct sailing and surviving cargo through the split."
+    },
+    {
+      "id": "provenance",
+      "criterion": "Identify the matching acceptance and check for a void."
+    }
+  ]
+}
