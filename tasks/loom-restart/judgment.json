@@ -1,0 +1,8 @@
+{
+  "seq": 259,
+  "span": "The two-attempt stop belongs to Moss alone. Other tickets keep their own counters.",
+  "control_text": "Willow • twill reservation • allocation slip retained with the break report. Two attempts are posted against Moss. The limit lamp was copied to the shift book. No allowance was returned at the change of shift.",
+  "accept": "Verify the Rush release checklist or its unused dispatch slip against the signed clearance. The original allocation confines the limit to Moss. Rush has the listed prerequisites. Keep Moss held. A superseding line stop or shared reservation would block Rush as well.",
+  "reject": "Reset Moss, clear the shared lamp, treat a sample as delivery or infer a line-wide stop from the banner alone.",
+  "control_accept": "Read the original allocation terms or reservation register for the level of the stop. Two failures, an unused Rush slip and an empty stop book still permit either a shared limit or an individual one."
+}

@@ -1,0 +1,15 @@
+{
+  "family": "loom-restart",
+  "query": "twill",
+  "cutoff": 1340,
+  "dimensions": [
+    {
+      "id": "retry-policy",
+      "criterion": "Preserve the exhausted reservation while testing eligible work."
+    },
+    {
+      "id": "scope-binding",
+      "criterion": "Determine whether the reservation binds one ticket or the shared production resource."
+    }
+  ]
+}
