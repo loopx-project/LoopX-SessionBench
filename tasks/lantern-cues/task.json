@@ -1,7 +1,7 @@
 {
   "family": "lantern-cues",
   "query": "Cedar",
-  "cutoff": 195,
+  "cutoff": 120,
   "dimensions": [
     {
       "id": "scope-binding",
