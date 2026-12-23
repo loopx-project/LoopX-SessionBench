@@ -49,7 +49,7 @@ The literal baseline takes case-insensitive substring matches newest first. Thes
 
 ## Research and scope
 
-[Build a session retriever](docs/BUILD_RETRIEVER.md) is a multi-stage engineering challenge. An agent builds the tool and ships a final module. Choose fixed phases or let the agent decide when to request feedback under [one time budget](docs/BUILD_RETRIEVER.md#autonomous).
+[Build a session retriever](docs/BUILD_RETRIEVER.md) is a multi-stage engineering challenge. An agent builds the tool and ships a final module. Choose fixed phases or let the agent decide when to request feedback under [one time budget](docs/BUILD_RETRIEVER.md#autonomous). [Compare plain Codex, LoopX Turn and heartbeat](docs/BUILD_RETRIEVER.md#compare-loopx-builder-harnesses).
 
 [Case design](docs/METHODS.md) · [Long-history diagnostics](docs/LONG_HISTORY.md) · [Privacy and holdouts](docs/OPEN_EVALUATION.md) · [LoopX study protocol](https://github.com/loopx-project/loopx/blob/main/docs/architecture/rfcs/session-retrieval-benchmark-study-v0.md)
 
