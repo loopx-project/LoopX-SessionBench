@@ -1,0 +1,19 @@
+{
+  "query": "Daybreak",
+  "family": "current-cup",
+  "cutoff": 1561,
+  "dimensions": [
+    {
+      "id": "experiment-validity",
+      "criterion": "Compare discrete gain under the common incremental budget."
+    },
+    {
+      "id": "scope-binding",
+      "criterion": "Choose the official draw and course."
+    },
+    {
+      "id": "provenance",
+      "criterion": "Use certified starting points and official finish records."
+    }
+  ]
+}

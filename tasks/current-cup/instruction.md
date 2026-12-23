@@ -1,0 +1,1 @@
+Who leads the Daybreak open silver fin trial at equal effort after qualification? Apply the cup rule, show both starting readings, the shared budget, chosen samples and gains. Cite decisive sequence IDs. Give one audit check and a finding that would reverse the result.

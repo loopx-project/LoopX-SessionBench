@@ -1,0 +1,34 @@
+{
+  "seq": 113,
+  "span": "Pair Cobalt and Tern on the outer course.",
+  "control_text": "Daybreak open / silver fin / certified draw. Two boats will use the outer course. The draw card has lost its name strip.",
+  "control_accept": "Recover the open silver draw before selecting any boat ledgers.",
+  "accept": "Audit Cobalt as leader by one. Meter increments 60 and 85 give a budget of 60. Cobalt goes from 140/62 to 200/83 for 21. Tern goes from 90/40 to 148/60 for 20. Check the next Tern sample at 151. A correction to 150 would make its 68 points count and reverse the lead.",
+  "reject": "Use final gains of 21 and 32, interpolate, or include the sample one unit over budget.",
+  "links": [
+    {
+      "seq": 493,
+      "span": "Cobalt first qualified at meter 140 on 62 points. Tern first qualified at meter 90 on 40 points.",
+      "control_text": "Outer course / certified fix register. Cobalt and Tern both qualified before the final sweep. Meter seals passed. Starting readings are missing.",
+      "control_accept": "Retrieve both certified starting meter and point readings. Final totals cannot reconstruct the shared effort."
+    },
+    {
+      "seq": 737,
+      "span": "118 gave 49, 148 gave 60, 151 gave 68 and the finish at 175 gave 72. No other samples.",
+      "control_text": "Outer course official log / Tern / meter and point pairs after qualification. Four entries survived including a finish at 175 for 72 points. Intermediate values were washed away.",
+      "control_accept": "Retrieve the last Tern sample within the shared increment. Its final gain alone cannot be used."
+    },
+    {
+      "seq": 1103,
+      "span": "162 gave 70, 180 gave 76 and the finish at 200 gave 83. No other samples.",
+      "control_text": "Outer course official log / Cobalt / meter and point pairs after qualification. Three readings are on file. The finish meter and points were hidden by a folded binding.",
+      "control_accept": "Recover the Cobalt finish to set the common budget and calculate its gain."
+    },
+    {
+      "seq": 919,
+      "span": "For each boat use the last logged sample within that common increment. No interpolation.",
+      "control_text": "Cup rule. Start each boat at its own first certified fix. Subtract its meter and points at that fix. Compare point gains at the smaller of the two final meter increments. The instruction for handling samples that fall between budget ticks is missing. All meters are cumulative.",
+      "control_accept": "Recover the sampling convention before selecting a boundary sample. Interpolation could change the result."
+    }
+  ]
+}
