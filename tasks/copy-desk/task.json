@@ -1,0 +1,15 @@
+{
+  "family": "copy-desk",
+  "query": "river supplement",
+  "cutoff": 127,
+  "dimensions": [
+    {
+      "id": "supersession",
+      "criterion": "Distinguish an enacted amendment from a proposal and apply the governing order."
+    },
+    {
+      "id": "scope-binding",
+      "criterion": "Match the issue and date while excluding other editions and reprints."
+    }
+  ]
+}

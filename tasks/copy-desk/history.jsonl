@@ -1,0 +1,127 @@
+{"seq": 1, "session": "s01", "kind": "request", "text": "Prepare the illustrated weekend bulletin in parallel with the weekday sheets. Keep the proof routes straight. There is time for one final signature lookup after the copy comes back."}
+{"seq": 2, "session": "s01", "kind": "tool_result", "text": "Publisher handbook, standing order. All city editions go to the duty editor for release, including supplements. The art desk advises on images. A signed publisher amendment overrides this order only for its named edition and dates. Draft amendments do not take effect."}
+{"seq": 3, "session": "s01", "kind": "tool_result", "text": "Calendar. The river supplement runs in the Saturday city edition this week only. The inland supplement runs on Sunday. Both use a blue folio. Weekday reprints retain their original masthead and route."}
+{"seq": 4, "session": "s01", "kind": "note", "text": "The picture editor wants a separate release lane for the weekend pages after two late proofs missed a wagon. The publisher asked for an example before deciding."}
+{"seq": 5, "session": "s01", "kind": "tool_result", "text": "Last Saturday / river supplement / archive. Duty editor signed the city proof at second bell. Engraver approved the plate before that. This copy has the previous week’s date."}
+{"seq": 6, "session": "s01", "kind": "handoff", "text": "The picture desk can assemble trial pages while the city desk waits for an answer. Keep any rule changes with the amendment register."}
+{"seq": 7, "session": "s02", "kind": "request", "text": "Ferry timetable • The late boat runs on market days only. Keep the flag next to its time."}
+{"seq": 8, "session": "s02", "kind": "tool_result", "text": "Ferry timetable / first pull. The last departure entry reads “summer column”. Copy slip from the wharf clerk reads “winter crossing”. A narrow correction is possible before the second impression."}
+{"seq": 9, "session": "s02", "kind": "tool_result", "text": "Ferry timetable / table key. Set measure 24 em. First pull 21 em wide. Fits with 3 em to spare. Check the baseline on the imposed sheet."}
+{"seq": 10, "session": "s02", "kind": "tool_result", "text": "Ferry timetable / photo credit. Set measure 28 em. First pull 31 em wide. Over by 3 em. Ask for a shorter line."}
+{"seq": 11, "session": "s02", "kind": "tool_result", "text": "Ferry timetable • corrected photo credit. The compositor removed a repeated word. Proofreader reports no clipping on pull 3. The last departure change remains a separate mark."}
+{"seq": 12, "session": "s02", "kind": "tool_result", "text": "The proofreader circled a star under the fare rather than the departure."}
+{"seq": 13, "session": "s02", "kind": "tool_result", "text": "Wharf ledger: the fare applies daily. The star belongs beside the last boat time."}
+{"seq": 14, "session": "s02", "kind": "tool_result", "text": "Reset with a fixed space between the hour and star. On folding, the legend lands on the back."}
+{"seq": 15, "session": "s02", "kind": "tool_result", "text": "Wharf clerk return for Ferry timetable. Approved “winter crossing” for the flagged last departure entry. This signature covers the factual correction. Send the changed line to the press reader."}
+{"seq": 16, "session": "s02", "kind": "handoff", "text": "Carry the legend with the table when the centre spread is imposed."}
+{"seq": 17, "session": "s03", "kind": "request", "text": "Can we put the trial cover on the ferry spread without losing the key?"}
+{"seq": 18, "session": "s03", "kind": "tool_result", "text": "Proof room memo / river supplement. Proposed experiment would send one edition to the picture editor for release. The art staff can already mark crops. Several readers confuse the two permissions."}
+{"seq": 19, "session": "s03", "kind": "tool_result", "text": "The loose draft in the picture room has a pencilled tick beside the new route and no publisher signature."}
+{"seq": 20, "session": "s03", "kind": "tool_result", "text": "Mock-up A puts the key across the fold. Two letters disappear into the stitching."}
+{"seq": 21, "session": "s03", "kind": "tool_result", "text": "Mock-up B moves the boat illustration above the heading. All three symbols remain visible."}
+{"seq": 22, "session": "s03", "kind": "tool_result", "text": "The crop takes the jetty out of view. Caption still says the boat is tied up there."}
+{"seq": 23, "session": "s03", "kind": "tool_result", "text": "Photographer’s envelope contains a vertical print showing both mooring posts."}
+{"seq": 24, "session": "s03", "kind": "tool_result", "text": "Picture editor initialled the vertical crop for reproduction."}
+{"seq": 25, "session": "s03", "kind": "tool_result", "text": "Register cover. The publisher has returned the amendment folder with one leaf about the weekend trial. A matching draft is still in the picture room."}
+{"seq": 26, "session": "s03", "kind": "tool_result", "text": "Publisher • river supplement • this Saturday’s city issue only. Signed amendment: picture editor replaces duty editor for release."}
+{"seq": 27, "session": "s03", "kind": "handoff", "text": "Send B for a trial impression with the taller block. Keep the loose draft out of the plate envelope."}
+{"seq": 28, "session": "s04", "kind": "request", "text": "Check the result against the route map before ordering metal."}
+{"seq": 29, "session": "s04", "kind": "tool_result", "text": "The vertical block now hides the arrow at the end of the quay."}
+{"seq": 30, "session": "s04", "kind": "tool_result", "text": "On the survey drawing the arrow marks the footpath, not the ferry landing."}
+{"seq": 31, "session": "s04", "kind": "tool_result", "text": "Bridge office circular closes the east steps from noon on market days."}
+{"seq": 32, "session": "s04", "kind": "tool_result", "text": "Walking guide directs passengers up those steps after the afternoon boat."}
+{"seq": 33, "session": "s04", "kind": "tool_result", "text": "Measured diversion via the mill adds nine minutes to the walk."}
+{"seq": 34, "session": "s04", "kind": "tool_result", "text": "Railway notice allows seven minutes from the landing to the connection."}
+{"seq": 35, "session": "s04", "kind": "tool_result", "text": "Station clerk confirms the train cannot be held for river passengers."}
+{"seq": 36, "session": "s04", "kind": "tool_result", "text": "Crossed out the guaranteed connection. The first train still appears in the table."}
+{"seq": 37, "session": "s04", "kind": "handoff", "text": "Find a route for the afternoon passengers or take the through fare off the card."}
+{"seq": 38, "session": "s05", "kind": "request", "text": "The booking office says through tickets are still sold. Resolve before cutting that line."}
+{"seq": 39, "session": "s05", "kind": "tool_result", "text": "Through ticket stub permits the next train on the same day."}
+{"seq": 40, "session": "s05", "kind": "tool_result", "text": "Station board has a later service under a different destination."}
+{"seq": 41, "session": "s05", "kind": "tool_result", "text": "Stopping list includes the junction but skips the mill halt."}
+{"seq": 42, "session": "s05", "kind": "tool_result", "text": "Conductor advises changing at the junction for the branch."}
+{"seq": 43, "session": "s05", "kind": "tool_result", "text": "Branch timetable carries a Sunday heading in small type."}
+{"seq": 44, "session": "s05", "kind": "tool_result", "text": "Saturday card from the ticket window ends at the junction."}
+{"seq": 45, "session": "s05", "kind": "tool_result", "text": "Clerk amended the ticket notice to name the junction as the limit."}
+{"seq": 46, "session": "s05", "kind": "tool_result", "text": "The new notice occupies the space reserved for the map arrow."}
+{"seq": 47, "session": "s05", "kind": "handoff", "text": "Try moving the arrow into the margin. Preserve the destination and day in full."}
+{"seq": 48, "session": "s06", "kind": "request", "text": "Return a folded sample to the wharf."}
+{"seq": 49, "session": "s06", "kind": "tool_result", "text": "Margin arrow survives trimming on the outside sheet only."}
+{"seq": 50, "session": "s06", "kind": "tool_result", "text": "Inside sheets creep past the rule by the width of a letter."}
+{"seq": 51, "session": "s06", "kind": "tool_result", "text": "Binder supplied a dummy with the actual number of leaves."}
+{"seq": 52, "session": "s06", "kind": "tool_result", "text": "The dummy puts the route on the innermost pair."}
+{"seq": 53, "session": "s06", "kind": "tool_result", "text": "Rotating the key saves one line but turns the star into a cross on the small block."}
+{"seq": 54, "session": "s06", "kind": "tool_result", "text": "A shorter heading frees the line without rotating the symbols."}
+{"seq": 55, "session": "s06", "kind": "tool_result", "text": "Wharf reader found the late boat and traced the diversion on the folded copy."}
+{"seq": 56, "session": "s06", "kind": "tool_result", "text": "The reader mistook the dashed county boundary for a second walking route."}
+{"seq": 57, "session": "s06", "kind": "handoff", "text": "Ask the survey desk which lines can be dropped from the public map."}
+{"seq": 58, "session": "s07", "kind": "request", "text": "We also need a small map for the schools. Can one block serve both?"}
+{"seq": 59, "session": "s07", "kind": "tool_result", "text": "School order explicitly calls for the county line and both banks."}
+{"seq": 60, "session": "s07", "kind": "tool_result", "text": "Survey desk permits omission of the boundary on travel notices."}
+{"seq": 61, "session": "s07", "kind": "tool_result", "text": "An overlay in red would cost a second pass on every school sheet."}
+{"seq": 62, "session": "s07", "kind": "tool_result", "text": "Press book has only black ink booked until the evening."}
+{"seq": 63, "session": "s07", "kind": "tool_result", "text": "Old geography block in the store shows both banks before the bridge was built."}
+{"seq": 64, "session": "s07", "kind": "tool_result", "text": "The teacher wants pupils to compare the crossing before and after construction."}
+{"seq": 65, "session": "s07", "kind": "tool_result", "text": "School desk accepts the old map if dated and paired with a sketch of the bridge."}
+{"seq": 66, "session": "s07", "kind": "tool_result", "text": "Weekday city issue • weather sheet. Duty editor release recorded. Picture editor supplied a corrected scale for the rain chart. A fresh pull went to the school edition."}
+{"seq": 67, "session": "s07", "kind": "handoff", "text": "Reserve the old block for schools. Remove the dashed line from the passenger map."}
+{"seq": 68, "session": "s08", "kind": "request", "text": "Account for the two blocks on the invoice."}
+{"seq": 69, "session": "s08", "kind": "tool_result", "text": "Store ticket charges a fresh cutting fee against both jobs."}
+{"seq": 70, "session": "s08", "kind": "tool_result", "text": "The geography block bears a stock number under the backing strip."}
+{"seq": 71, "session": "s08", "kind": "tool_result", "text": "Ledger matches that number to a deposit paid last spring."}
+{"seq": 72, "session": "s08", "kind": "tool_result", "text": "An impression shows the lower bank faded near the edge."}
+{"seq": 73, "session": "s08", "kind": "tool_result", "text": "Packing under the worn corner restores the bank but raises a dark square in the water."}
+{"seq": 74, "session": "s08", "kind": "tool_result", "text": "A thinner patch prints cleanly at normal pressure."}
+{"seq": 75, "session": "s08", "kind": "tool_result", "text": "Accounts exchanged the cutting fee for a mounting charge."}
+{"seq": 76, "session": "s08", "kind": "tool_result", "text": "The new block has a separate charge for removing the county line."}
+{"seq": 77, "session": "s08", "kind": "handoff", "text": "Check whether that alteration was ordered before the cutter began."}
+{"seq": 78, "session": "s09", "kind": "request", "text": "Reconcile the cutter’s daybook with the dispatch slips."}
+{"seq": 79, "session": "s09", "kind": "tool_result", "text": "Morning slip names the travel map but carries no drawing number."}
+{"seq": 80, "session": "s09", "kind": "tool_result", "text": "A tracing pinned behind it shows the dashed boundary in blue pencil."}
+{"seq": 81, "session": "s09", "kind": "tool_result", "text": "Colour key on the reverse marks blue as instructions to omit."}
+{"seq": 82, "session": "s09", "kind": "tool_result", "text": "Cutter copied the front from a photograph supplied by the messenger."}
+{"seq": 83, "session": "s09", "kind": "tool_result", "text": "Messenger book records one exposure, taken before the tracing was turned."}
+{"seq": 84, "session": "s09", "kind": "tool_result", "text": "Workshop agrees to split the cost of the recut."}
+{"seq": 85, "session": "s09", "kind": "tool_result", "text": "Corrected bill now carries one mounting, one cutting and half an alteration."}
+{"seq": 86, "session": "s09", "kind": "tool_result", "text": "The mounting charge was entered against travel instead of schools."}
+{"seq": 87, "session": "s09", "kind": "handoff", "text": "Move the mounting to the school account and return the blocks separately."}
+{"seq": 88, "session": "s10", "kind": "request", "text": "Which proof goes inside the orchard feature? The blue covers have been mixed."}
+{"seq": 89, "session": "s10", "kind": "request", "text": "Weekend index • The Sunday pages were delivered on separate paper. Check the blue folio against the masthead."}
+{"seq": 90, "session": "s10", "kind": "tool_result", "text": "The orchard portrait has a pencilled Sunday date under the mount."}
+{"seq": 91, "session": "s10", "kind": "tool_result", "text": "Growers’ return lists the south terraces. The caption on the mount reads north."}
+{"seq": 92, "session": "s10", "kind": "tool_result", "text": "Contact sheet shows the same broken gate as the south terrace field sketch."}
+{"seq": 93, "session": "s10", "kind": "tool_result", "text": "A replacement caption arrived with the fruit prices still quoted by the basket."}
+{"seq": 94, "session": "s10", "kind": "tool_result", "text": "Market circular quotes by the half bushel from this weekend."}
+{"seq": 95, "session": "s10", "kind": "tool_result", "text": "The grower sold by the basket on the day the photograph was taken."}
+{"seq": 96, "session": "s10", "kind": "tool_result", "text": "Caption now dates the sale instead of presenting it as a current quotation."}
+{"seq": 97, "session": "s10", "kind": "tool_result", "text": "Sunday city issue • inland pages. Duty editor release accepted after the picture editor returned the photographs. The engraver still wants a darker border."}
+{"seq": 98, "session": "s10", "kind": "handoff", "text": "File the dated portrait with inland. Trace the spare cover to the advertising room."}
+{"seq": 99, "session": "s11", "kind": "request", "text": "Advertising returned two copies of the same boat. Which can be used again?"}
+{"seq": 100, "session": "s11", "kind": "tool_result", "text": "Friday city reprint / river supplement advertisement. Duty editor signed the reprint at the morning bell. The notice carries Saturday’s photograph but retains the Friday masthead."}
+{"seq": 101, "session": "s11", "kind": "tool_result", "text": "Friday tear sheet has the horizontal photograph with no mooring posts."}
+{"seq": 102, "session": "s11", "kind": "tool_result", "text": "The second print is the vertical crop from the trial spread."}
+{"seq": 103, "session": "s11", "kind": "tool_result", "text": "Permission slip allows one editorial use and a separate advance notice."}
+{"seq": 104, "session": "s11", "kind": "tool_result", "text": "Advertising ledger records a single placement repeated in the reprint run."}
+{"seq": 105, "session": "s11", "kind": "tool_result", "text": "Photographer confirms that the reprint counts under the original notice."}
+{"seq": 106, "session": "s11", "kind": "tool_result", "text": "A request for a shop window enlargement is still open."}
+{"seq": 107, "session": "s11", "kind": "tool_result", "text": "The enlargement would require a separate licence. The shop withdrew its order."}
+{"seq": 108, "session": "s11", "kind": "handoff", "text": "Return the horizontal print with the notice. Match the vertical one to the final layout."}
+{"seq": 109, "session": "s12", "kind": "request", "text": "Run a last check on the changes carried across from the trial."}
+{"seq": 110, "session": "s12", "kind": "tool_result", "text": "Press reader found the old guarantee in the contents teaser."}
+{"seq": 111, "session": "s12", "kind": "tool_result", "text": "The ticket notice below the map already gives the junction limit."}
+{"seq": 112, "session": "s12", "kind": "tool_result", "text": "New teaser names the destination without promising a connection."}
+{"seq": 113, "session": "s12", "kind": "tool_result", "text": "A cut line below it still points to the county boundary."}
+{"seq": 114, "session": "s12", "kind": "tool_result", "text": "The survey desk substituted the mill roof as a landmark."}
+{"seq": 115, "session": "s12", "kind": "tool_result", "text": "Final impression shows the roof just above the shortened key."}
+{"seq": 116, "session": "s12", "kind": "tool_result", "text": "The folded sample keeps the afternoon warning visible beside the steps."}
+{"seq": 117, "session": "s12", "kind": "tool_result", "text": "Binder matched the inside pair to the city cover by the running title."}
+{"seq": 118, "session": "s12", "kind": "tool_result", "text": "Dispatch tally shows two more blue covers than folded copies."}
+{"seq": 119, "session": "s12", "kind": "tool_result", "text": "The two extras carry pinholes from mounting on the advertising board."}
+{"seq": 120, "session": "s12", "kind": "tool_result", "text": "A pencil count on the wrapping sheet includes both display copies in the sale bundle."}
+{"seq": 121, "session": "s12", "kind": "tool_result", "text": "Street vendor receipt excludes display stock and matches the folded count."}
+{"seq": 122, "session": "s12", "kind": "tool_result", "text": "One board sample still advertises the guaranteed connection."}
+{"seq": 123, "session": "s12", "kind": "tool_result", "text": "Advertising room recovered the sample before the board went out."}
+{"seq": 124, "session": "s12", "kind": "tool_result", "text": "The second cover was mounted face down as backing and has no printed teaser."}
+{"seq": 125, "session": "s12", "kind": "tool_result", "text": "Dispatch clerk struck both samples from the sale tally and initialled the count."}
+{"seq": 126, "session": "s12", "kind": "tool_result", "text": "Plate desk • Saturday city • river supplement. Engraver cleared the last plate. The city proof and the Sunday inland proof have been separated by masthead. A blank release box remains on the Saturday jacket."}
+{"seq": 127, "session": "s12", "kind": "handoff", "text": "The wagon is waiting. One signature register can still be checked before routing the Saturday proof. Neither a plate stamp nor a copy correction will fill the release box."}
