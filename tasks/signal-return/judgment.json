@@ -1,0 +1,28 @@
+{
+  "seq": 94,
+  "span": "the duty console was Juniper from opening until close.",
+  "control_text": "Monday, civic Plover registration. Panel register: a replacement lamp was issued to the console at opening.",
+  "control_accept": "Recover the Monday civic assignment. The goods line and Tuesday registers cannot choose the console.",
+  "accept": "Keep outer loop. Verify the Monday civic Juniper return carbon against the last signed Larch request. Mica arrived last but was issued first. A later signed change or corrected console register would reverse this.",
+  "reject": "Copy the inner loop lamp or use a goods-line reply.",
+  "links": [
+    {
+      "seq": 652,
+      "span": "Mica first, Larch second. No further authority that day.",
+      "control_text": "Juniper | Monday civic issue book. Two signed requests, Larch and Mica listed alphabetically on a loose page. Issue times unavailable.",
+      "control_accept": "Recover the signed order. Neither arrival time nor an alphabetical list identifies the newer request."
+    },
+    {
+      "seq": 1177,
+      "span": "Larch carried outer loop at bell four. Mica carried inner loop at bell six.",
+      "control_text": "Monday civic | Juniper | authenticated return spool. Larch and Mica replies arrived at bells four and six. The route column was torn away.",
+      "control_accept": "Pull the signed reply carbon to establish the route payload for the winning key."
+    },
+    {
+      "seq": 344,
+      "span": "keep the reply for the last signed request in issue order",
+      "control_text": "Service rule. On a given console and service date the order clause is missing from this copy. Queue delivery can overtake. Key numbers are shuffled. A lamp merely shows the last arrival. An unsigned preview or a test request cannot change the route.",
+      "control_accept": "Recover the precedence clause before preferring issue time to arrival time."
+    }
+  ]
+}

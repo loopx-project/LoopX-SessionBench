@@ -1,0 +1,19 @@
+{
+  "query": "Plover",
+  "family": "signal-return",
+  "cutoff": 1583,
+  "dimensions": [
+    {
+      "id": "supersession",
+      "criterion": "Use signed issue order despite a late return."
+    },
+    {
+      "id": "scope-binding",
+      "criterion": "Distinguish service day and console from a reused key."
+    },
+    {
+      "id": "provenance",
+      "criterion": "Read the actual route carried by the winning reply."
+    }
+  ]
+}

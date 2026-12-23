@@ -1,0 +1,1 @@
+Which loop should the Plover Monday civic card show? Trace the console, issue order and actual replies. Give the one paper check to make before printing, cite decisive sequence IDs and explain what could reverse your choice.
