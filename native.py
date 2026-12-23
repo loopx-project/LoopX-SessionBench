@@ -190,10 +190,20 @@ def verify(task, submission):
     )
 
 
-def run(task, arm, source, receive, send):
+def run(task, arm, source, receive, send, *, policy=None):
     """One serialized JSON string (a Bash script) per input line, EOF to seal."""
+    if policy and arm != "sess":
+        raise ValueError("a retrieval policy requires sess")
     name = start(task, arm, source)
+    access = ARMS[arm]
+    digest = None
     try:
+        if policy:
+            import workshop
+
+            digest = workshop.install_policy(name, policy)
+            access += "\nAdditional tool: sess-plan 'words' recommends native hits. Use --all after the words to include the remaining hits. Native sess is still available."
+
         brief = (task / "instruction.md").read_text()
         paths = (task / "environment/paths.json").read_text()
         start_time = time.monotonic()
@@ -201,7 +211,7 @@ def run(task, arm, source, receive, send):
             dict(
                 instruction=brief,
                 paths=json.loads(paths),
-                access=ARMS[arm],
+                access=access,
                 budget="40 shell calls in 600s, each 40s and 16000 characters. EOF to finish.",
             )
         )
@@ -252,7 +262,13 @@ def run(task, arm, source, receive, send):
         )
     finally:
         docker("rm", "-f", name)
-    return dict(arm=arm, calls=calls, seconds=duration, **verify(task, submission))
+    return dict(
+        arm=arm,
+        policy=digest,
+        calls=calls,
+        seconds=duration,
+        **verify(task, submission),
+    )
 
 
 if __name__ == "__main__":
@@ -263,6 +279,7 @@ if __name__ == "__main__":
     parser.add_argument("task", type=Path)
     parser.add_argument("arm", choices=ARMS)
     parser.add_argument("--source", type=Path)
+    parser.add_argument("--policy", type=Path)
     opts = parser.parse_args()
 
     def receive():
@@ -275,5 +292,6 @@ if __name__ == "__main__":
         opts.source,
         receive,
         lambda v: print(json.dumps(v), flush=True),
+        policy=opts.policy,
     )
     print(json.dumps(result), file=sys.stderr)

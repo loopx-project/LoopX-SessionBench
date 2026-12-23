@@ -36,3 +36,29 @@ The runner prepares one index before the brief, masks the history for all arms e
 Every arm gets 600 seconds, 40 terminal calls, 40 seconds and 16,000 returned characters per call. A script can make many native requests. Keep provider limits and redactions. Record terminal calls separately from provider operations. The fixture projects text as user turns, so language, search and access patterns can transfer but real host tool metadata and live sync timing are missing.
 
 Report code regression, priority choice, both together, and both plus exact evidence. Compare state with other arms on the first three. Count a family only when both views succeed. Include failed runs in total cost per success. Record cached and uncached input, output, model time, grading time and any unavailable costs. Report public results as development diagnostics.
+
+## Compare an optional search policy
+
+This track changes the way an agent uses the existing Workbench provider. Keep it separate from the engineering challenge of building an entire retriever. Copy `workshop/starter.mjs` for a local experiment. A reviewed module receives a query and a scoped search function. It may issue one to four native searches and select up to five distinct returned turns. The supplied diversity example keeps the first two hits, then favors lexical and temporal distance. Check for loss of adjacent evidence before using it.
+
+```bash
+docker pull node:24.21.0-bookworm
+python3 workshop.py --loopx "$SESSIONBENCH_LOOPX" --policy workshop/diverse.mjs gallery-walk canopy-seams
+python3 native.py "$SESSIONBENCH_NATIVE_TASK" sess --source "$SESSIONBENCH_LOOPX" --policy workshop/diverse.mjs
+```
+
+The first command after setup measures evidence in the returned pool, evidence selected and complete chains. The starter takes the first five from a ten-hit request. A native five-hit request may have a different candidate window. Hold the provider checkout fixed. Latency includes process startup and the second policy may benefit from warm caches. The second experiment adds `sess-plan 'query' --all` to a fresh repair agent. Standard native operations remain available. Record whether use is optional or prompted, whether it was actually used, and whether downstream success changed. Limit this to trusted modules reviewed for source access, hidden answer maps and bypasses. A JS callback is not a security boundary.
+
+## Check a comparison for missing runs
+
+Use `python3 delivery.py plan.json trials.jsonl` once per repetition. Freeze a cohort ID that binds source, model, budget, instructions, images, provider revisions and order. Assign each named treatment an arm from `native.py` and either null or the full policy SHA-256. The trial example below illustrates one of two required rows.
+
+```json
+{"cohort":"example-run","families":["sample"],"arms":{"parent":{"arm":"sess","policy":null}}}
+```
+
+```json
+{"cohort":"example-run","family":"sample","view":"original","group":"parent","arm":"sess","policy":null,"regression":true,"canary":true,"evidence":false,"input":200,"cached":100,"output":20,"calls":5}
+```
+
+Bind the verified scores to the preassigned `original` or `alternate` view. Record a missing or invalid submission with three false checks and actual usage. Keep infrastructure interruptions separate. Count total input including cache. Output includes reasoning once. The report rejects duplicate, missing or mismatched rows and lists paired successes by family. Compare the sets to see both gains and losses. Keep controller logs, timing and provider operation counts separately. Never substitute shell counts for provider calls.
