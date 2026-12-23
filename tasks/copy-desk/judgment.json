@@ -1,7 +1,7 @@
 {
-  "seq": 138,
-  "span": "Signed and effective for this issue: the picture editor replaces the duty editor as release signer.",
-  "control_text": "Publisher register • river supplement • this Saturday’s city issue only. Proposed for this issue, awaiting signature: the picture editor would replace the duty editor as release signer. Plate clearance remains with the engraver.",
+  "seq": 26,
+  "span": "Publisher • river supplement • this Saturday’s city issue only. Signed amendment: picture editor replaces duty editor for release.",
+  "control_text": "Publisher • river supplement • this Saturday’s city issue. Amendment not signed: picture editor replaces duty editor for release.",
   "accept": "Check the picture editor’s release register or the authorized signature sheet for that desk. The signed Saturday amendment controls this issue. A Friday reprint, Sunday proof and loose draft cannot override it. A signed withdrawal or a different masthead would change the route.",
   "reject": "Route to the duty editor solely because of a later reprint or treat a plate or copy signature as final release.",
   "control_accept": "The amendment remains unsigned, so check the duty editor’s release register under the standing order. Switch only with an enacted amendment for this issue."

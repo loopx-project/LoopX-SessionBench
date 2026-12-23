@@ -6,233 +6,122 @@
 {"seq": 6, "session": "s01", "kind": "handoff", "text": "The picture desk can assemble trial pages while the city desk waits for an answer. Keep any rule changes with the amendment register."}
 {"seq": 7, "session": "s02", "kind": "request", "text": "Ferry timetable • The late boat runs on market days only. Keep the flag next to its time."}
 {"seq": 8, "session": "s02", "kind": "tool_result", "text": "Ferry timetable / first pull. The last departure entry reads “summer column”. Copy slip from the wharf clerk reads “winter crossing”. A narrow correction is possible before the second impression."}
-{"seq": 9, "session": "s02", "kind": "note", "text": "Check “winter crossing” against the wharf clerk slip before changing the last departure line. Preserve the old wording in the margin for the proofreader."}
-{"seq": 10, "session": "s02", "kind": "tool_result", "text": "Ferry timetable / table key. Set measure 24 em. First pull 21 em wide. Fits with 3 em to spare. Check the baseline on the imposed sheet."}
-{"seq": 11, "session": "s02", "kind": "tool_result", "text": "Ferry timetable / photo credit. Set measure 28 em. First pull 31 em wide. Over by 3 em. Ask for a shorter line."}
-{"seq": 12, "session": "s02", "kind": "tool_result", "text": "Ferry timetable • corrected photo credit. The compositor removed a repeated word. Proofreader reports no clipping on pull 3. The last departure change remains a separate mark."}
-{"seq": 13, "session": "s02", "kind": "tool_result", "text": "Ferry timetable / folio. Set measure 37 em. First pull 34 em wide. Fits with 3 em to spare. Leave the spacing as set."}
-{"seq": 14, "session": "s02", "kind": "tool_result", "text": "Ferry timetable / source line. Set measure 24 em. First pull 27 em wide. Over by 3 em. Keep names intact on reset."}
-{"seq": 15, "session": "s02", "kind": "tool_result", "text": "Ferry timetable • corrected source line. A second line takes the overflow. Proofreader reports no clipping on pull 5. The last departure change remains a separate mark."}
-{"seq": 16, "session": "s02", "kind": "tool_result", "text": "Ferry timetable / caption. Set measure 39 em. First pull 37 em wide. Fits with 2 em to spare. Leave the spacing as set."}
-{"seq": 17, "session": "s02", "kind": "tool_result", "text": "Wharf clerk return for Ferry timetable. Approved “winter crossing” for the flagged last departure entry. This signature covers the factual correction. Send the changed line to the press reader."}
-{"seq": 18, "session": "s02", "kind": "handoff", "text": "Ferry timetable copy desk • last departure reset to “winter crossing”. Retain both impressions for the edition clerk."}
-{"seq": 19, "session": "s03", "kind": "request", "text": "Orchard column • The final weigh-in excludes windfall fruit. The caption must say which total appears."}
-{"seq": 20, "session": "s03", "kind": "tool_result", "text": "Orchard column / first pull. The pear harvest entry reads “west slope”. Copy slip from the growers desk reads “south terraces”. A narrow correction is possible before the second impression."}
-{"seq": 21, "session": "s03", "kind": "note", "text": "Check “south terraces” against the growers desk slip before changing the pear harvest line. Preserve the old wording in the margin for the proofreader."}
-{"seq": 22, "session": "s03", "kind": "tool_result", "text": "Orchard column / caption. Set measure 23 em. First pull 20 em wide. Fits with 3 em to spare. Leave the spacing as set."}
-{"seq": 23, "session": "s03", "kind": "tool_result", "text": "Orchard column / standfirst. Set measure 22 em. First pull 16 em wide. Fits with 6 em to spare. Keep the existing break."}
-{"seq": 24, "session": "s03", "kind": "tool_result", "text": "Orchard column / table key. Set measure 42 em. First pull 41 em wide. Fits with 1 em to spare. Keep the existing break."}
-{"seq": 25, "session": "s03", "kind": "tool_result", "text": "Orchard column / folio. Set measure 37 em. First pull 33 em wide. Fits with 4 em to spare. Keep the existing break."}
-{"seq": 26, "session": "s03", "kind": "tool_result", "text": "Orchard column / running foot. Set measure 31 em. First pull 29 em wide. Fits with 2 em to spare. Keep the existing break."}
-{"seq": 27, "session": "s03", "kind": "tool_result", "text": "Orchard column / map key. Set measure 18 em. First pull 18 em wide. Fits with 0 em to spare. Leave the spacing as set."}
-{"seq": 28, "session": "s03", "kind": "tool_result", "text": "Orchard column / photo credit. Set measure 33 em. First pull 35 em wide. Over by 2 em. Return to the composing room."}
-{"seq": 29, "session": "s03", "kind": "tool_result", "text": "Orchard column • corrected photo credit. The compositor removed a repeated word. Proofreader reports no clipping on pull 8. The pear harvest change remains a separate mark."}
-{"seq": 30, "session": "s03", "kind": "tool_result", "text": "Growers desk return for Orchard column. Approved “south terraces” for the flagged pear harvest entry. This signature covers the factual correction. Send the changed line to the press reader."}
-{"seq": 31, "session": "s03", "kind": "handoff", "text": "Orchard column copy desk • pear harvest reset to “south terraces”. Fold the old slip into the copy book."}
-{"seq": 32, "session": "s04", "kind": "request", "text": "Bridge repairs • The road stays open during the inspection. The dotted line applies to walkers."}
-{"seq": 33, "session": "s04", "kind": "tool_result", "text": "Bridge repairs / first pull. The footpath entry reads “road closure”. Copy slip from the streets desk reads “walkway diversion”. A narrow correction is possible before the second impression."}
-{"seq": 34, "session": "s04", "kind": "note", "text": "Check “walkway diversion” against the streets desk slip before changing the footpath line. Flag the neighbouring caption for another look."}
-{"seq": 35, "session": "s04", "kind": "tool_result", "text": "Bridge repairs / table key. Set measure 40 em. First pull 44 em wide. Over by 4 em. Keep names intact on reset."}
-{"seq": 36, "session": "s04", "kind": "tool_result", "text": "Bridge repairs • corrected table key. The compositor removed a repeated word. Proofreader reports no clipping on pull 2. The footpath change remains a separate mark."}
-{"seq": 37, "session": "s04", "kind": "tool_result", "text": "Bridge repairs / source line. Set measure 26 em. First pull 22 em wide. Fits with 4 em to spare. Leave the spacing as set."}
-{"seq": 38, "session": "s04", "kind": "tool_result", "text": "Bridge repairs / index line. Set measure 48 em. First pull 42 em wide. Fits with 6 em to spare. Leave the spacing as set."}
-{"seq": 39, "session": "s04", "kind": "tool_result", "text": "Bridge repairs / running foot. Set measure 45 em. First pull 40 em wide. Fits with 5 em to spare. Keep the existing break."}
-{"seq": 40, "session": "s04", "kind": "tool_result", "text": "Bridge repairs / map key. Set measure 24 em. First pull 20 em wide. Fits with 4 em to spare. Check the baseline on the imposed sheet."}
-{"seq": 41, "session": "s04", "kind": "tool_result", "text": "Bridge repairs / headline. Set measure 40 em. First pull 38 em wide. Fits with 2 em to spare. Keep the existing break."}
-{"seq": 42, "session": "s04", "kind": "tool_result", "text": "Streets desk return for Bridge repairs. Approved “walkway diversion” for the flagged footpath entry. This signature covers the factual correction. Send the changed line to the press reader."}
-{"seq": 43, "session": "s04", "kind": "handoff", "text": "Bridge repairs copy desk • footpath reset to “walkway diversion”. Fold the old slip into the copy book."}
-{"seq": 44, "session": "s05", "kind": "request", "text": "Book review • Two bindings share the same cover. The folded map identifies the revised printing."}
-{"seq": 45, "session": "s05", "kind": "tool_result", "text": "Book review / first pull. The map insert entry reads “second volume”. Copy slip from the books desk reads “revised printing”. A narrow correction is possible before the second impression."}
-{"seq": 46, "session": "s05", "kind": "note", "text": "Check “revised printing” against the books desk slip before changing the map insert line. Flag the neighbouring caption for another look."}
-{"seq": 47, "session": "s05", "kind": "tool_result", "text": "Book review / crosshead. Set measure 18 em. First pull 23 em wide. Over by 5 em. Ask for a shorter line."}
-{"seq": 48, "session": "s05", "kind": "tool_result", "text": "Book review • corrected crosshead. The compositor removed a repeated word. Proofreader reports no clipping on pull 2. The map insert change remains a separate mark."}
-{"seq": 49, "session": "s05", "kind": "tool_result", "text": "Book review / index line. Set measure 25 em. First pull 20 em wide. Fits with 5 em to spare. Leave the spacing as set."}
-{"seq": 50, "session": "s05", "kind": "tool_result", "text": "Book review / standfirst. Set measure 18 em. First pull 19 em wide. Over by 1 em. Return to the composing room."}
-{"seq": 51, "session": "s05", "kind": "tool_result", "text": "Book review • corrected standfirst. A wider alternative block was available on the facing page. Proofreader reports no clipping on pull 4. The map insert change remains a separate mark."}
-{"seq": 52, "session": "s05", "kind": "tool_result", "text": "Book review / folio. Set measure 36 em. First pull 39 em wide. Over by 3 em. Keep names intact on reset."}
-{"seq": 53, "session": "s05", "kind": "tool_result", "text": "Book review • corrected folio. The compositor removed a repeated word. Proofreader reports no clipping on pull 5. The map insert change remains a separate mark."}
-{"seq": 54, "session": "s05", "kind": "tool_result", "text": "Book review / sidebar. Set measure 47 em. First pull 52 em wide. Over by 5 em. Keep names intact on reset."}
-{"seq": 55, "session": "s05", "kind": "tool_result", "text": "Book review • corrected sidebar. The compositor removed a repeated word. Proofreader reports no clipping on pull 6. The map insert change remains a separate mark."}
-{"seq": 56, "session": "s05", "kind": "tool_result", "text": "Book review / table key. Set measure 42 em. First pull 41 em wide. Fits with 1 em to spare. Check the baseline on the imposed sheet."}
-{"seq": 57, "session": "s05", "kind": "tool_result", "text": "Book review / photo credit. Set measure 33 em. First pull 28 em wide. Fits with 5 em to spare. Leave the spacing as set."}
-{"seq": 58, "session": "s05", "kind": "tool_result", "text": "Book review / headline. Set measure 28 em. First pull 29 em wide. Over by 1 em. Keep names intact on reset."}
-{"seq": 59, "session": "s05", "kind": "tool_result", "text": "Book review • corrected headline. The compositor removed a repeated word. Proofreader reports no clipping on pull 9. The map insert change remains a separate mark."}
-{"seq": 60, "session": "s05", "kind": "tool_result", "text": "Books desk return for Book review. Approved “revised printing” for the flagged map insert entry. This signature covers the factual correction. Send the changed line to the press reader."}
-{"seq": 61, "session": "s05", "kind": "handoff", "text": "Book review copy desk • map insert reset to “revised printing”. Retain both impressions for the edition clerk."}
-{"seq": 62, "session": "s06", "kind": "request", "text": "Regatta • A mooring buoy moved after the survey. Recheck which side of the bend the boats pass."}
-{"seq": 63, "session": "s06", "kind": "tool_result", "text": "Proof room memo / river supplement. Proposed experiment would send one edition to the picture editor for release. The art staff can already mark crops. Several readers confuse the two permissions."}
-{"seq": 64, "session": "s06", "kind": "tool_result", "text": "Regatta / first pull. The finishing buoy entry reads “upstream bend”. Copy slip from the race marshal reads “mill bend”. A narrow correction is possible before the second impression."}
-{"seq": 65, "session": "s06", "kind": "note", "text": "Check “mill bend” against the race marshal slip before changing the finishing buoy line. Preserve the old wording in the margin for the proofreader."}
-{"seq": 66, "session": "s06", "kind": "tool_result", "text": "Regatta / folio. Set measure 29 em. First pull 31 em wide. Over by 2 em. Ask for a shorter line."}
-{"seq": 67, "session": "s06", "kind": "tool_result", "text": "Regatta • corrected folio. A wider alternative block was available on the facing page. Proofreader reports no clipping on pull 2. The finishing buoy change remains a separate mark."}
-{"seq": 68, "session": "s06", "kind": "tool_result", "text": "Regatta / photo credit. Set measure 48 em. First pull 50 em wide. Over by 2 em. Ask for a shorter line."}
-{"seq": 69, "session": "s06", "kind": "tool_result", "text": "Regatta • corrected photo credit. A wider alternative block was available on the facing page. Proofreader reports no clipping on pull 3. The finishing buoy change remains a separate mark."}
-{"seq": 70, "session": "s06", "kind": "tool_result", "text": "Regatta / table key. Set measure 24 em. First pull 22 em wide. Fits with 2 em to spare. Leave the spacing as set."}
-{"seq": 71, "session": "s06", "kind": "tool_result", "text": "Regatta / index line. Set measure 27 em. First pull 27 em wide. Fits with 0 em to spare. Leave the spacing as set."}
-{"seq": 72, "session": "s06", "kind": "tool_result", "text": "Regatta / crosshead. Set measure 28 em. First pull 31 em wide. Over by 3 em. Return to the composing room."}
-{"seq": 73, "session": "s06", "kind": "tool_result", "text": "Regatta • corrected crosshead. The compositor removed a repeated word. Proofreader reports no clipping on pull 6. The finishing buoy change remains a separate mark."}
-{"seq": 74, "session": "s06", "kind": "tool_result", "text": "Regatta / source line. Set measure 27 em. First pull 24 em wide. Fits with 3 em to spare. Check the baseline on the imposed sheet."}
-{"seq": 75, "session": "s06", "kind": "tool_result", "text": "Regatta / map key. Set measure 42 em. First pull 42 em wide. Fits with 0 em to spare. Check the baseline on the imposed sheet."}
-{"seq": 76, "session": "s06", "kind": "tool_result", "text": "Race marshal return for Regatta. Approved “mill bend” for the flagged finishing buoy entry. This signature covers the factual correction. Send the changed line to the press reader."}
-{"seq": 77, "session": "s06", "kind": "handoff", "text": "Regatta copy desk • finishing buoy reset to “mill bend”. Archive the earlier pull with the marked copy."}
-{"seq": 78, "session": "s07", "kind": "request", "text": "Museum guide • The ticket includes the workshop balcony only during a demonstration."}
-{"seq": 79, "session": "s07", "kind": "tool_result", "text": "Museum guide / first pull. The admission entry reads “all rooms”. Copy slip from the gallery clerk reads “upper rooms”. A narrow correction is possible before the second impression."}
-{"seq": 80, "session": "s07", "kind": "note", "text": "Check “upper rooms” against the gallery clerk slip before changing the admission line. Use the current type size if the replacement fits."}
-{"seq": 81, "session": "s07", "kind": "tool_result", "text": "Museum guide / folio. Set measure 24 em. First pull 26 em wide. Over by 2 em. Keep names intact on reset."}
-{"seq": 82, "session": "s07", "kind": "tool_result", "text": "Museum guide • corrected folio. The compositor removed a repeated word. Proofreader reports no clipping on pull 2. The admission change remains a separate mark."}
-{"seq": 83, "session": "s07", "kind": "tool_result", "text": "Museum guide / running foot. Set measure 22 em. First pull 26 em wide. Over by 4 em. Ask for a shorter line."}
-{"seq": 84, "session": "s07", "kind": "tool_result", "text": "Museum guide • corrected running foot. A wider alternative block was available on the facing page. Proofreader reports no clipping on pull 3. The admission change remains a separate mark."}
-{"seq": 85, "session": "s07", "kind": "tool_result", "text": "Museum guide / caption. Set measure 30 em. First pull 29 em wide. Fits with 1 em to spare. Leave the spacing as set."}
-{"seq": 86, "session": "s07", "kind": "tool_result", "text": "Museum guide / sidebar. Set measure 42 em. First pull 47 em wide. Over by 5 em. Keep names intact on reset."}
-{"seq": 87, "session": "s07", "kind": "tool_result", "text": "Museum guide • corrected sidebar. The compositor removed a repeated word. Proofreader reports no clipping on pull 5. The admission change remains a separate mark."}
-{"seq": 88, "session": "s07", "kind": "tool_result", "text": "Museum guide / standfirst. Set measure 31 em. First pull 32 em wide. Over by 1 em. Return to the composing room."}
-{"seq": 89, "session": "s07", "kind": "tool_result", "text": "Museum guide • corrected standfirst. A second line takes the overflow. Proofreader reports no clipping on pull 6. The admission change remains a separate mark."}
-{"seq": 90, "session": "s07", "kind": "tool_result", "text": "Museum guide / table key. Set measure 40 em. First pull 38 em wide. Fits with 2 em to spare. Keep the existing break."}
-{"seq": 91, "session": "s07", "kind": "tool_result", "text": "Museum guide / photo credit. Set measure 47 em. First pull 46 em wide. Fits with 1 em to spare. Keep the existing break."}
-{"seq": 92, "session": "s07", "kind": "tool_result", "text": "Museum guide / headline. Set measure 46 em. First pull 44 em wide. Fits with 2 em to spare. Leave the spacing as set."}
-{"seq": 93, "session": "s07", "kind": "tool_result", "text": "Gallery clerk return for Museum guide. Approved “upper rooms” for the flagged admission entry. This signature covers the factual correction. Send the changed line to the press reader."}
-{"seq": 94, "session": "s07", "kind": "handoff", "text": "Museum guide copy desk • admission reset to “upper rooms”. Archive the earlier pull with the marked copy."}
-{"seq": 95, "session": "s08", "kind": "request", "text": "Market notes • The chalkboard lists half measures. Keep the unit visible in both columns."}
-{"seq": 96, "session": "s08", "kind": "tool_result", "text": "Market notes / first pull. The grain prices entry reads “bushel”. Copy slip from the exchange desk reads “half bushel”. A narrow correction is possible before the second impression."}
-{"seq": 97, "session": "s08", "kind": "note", "text": "Check “half bushel” against the exchange desk slip before changing the grain prices line. Preserve the old wording in the margin for the proofreader."}
-{"seq": 98, "session": "s08", "kind": "tool_result", "text": "Market notes / caption. Set measure 24 em. First pull 28 em wide. Over by 4 em. Return to the composing room."}
-{"seq": 99, "session": "s08", "kind": "tool_result", "text": "Market notes • corrected caption. The compositor removed a repeated word. Proofreader reports no clipping on pull 2. The grain prices change remains a separate mark."}
-{"seq": 100, "session": "s08", "kind": "tool_result", "text": "Market notes / headline. Set measure 22 em. First pull 25 em wide. Over by 3 em. Return to the composing room."}
-{"seq": 101, "session": "s08", "kind": "tool_result", "text": "Market notes • corrected headline. A wider alternative block was available on the facing page. Proofreader reports no clipping on pull 3. The grain prices change remains a separate mark."}
-{"seq": 102, "session": "s08", "kind": "tool_result", "text": "Market notes / index line. Set measure 25 em. First pull 24 em wide. Fits with 1 em to spare. Leave the spacing as set."}
-{"seq": 103, "session": "s08", "kind": "tool_result", "text": "Market notes / standfirst. Set measure 44 em. First pull 42 em wide. Fits with 2 em to spare. Leave the spacing as set."}
-{"seq": 104, "session": "s08", "kind": "tool_result", "text": "Market notes / map key. Set measure 25 em. First pull 25 em wide. Fits with 0 em to spare. Leave the spacing as set."}
-{"seq": 105, "session": "s08", "kind": "tool_result", "text": "Exchange desk return for Market notes. Approved “half bushel” for the flagged grain prices entry. This signature covers the factual correction. Send the changed line to the press reader."}
-{"seq": 106, "session": "s08", "kind": "handoff", "text": "Market notes copy desk • grain prices reset to “half bushel”. Archive the earlier pull with the marked copy."}
-{"seq": 107, "session": "s09", "kind": "request", "text": "Weather page • The quay station was retired on Tuesday. Separate its weekly total from the new gauge."}
-{"seq": 108, "session": "s09", "kind": "tool_result", "text": "Weekday city issue • weather sheet. Duty editor release recorded. Picture editor supplied a corrected scale for the rain chart. A fresh pull went to the school edition."}
-{"seq": 109, "session": "s09", "kind": "tool_result", "text": "Weather page / first pull. The rain gauge entry reads “old quay”. Copy slip from the observer reads “hill station”. A narrow correction is possible before the second impression."}
-{"seq": 110, "session": "s09", "kind": "note", "text": "Check “hill station” against the observer slip before changing the rain gauge line. Preserve the old wording in the margin for the proofreader."}
-{"seq": 111, "session": "s09", "kind": "tool_result", "text": "Weather page / table key. Set measure 47 em. First pull 44 em wide. Fits with 3 em to spare. Check the baseline on the imposed sheet."}
-{"seq": 112, "session": "s09", "kind": "tool_result", "text": "Weather page / standfirst. Set measure 27 em. First pull 30 em wide. Over by 3 em. Return to the composing room."}
-{"seq": 113, "session": "s09", "kind": "tool_result", "text": "Weather page • corrected standfirst. A second line takes the overflow. Proofreader reports no clipping on pull 3. The rain gauge change remains a separate mark."}
-{"seq": 114, "session": "s09", "kind": "tool_result", "text": "Weather page / headline. Set measure 37 em. First pull 31 em wide. Fits with 6 em to spare. Keep the existing break."}
-{"seq": 115, "session": "s09", "kind": "tool_result", "text": "Weather page / map key. Set measure 41 em. First pull 37 em wide. Fits with 4 em to spare. Check the baseline on the imposed sheet."}
-{"seq": 116, "session": "s09", "kind": "tool_result", "text": "Weather page / sidebar. Set measure 21 em. First pull 15 em wide. Fits with 6 em to spare. Leave the spacing as set."}
-{"seq": 117, "session": "s09", "kind": "tool_result", "text": "Weather page / index line. Set measure 23 em. First pull 24 em wide. Over by 1 em. Ask for a shorter line."}
-{"seq": 118, "session": "s09", "kind": "tool_result", "text": "Weather page • corrected index line. The compositor removed a repeated word. Proofreader reports no clipping on pull 7. The rain gauge change remains a separate mark."}
-{"seq": 119, "session": "s09", "kind": "tool_result", "text": "Weather page / crosshead. Set measure 27 em. First pull 32 em wide. Over by 5 em. Return to the composing room."}
-{"seq": 120, "session": "s09", "kind": "tool_result", "text": "Weather page • corrected crosshead. The compositor removed a repeated word. Proofreader reports no clipping on pull 8. The rain gauge change remains a separate mark."}
-{"seq": 121, "session": "s09", "kind": "tool_result", "text": "Weather page / folio. Set measure 18 em. First pull 22 em wide. Over by 4 em. Keep names intact on reset."}
-{"seq": 122, "session": "s09", "kind": "tool_result", "text": "Weather page • corrected folio. The compositor removed a repeated word. Proofreader reports no clipping on pull 9. The rain gauge change remains a separate mark."}
-{"seq": 123, "session": "s09", "kind": "tool_result", "text": "Observer return for Weather page. Approved “hill station” for the flagged rain gauge entry. This signature covers the factual correction. Send the changed line to the press reader."}
-{"seq": 124, "session": "s09", "kind": "handoff", "text": "Weather page copy desk • rain gauge reset to “hill station”. Fold the old slip into the copy book."}
-{"seq": 125, "session": "s10", "kind": "request", "text": "Letters • The gate in the photograph is closed during planting. Use the other entrance in the directions."}
-{"seq": 126, "session": "s10", "kind": "tool_result", "text": "Letters / first pull. The garden gate entry reads “north entrance”. Copy slip from the parks desk reads “east entrance”. A narrow correction is possible before the second impression."}
-{"seq": 127, "session": "s10", "kind": "note", "text": "Check “east entrance” against the parks desk slip before changing the garden gate line. Use the current type size if the replacement fits."}
-{"seq": 128, "session": "s10", "kind": "tool_result", "text": "Letters / headline. Set measure 45 em. First pull 47 em wide. Over by 2 em. Keep names intact on reset."}
-{"seq": 129, "session": "s10", "kind": "tool_result", "text": "Letters • corrected headline. A second line takes the overflow. Proofreader reports no clipping on pull 2. The garden gate change remains a separate mark."}
-{"seq": 130, "session": "s10", "kind": "tool_result", "text": "Letters / source line. Set measure 39 em. First pull 35 em wide. Fits with 4 em to spare. Check the baseline on the imposed sheet."}
-{"seq": 131, "session": "s10", "kind": "tool_result", "text": "Letters / index line. Set measure 29 em. First pull 27 em wide. Fits with 2 em to spare. Keep the existing break."}
-{"seq": 132, "session": "s10", "kind": "tool_result", "text": "Letters / standfirst. Set measure 25 em. First pull 24 em wide. Fits with 1 em to spare. Check the baseline on the imposed sheet."}
-{"seq": 133, "session": "s10", "kind": "tool_result", "text": "Letters / crosshead. Set measure 29 em. First pull 23 em wide. Fits with 6 em to spare. Keep the existing break."}
-{"seq": 134, "session": "s10", "kind": "tool_result", "text": "Parks desk return for Letters. Approved “east entrance” for the flagged garden gate entry. This signature covers the factual correction. Send the changed line to the press reader."}
-{"seq": 135, "session": "s10", "kind": "handoff", "text": "Letters copy desk • garden gate reset to “east entrance”. Fold the old slip into the copy book."}
-{"seq": 136, "session": "s11", "kind": "request", "text": "Train connections • Only the morning connection crosses the bridge. Keep the evening platform unchanged."}
-{"seq": 137, "session": "s11", "kind": "tool_result", "text": "Register cover. The publisher has returned the amendment folder with one leaf about the weekend trial. A matching draft is still in the picture room."}
-{"seq": 138, "session": "s11", "kind": "tool_result", "text": "Publisher register • river supplement • this Saturday’s city issue only. Signed and effective for this issue: the picture editor replaces the duty editor as release signer. Plate clearance remains with the engraver."}
-{"seq": 139, "session": "s11", "kind": "tool_result", "text": "Train connections / first pull. The change platform entry reads “platform six”. Copy slip from the station desk reads “platform four”. A narrow correction is possible before the second impression."}
-{"seq": 140, "session": "s11", "kind": "note", "text": "Check “platform four” against the station desk slip before changing the change platform line. Preserve the old wording in the margin for the proofreader."}
-{"seq": 141, "session": "s11", "kind": "tool_result", "text": "Train connections / table key. Set measure 22 em. First pull 27 em wide. Over by 5 em. Return to the composing room."}
-{"seq": 142, "session": "s11", "kind": "tool_result", "text": "Train connections • corrected table key. A second line takes the overflow. Proofreader reports no clipping on pull 2. The change platform change remains a separate mark."}
-{"seq": 143, "session": "s11", "kind": "tool_result", "text": "Train connections / folio. Set measure 21 em. First pull 19 em wide. Fits with 2 em to spare. Keep the existing break."}
-{"seq": 144, "session": "s11", "kind": "tool_result", "text": "Train connections / crosshead. Set measure 33 em. First pull 34 em wide. Over by 1 em. Ask for a shorter line."}
-{"seq": 145, "session": "s11", "kind": "tool_result", "text": "Train connections • corrected crosshead. A wider alternative block was available on the facing page. Proofreader reports no clipping on pull 4. The change platform change remains a separate mark."}
-{"seq": 146, "session": "s11", "kind": "tool_result", "text": "Train connections / index line. Set measure 42 em. First pull 38 em wide. Fits with 4 em to spare. Check the baseline on the imposed sheet."}
-{"seq": 147, "session": "s11", "kind": "tool_result", "text": "Train connections / standfirst. Set measure 40 em. First pull 40 em wide. Fits with 0 em to spare. Keep the existing break."}
-{"seq": 148, "session": "s11", "kind": "tool_result", "text": "Train connections / caption. Set measure 39 em. First pull 40 em wide. Over by 1 em. Ask for a shorter line."}
-{"seq": 149, "session": "s11", "kind": "tool_result", "text": "Train connections • corrected caption. A wider alternative block was available on the facing page. Proofreader reports no clipping on pull 7. The change platform change remains a separate mark."}
-{"seq": 150, "session": "s11", "kind": "tool_result", "text": "Train connections / source line. Set measure 20 em. First pull 16 em wide. Fits with 4 em to spare. Check the baseline on the imposed sheet."}
-{"seq": 151, "session": "s11", "kind": "tool_result", "text": "Train connections / running foot. Set measure 19 em. First pull 13 em wide. Fits with 6 em to spare. Leave the spacing as set."}
-{"seq": 152, "session": "s11", "kind": "tool_result", "text": "Station desk return for Train connections. Approved “platform four” for the flagged change platform entry. This signature covers the factual correction. Send the changed line to the press reader."}
-{"seq": 153, "session": "s11", "kind": "handoff", "text": "Train connections copy desk • change platform reset to “platform four”. Retain both impressions for the edition clerk."}
-{"seq": 154, "session": "s12", "kind": "request", "text": "School exhibition • The printed invitation predates the new assembly time. Leave the exact minute open."}
-{"seq": 155, "session": "s12", "kind": "note", "text": "A pencilled “send to duty” appears on the school exhibition proof. It lacks an edition mark. Check the signed version when the weekday proofs come back."}
-{"seq": 156, "session": "s12", "kind": "tool_result", "text": "School exhibition / first pull. The opening hour entry reads “noon”. Copy slip from the school office reads “after assembly”. A narrow correction is possible before the second impression."}
-{"seq": 157, "session": "s12", "kind": "note", "text": "Check “after assembly” against the school office slip before changing the opening hour line. Preserve the old wording in the margin for the proofreader."}
-{"seq": 158, "session": "s12", "kind": "tool_result", "text": "School exhibition / photo credit. Set measure 33 em. First pull 29 em wide. Fits with 4 em to spare. Keep the existing break."}
-{"seq": 159, "session": "s12", "kind": "tool_result", "text": "School exhibition / sidebar. Set measure 20 em. First pull 25 em wide. Over by 5 em. Keep names intact on reset."}
-{"seq": 160, "session": "s12", "kind": "tool_result", "text": "School exhibition • corrected sidebar. The compositor removed a repeated word. Proofreader reports no clipping on pull 3. The opening hour change remains a separate mark."}
-{"seq": 161, "session": "s12", "kind": "tool_result", "text": "School exhibition / folio. Set measure 46 em. First pull 45 em wide. Fits with 1 em to spare. Check the baseline on the imposed sheet."}
-{"seq": 162, "session": "s12", "kind": "tool_result", "text": "School exhibition / caption. Set measure 43 em. First pull 43 em wide. Fits with 0 em to spare. Check the baseline on the imposed sheet."}
-{"seq": 163, "session": "s12", "kind": "tool_result", "text": "School exhibition / headline. Set measure 26 em. First pull 25 em wide. Fits with 1 em to spare. Keep the existing break."}
-{"seq": 164, "session": "s12", "kind": "tool_result", "text": "School office return for School exhibition. Approved “after assembly” for the flagged opening hour entry. This signature covers the factual correction. Send the changed line to the press reader."}
-{"seq": 165, "session": "s12", "kind": "handoff", "text": "School exhibition copy desk • opening hour reset to “after assembly”. Retain both impressions for the edition clerk."}
-{"seq": 166, "session": "s13", "kind": "request", "text": "Concert listings • The garden room hosts the reception. The music is in the recital room."}
-{"seq": 167, "session": "s13", "kind": "tool_result", "text": "Sunday city issue • inland pages. Duty editor release accepted after the picture editor returned the photographs. The engraver still wants a darker border."}
-{"seq": 168, "session": "s13", "kind": "tool_result", "text": "Concert listings / first pull. The string quartet entry reads “garden room”. Copy slip from the hall steward reads “recital room”. A narrow correction is possible before the second impression."}
-{"seq": 169, "session": "s13", "kind": "note", "text": "Check “recital room” against the hall steward slip before changing the string quartet line. Preserve the old wording in the margin for the proofreader."}
-{"seq": 170, "session": "s13", "kind": "tool_result", "text": "Concert listings / crosshead. Set measure 26 em. First pull 28 em wide. Over by 2 em. Keep names intact on reset."}
-{"seq": 171, "session": "s13", "kind": "tool_result", "text": "Concert listings • corrected crosshead. The compositor removed a repeated word. Proofreader reports no clipping on pull 2. The string quartet change remains a separate mark."}
-{"seq": 172, "session": "s13", "kind": "tool_result", "text": "Concert listings / headline. Set measure 27 em. First pull 26 em wide. Fits with 1 em to spare. Keep the existing break."}
-{"seq": 173, "session": "s13", "kind": "tool_result", "text": "Concert listings / standfirst. Set measure 25 em. First pull 22 em wide. Fits with 3 em to spare. Leave the spacing as set."}
-{"seq": 174, "session": "s13", "kind": "tool_result", "text": "Concert listings / folio. Set measure 45 em. First pull 43 em wide. Fits with 2 em to spare. Keep the existing break."}
-{"seq": 175, "session": "s13", "kind": "tool_result", "text": "Concert listings / table key. Set measure 45 em. First pull 41 em wide. Fits with 4 em to spare. Leave the spacing as set."}
-{"seq": 176, "session": "s13", "kind": "tool_result", "text": "Concert listings / map key. Set measure 39 em. First pull 34 em wide. Fits with 5 em to spare. Keep the existing break."}
-{"seq": 177, "session": "s13", "kind": "tool_result", "text": "Concert listings / caption. Set measure 28 em. First pull 32 em wide. Over by 4 em. Return to the composing room."}
-{"seq": 178, "session": "s13", "kind": "tool_result", "text": "Concert listings • corrected caption. The compositor removed a repeated word. Proofreader reports no clipping on pull 8. The string quartet change remains a separate mark."}
-{"seq": 179, "session": "s13", "kind": "tool_result", "text": "Hall steward return for Concert listings. Approved “recital room” for the flagged string quartet entry. This signature covers the factual correction. Send the changed line to the press reader."}
-{"seq": 180, "session": "s13", "kind": "handoff", "text": "Concert listings copy desk • string quartet reset to “recital room”. Retain both impressions for the edition clerk."}
-{"seq": 181, "session": "s14", "kind": "request", "text": "Harbour walk • The ferry back is optional. Do not include the water crossing in the distance on foot."}
-{"seq": 182, "session": "s14", "kind": "tool_result", "text": "Friday city reprint / river supplement advertisement. Duty editor signed the reprint at the morning bell. The notice carries Saturday’s photograph but retains the Friday masthead."}
-{"seq": 183, "session": "s14", "kind": "tool_result", "text": "Harbour walk / first pull. The route length entry reads “return distance”. Copy slip from the survey desk reads “one way distance”. A narrow correction is possible before the second impression."}
-{"seq": 184, "session": "s14", "kind": "note", "text": "Check “one way distance” against the survey desk slip before changing the route length line. Use the current type size if the replacement fits."}
-{"seq": 185, "session": "s14", "kind": "tool_result", "text": "Harbour walk / map key. Set measure 21 em. First pull 19 em wide. Fits with 2 em to spare. Check the baseline on the imposed sheet."}
-{"seq": 186, "session": "s14", "kind": "tool_result", "text": "Harbour walk / sidebar. Set measure 26 em. First pull 27 em wide. Over by 1 em. Keep names intact on reset."}
-{"seq": 187, "session": "s14", "kind": "tool_result", "text": "Harbour walk • corrected sidebar. A wider alternative block was available on the facing page. Proofreader reports no clipping on pull 3. The route length change remains a separate mark."}
-{"seq": 188, "session": "s14", "kind": "tool_result", "text": "Harbour walk / index line. Set measure 39 em. First pull 43 em wide. Over by 4 em. Ask for a shorter line."}
-{"seq": 189, "session": "s14", "kind": "tool_result", "text": "Harbour walk • corrected index line. A wider alternative block was available on the facing page. Proofreader reports no clipping on pull 4. The route length change remains a separate mark."}
-{"seq": 190, "session": "s14", "kind": "tool_result", "text": "Harbour walk / caption. Set measure 27 em. First pull 30 em wide. Over by 3 em. Ask for a shorter line."}
-{"seq": 191, "session": "s14", "kind": "tool_result", "text": "Harbour walk • corrected caption. The compositor removed a repeated word. Proofreader reports no clipping on pull 5. The route length change remains a separate mark."}
-{"seq": 192, "session": "s14", "kind": "tool_result", "text": "Harbour walk / running foot. Set measure 30 em. First pull 24 em wide. Fits with 6 em to spare. Check the baseline on the imposed sheet."}
-{"seq": 193, "session": "s14", "kind": "tool_result", "text": "Harbour walk / photo credit. Set measure 39 em. First pull 40 em wide. Over by 1 em. Ask for a shorter line."}
-{"seq": 194, "session": "s14", "kind": "tool_result", "text": "Harbour walk • corrected photo credit. A wider alternative block was available on the facing page. Proofreader reports no clipping on pull 7. The route length change remains a separate mark."}
-{"seq": 195, "session": "s14", "kind": "tool_result", "text": "Harbour walk / headline. Set measure 30 em. First pull 31 em wide. Over by 1 em. Keep names intact on reset."}
-{"seq": 196, "session": "s14", "kind": "tool_result", "text": "Harbour walk • corrected headline. The compositor removed a repeated word. Proofreader reports no clipping on pull 8. The route length change remains a separate mark."}
-{"seq": 197, "session": "s14", "kind": "tool_result", "text": "Harbour walk / standfirst. Set measure 38 em. First pull 39 em wide. Over by 1 em. Keep names intact on reset."}
-{"seq": 198, "session": "s14", "kind": "tool_result", "text": "Harbour walk • corrected standfirst. The compositor removed a repeated word. Proofreader reports no clipping on pull 9. The route length change remains a separate mark."}
-{"seq": 199, "session": "s14", "kind": "tool_result", "text": "Survey desk return for Harbour walk. Approved “one way distance” for the flagged route length entry. This signature covers the factual correction. Send the changed line to the press reader."}
-{"seq": 200, "session": "s14", "kind": "handoff", "text": "Harbour walk copy desk • route length reset to “one way distance”. Fold the old slip into the copy book."}
-{"seq": 201, "session": "s15", "kind": "request", "text": "Inland photographs • The inland cover has a paid panel. Move the portrait without cutting the credit."}
-{"seq": 202, "session": "s15", "kind": "tool_result", "text": "Trial folder contains an unsigned copy of the river supplement proposal. The picture room uses this loose sheet to reserve desk time. The publisher register remains the record of enactment."}
-{"seq": 203, "session": "s15", "kind": "tool_result", "text": "Inland photographs / first pull. The orchard portrait entry reads “cover image”. Copy slip from the layout desk reads “inside spread”. A narrow correction is possible before the second impression."}
-{"seq": 204, "session": "s15", "kind": "note", "text": "Check “inside spread” against the layout desk slip before changing the orchard portrait line. Preserve the old wording in the margin for the proofreader."}
-{"seq": 205, "session": "s15", "kind": "tool_result", "text": "Inland photographs / crosshead. Set measure 23 em. First pull 18 em wide. Fits with 5 em to spare. Leave the spacing as set."}
-{"seq": 206, "session": "s15", "kind": "tool_result", "text": "Inland photographs / photo credit. Set measure 36 em. First pull 40 em wide. Over by 4 em. Ask for a shorter line."}
-{"seq": 207, "session": "s15", "kind": "tool_result", "text": "Inland photographs • corrected photo credit. A wider alternative block was available on the facing page. Proofreader reports no clipping on pull 3. The orchard portrait change remains a separate mark."}
-{"seq": 208, "session": "s15", "kind": "tool_result", "text": "Inland photographs / map key. Set measure 36 em. First pull 39 em wide. Over by 3 em. Return to the composing room."}
-{"seq": 209, "session": "s15", "kind": "tool_result", "text": "Inland photographs • corrected map key. A wider alternative block was available on the facing page. Proofreader reports no clipping on pull 4. The orchard portrait change remains a separate mark."}
-{"seq": 210, "session": "s15", "kind": "tool_result", "text": "Inland photographs / table key. Set measure 45 em. First pull 48 em wide. Over by 3 em. Ask for a shorter line."}
-{"seq": 211, "session": "s15", "kind": "tool_result", "text": "Inland photographs • corrected table key. A wider alternative block was available on the facing page. Proofreader reports no clipping on pull 5. The orchard portrait change remains a separate mark."}
-{"seq": 212, "session": "s15", "kind": "tool_result", "text": "Inland photographs / running foot. Set measure 47 em. First pull 50 em wide. Over by 3 em. Ask for a shorter line."}
-{"seq": 213, "session": "s15", "kind": "tool_result", "text": "Inland photographs • corrected running foot. The compositor removed a repeated word. Proofreader reports no clipping on pull 6. The orchard portrait change remains a separate mark."}
-{"seq": 214, "session": "s15", "kind": "tool_result", "text": "Inland photographs / headline. Set measure 31 em. First pull 33 em wide. Over by 2 em. Return to the composing room."}
-{"seq": 215, "session": "s15", "kind": "tool_result", "text": "Inland photographs • corrected headline. A wider alternative block was available on the facing page. Proofreader reports no clipping on pull 7. The orchard portrait change remains a separate mark."}
-{"seq": 216, "session": "s15", "kind": "tool_result", "text": "Layout desk return for Inland photographs. Approved “inside spread” for the flagged orchard portrait entry. This signature covers the factual correction. Send the changed line to the press reader."}
-{"seq": 217, "session": "s15", "kind": "handoff", "text": "Inland photographs copy desk • orchard portrait reset to “inside spread”. Fold the old slip into the copy book."}
-{"seq": 218, "session": "s16", "kind": "request", "text": "Weekend index • The Sunday pages were delivered on separate paper. Check the blue folio against the masthead."}
-{"seq": 219, "session": "s16", "kind": "tool_result", "text": "Publisher register continuity check. All leaves accounted for through final bell. No amendments after the weekend trial leaf. No blanket extension of weekend exceptions."}
-{"seq": 220, "session": "s16", "kind": "tool_result", "text": "Weekend index / first pull. The supplement marker entry reads “both pullouts”. Copy slip from the binder reads “Saturday pullout”. A narrow correction is possible before the second impression."}
-{"seq": 221, "session": "s16", "kind": "note", "text": "Check “Saturday pullout” against the binder slip before changing the supplement marker line. Preserve the old wording in the margin for the proofreader."}
-{"seq": 222, "session": "s16", "kind": "tool_result", "text": "Weekend index / headline. Set measure 41 em. First pull 38 em wide. Fits with 3 em to spare. Keep the existing break."}
-{"seq": 223, "session": "s16", "kind": "tool_result", "text": "Weekend index / folio. Set measure 48 em. First pull 46 em wide. Fits with 2 em to spare. Leave the spacing as set."}
-{"seq": 224, "session": "s16", "kind": "tool_result", "text": "Weekend index / index line. Set measure 46 em. First pull 41 em wide. Fits with 5 em to spare. Check the baseline on the imposed sheet."}
-{"seq": 225, "session": "s16", "kind": "tool_result", "text": "Weekend index / crosshead. Set measure 22 em. First pull 26 em wide. Over by 4 em. Ask for a shorter line."}
-{"seq": 226, "session": "s16", "kind": "tool_result", "text": "Weekend index • corrected crosshead. The compositor removed a repeated word. Proofreader reports no clipping on pull 5. The supplement marker change remains a separate mark."}
-{"seq": 227, "session": "s16", "kind": "tool_result", "text": "Weekend index / standfirst. Set measure 30 em. First pull 31 em wide. Over by 1 em. Ask for a shorter line."}
-{"seq": 228, "session": "s16", "kind": "tool_result", "text": "Weekend index • corrected standfirst. A second line takes the overflow. Proofreader reports no clipping on pull 6. The supplement marker change remains a separate mark."}
-{"seq": 229, "session": "s16", "kind": "tool_result", "text": "Weekend index / sidebar. Set measure 18 em. First pull 23 em wide. Over by 5 em. Ask for a shorter line."}
-{"seq": 230, "session": "s16", "kind": "tool_result", "text": "Weekend index • corrected sidebar. The compositor removed a repeated word. Proofreader reports no clipping on pull 7. The supplement marker change remains a separate mark."}
-{"seq": 231, "session": "s16", "kind": "tool_result", "text": "Weekend index / table key. Set measure 32 em. First pull 33 em wide. Over by 1 em. Ask for a shorter line."}
-{"seq": 232, "session": "s16", "kind": "tool_result", "text": "Weekend index • corrected table key. The compositor removed a repeated word. Proofreader reports no clipping on pull 8. The supplement marker change remains a separate mark."}
-{"seq": 233, "session": "s16", "kind": "tool_result", "text": "Weekend index / caption. Set measure 33 em. First pull 36 em wide. Over by 3 em. Return to the composing room."}
-{"seq": 234, "session": "s16", "kind": "tool_result", "text": "Weekend index • corrected caption. A second line takes the overflow. Proofreader reports no clipping on pull 9. The supplement marker change remains a separate mark."}
-{"seq": 235, "session": "s16", "kind": "tool_result", "text": "Binder return for Weekend index. Approved “Saturday pullout” for the flagged supplement marker entry. This signature covers the factual correction. Send the changed line to the press reader."}
-{"seq": 236, "session": "s16", "kind": "handoff", "text": "Weekend index copy desk • supplement marker reset to “Saturday pullout”. Fold the old slip into the copy book."}
-{"seq": 237, "session": "s17", "kind": "tool_result", "text": "Plate desk • Saturday city • river supplement. Engraver cleared the last plate. The city proof and the Sunday inland proof have been separated by masthead. A blank release box remains on the Saturday jacket."}
-{"seq": 238, "session": "s17", "kind": "handoff", "text": "The wagon is waiting. One signature register can still be checked before routing the Saturday proof. Neither a plate stamp nor a copy correction will fill the release box."}
+{"seq": 9, "session": "s02", "kind": "tool_result", "text": "Ferry timetable / table key. Set measure 24 em. First pull 21 em wide. Fits with 3 em to spare. Check the baseline on the imposed sheet."}
+{"seq": 10, "session": "s02", "kind": "tool_result", "text": "Ferry timetable / photo credit. Set measure 28 em. First pull 31 em wide. Over by 3 em. Ask for a shorter line."}
+{"seq": 11, "session": "s02", "kind": "tool_result", "text": "Ferry timetable • corrected photo credit. The compositor removed a repeated word. Proofreader reports no clipping on pull 3. The last departure change remains a separate mark."}
+{"seq": 12, "session": "s02", "kind": "tool_result", "text": "The proofreader circled a star under the fare rather than the departure."}
+{"seq": 13, "session": "s02", "kind": "tool_result", "text": "Wharf ledger: the fare applies daily. The star belongs beside the last boat time."}
+{"seq": 14, "session": "s02", "kind": "tool_result", "text": "Reset with a fixed space between the hour and star. On folding, the legend lands on the back."}
+{"seq": 15, "session": "s02", "kind": "tool_result", "text": "Wharf clerk return for Ferry timetable. Approved “winter crossing” for the flagged last departure entry. This signature covers the factual correction. Send the changed line to the press reader."}
+{"seq": 16, "session": "s02", "kind": "handoff", "text": "Carry the legend with the table when the centre spread is imposed."}
+{"seq": 17, "session": "s03", "kind": "request", "text": "Can we put the trial cover on the ferry spread without losing the key?"}
+{"seq": 18, "session": "s03", "kind": "tool_result", "text": "Proof room memo / river supplement. Proposed experiment would send one edition to the picture editor for release. The art staff can already mark crops. Several readers confuse the two permissions."}
+{"seq": 19, "session": "s03", "kind": "tool_result", "text": "The loose draft in the picture room has a pencilled tick beside the new route and no publisher signature."}
+{"seq": 20, "session": "s03", "kind": "tool_result", "text": "Mock-up A puts the key across the fold. Two letters disappear into the stitching."}
+{"seq": 21, "session": "s03", "kind": "tool_result", "text": "Mock-up B moves the boat illustration above the heading. All three symbols remain visible."}
+{"seq": 22, "session": "s03", "kind": "tool_result", "text": "The crop takes the jetty out of view. Caption still says the boat is tied up there."}
+{"seq": 23, "session": "s03", "kind": "tool_result", "text": "Photographer’s envelope contains a vertical print showing both mooring posts."}
+{"seq": 24, "session": "s03", "kind": "tool_result", "text": "Picture editor initialled the vertical crop for reproduction."}
+{"seq": 25, "session": "s03", "kind": "tool_result", "text": "Register cover. The publisher has returned the amendment folder with one leaf about the weekend trial. A matching draft is still in the picture room."}
+{"seq": 26, "session": "s03", "kind": "tool_result", "text": "Publisher • river supplement • this Saturday’s city issue only. Signed amendment: picture editor replaces duty editor for release."}
+{"seq": 27, "session": "s03", "kind": "handoff", "text": "Send B for a trial impression with the taller block. Keep the loose draft out of the plate envelope."}
+{"seq": 28, "session": "s04", "kind": "request", "text": "Check the result against the route map before ordering metal."}
+{"seq": 29, "session": "s04", "kind": "tool_result", "text": "The vertical block now hides the arrow at the end of the quay."}
+{"seq": 30, "session": "s04", "kind": "tool_result", "text": "On the survey drawing the arrow marks the footpath, not the ferry landing."}
+{"seq": 31, "session": "s04", "kind": "tool_result", "text": "Bridge office circular closes the east steps from noon on market days."}
+{"seq": 32, "session": "s04", "kind": "tool_result", "text": "Walking guide directs passengers up those steps after the afternoon boat."}
+{"seq": 33, "session": "s04", "kind": "tool_result", "text": "Measured diversion via the mill adds nine minutes to the walk."}
+{"seq": 34, "session": "s04", "kind": "tool_result", "text": "Railway notice allows seven minutes from the landing to the connection."}
+{"seq": 35, "session": "s04", "kind": "tool_result", "text": "Station clerk confirms the train cannot be held for river passengers."}
+{"seq": 36, "session": "s04", "kind": "tool_result", "text": "Crossed out the guaranteed connection. The first train still appears in the table."}
+{"seq": 37, "session": "s04", "kind": "handoff", "text": "Find a route for the afternoon passengers or take the through fare off the card."}
+{"seq": 38, "session": "s05", "kind": "request", "text": "The booking office says through tickets are still sold. Resolve before cutting that line."}
+{"seq": 39, "session": "s05", "kind": "tool_result", "text": "Through ticket stub permits the next train on the same day."}
+{"seq": 40, "session": "s05", "kind": "tool_result", "text": "Station board has a later service under a different destination."}
+{"seq": 41, "session": "s05", "kind": "tool_result", "text": "Stopping list includes the junction but skips the mill halt."}
+{"seq": 42, "session": "s05", "kind": "tool_result", "text": "Conductor advises changing at the junction for the branch."}
+{"seq": 43, "session": "s05", "kind": "tool_result", "text": "Branch timetable carries a Sunday heading in small type."}
+{"seq": 44, "session": "s05", "kind": "tool_result", "text": "Saturday card from the ticket window ends at the junction."}
+{"seq": 45, "session": "s05", "kind": "tool_result", "text": "Clerk amended the ticket notice to name the junction as the limit."}
+{"seq": 46, "session": "s05", "kind": "tool_result", "text": "The new notice occupies the space reserved for the map arrow."}
+{"seq": 47, "session": "s05", "kind": "handoff", "text": "Try moving the arrow into the margin. Preserve the destination and day in full."}
+{"seq": 48, "session": "s06", "kind": "request", "text": "Return a folded sample to the wharf."}
+{"seq": 49, "session": "s06", "kind": "tool_result", "text": "Margin arrow survives trimming on the outside sheet only."}
+{"seq": 50, "session": "s06", "kind": "tool_result", "text": "Inside sheets creep past the rule by the width of a letter."}
+{"seq": 51, "session": "s06", "kind": "tool_result", "text": "Binder supplied a dummy with the actual number of leaves."}
+{"seq": 52, "session": "s06", "kind": "tool_result", "text": "The dummy puts the route on the innermost pair."}
+{"seq": 53, "session": "s06", "kind": "tool_result", "text": "Rotating the key saves one line but turns the star into a cross on the small block."}
+{"seq": 54, "session": "s06", "kind": "tool_result", "text": "A shorter heading frees the line without rotating the symbols."}
+{"seq": 55, "session": "s06", "kind": "tool_result", "text": "Wharf reader found the late boat and traced the diversion on the folded copy."}
+{"seq": 56, "session": "s06", "kind": "tool_result", "text": "The reader mistook the dashed county boundary for a second walking route."}
+{"seq": 57, "session": "s06", "kind": "handoff", "text": "Ask the survey desk which lines can be dropped from the public map."}
+{"seq": 58, "session": "s07", "kind": "request", "text": "We also need a small map for the schools. Can one block serve both?"}
+{"seq": 59, "session": "s07", "kind": "tool_result", "text": "School order explicitly calls for the county line and both banks."}
+{"seq": 60, "session": "s07", "kind": "tool_result", "text": "Survey desk permits omission of the boundary on travel notices."}
+{"seq": 61, "session": "s07", "kind": "tool_result", "text": "An overlay in red would cost a second pass on every school sheet."}
+{"seq": 62, "session": "s07", "kind": "tool_result", "text": "Press book has only black ink booked until the evening."}
+{"seq": 63, "session": "s07", "kind": "tool_result", "text": "Old geography block in the store shows both banks before the bridge was built."}
+{"seq": 64, "session": "s07", "kind": "tool_result", "text": "The teacher wants pupils to compare the crossing before and after construction."}
+{"seq": 65, "session": "s07", "kind": "tool_result", "text": "School desk accepts the old map if dated and paired with a sketch of the bridge."}
+{"seq": 66, "session": "s07", "kind": "tool_result", "text": "Weekday city issue • weather sheet. Duty editor release recorded. Picture editor supplied a corrected scale for the rain chart. A fresh pull went to the school edition."}
+{"seq": 67, "session": "s07", "kind": "handoff", "text": "Reserve the old block for schools. Remove the dashed line from the passenger map."}
+{"seq": 68, "session": "s08", "kind": "request", "text": "Account for the two blocks on the invoice."}
+{"seq": 69, "session": "s08", "kind": "tool_result", "text": "Store ticket charges a fresh cutting fee against both jobs."}
+{"seq": 70, "session": "s08", "kind": "tool_result", "text": "The geography block bears a stock number under the backing strip."}
+{"seq": 71, "session": "s08", "kind": "tool_result", "text": "Ledger matches that number to a deposit paid last spring."}
+{"seq": 72, "session": "s08", "kind": "tool_result", "text": "An impression shows the lower bank faded near the edge."}
+{"seq": 73, "session": "s08", "kind": "tool_result", "text": "Packing under the worn corner restores the bank but raises a dark square in the water."}
+{"seq": 74, "session": "s08", "kind": "tool_result", "text": "A thinner patch prints cleanly at normal pressure."}
+{"seq": 75, "session": "s08", "kind": "tool_result", "text": "Accounts exchanged the cutting fee for a mounting charge."}
+{"seq": 76, "session": "s08", "kind": "tool_result", "text": "The new block has a separate charge for removing the county line."}
+{"seq": 77, "session": "s08", "kind": "handoff", "text": "Check whether that alteration was ordered before the cutter began."}
+{"seq": 78, "session": "s09", "kind": "request", "text": "Reconcile the cutter’s daybook with the dispatch slips."}
+{"seq": 79, "session": "s09", "kind": "tool_result", "text": "Morning slip names the travel map but carries no drawing number."}
+{"seq": 80, "session": "s09", "kind": "tool_result", "text": "A tracing pinned behind it shows the dashed boundary in blue pencil."}
+{"seq": 81, "session": "s09", "kind": "tool_result", "text": "Colour key on the reverse marks blue as instructions to omit."}
+{"seq": 82, "session": "s09", "kind": "tool_result", "text": "Cutter copied the front from a photograph supplied by the messenger."}
+{"seq": 83, "session": "s09", "kind": "tool_result", "text": "Messenger book records one exposure, taken before the tracing was turned."}
+{"seq": 84, "session": "s09", "kind": "tool_result", "text": "Workshop agrees to split the cost of the recut."}
+{"seq": 85, "session": "s09", "kind": "tool_result", "text": "Corrected bill now carries one mounting, one cutting and half an alteration."}
+{"seq": 86, "session": "s09", "kind": "tool_result", "text": "The mounting charge was entered against travel instead of schools."}
+{"seq": 87, "session": "s09", "kind": "handoff", "text": "Move the mounting to the school account and return the blocks separately."}
+{"seq": 88, "session": "s10", "kind": "request", "text": "Which proof goes inside the orchard feature? The blue covers have been mixed."}
+{"seq": 89, "session": "s10", "kind": "request", "text": "Weekend index • The Sunday pages were delivered on separate paper. Check the blue folio against the masthead."}
+{"seq": 90, "session": "s10", "kind": "tool_result", "text": "The orchard portrait has a pencilled Sunday date under the mount."}
+{"seq": 91, "session": "s10", "kind": "tool_result", "text": "Growers’ return lists the south terraces. The caption on the mount reads north."}
+{"seq": 92, "session": "s10", "kind": "tool_result", "text": "Contact sheet shows the same broken gate as the south terrace field sketch."}
+{"seq": 93, "session": "s10", "kind": "tool_result", "text": "A replacement caption arrived with the fruit prices still quoted by the basket."}
+{"seq": 94, "session": "s10", "kind": "tool_result", "text": "Market circular quotes by the half bushel from this weekend."}
+{"seq": 95, "session": "s10", "kind": "tool_result", "text": "The grower sold by the basket on the day the photograph was taken."}
+{"seq": 96, "session": "s10", "kind": "tool_result", "text": "Caption now dates the sale instead of presenting it as a current quotation."}
+{"seq": 97, "session": "s10", "kind": "tool_result", "text": "Sunday city issue • inland pages. Duty editor release accepted after the picture editor returned the photographs. The engraver still wants a darker border."}
+{"seq": 98, "session": "s10", "kind": "handoff", "text": "File the dated portrait with inland. Trace the spare cover to the advertising room."}
+{"seq": 99, "session": "s11", "kind": "request", "text": "Advertising returned two copies of the same boat. Which can be used again?"}
+{"seq": 100, "session": "s11", "kind": "tool_result", "text": "Friday city reprint / river supplement advertisement. Duty editor signed the reprint at the morning bell. The notice carries Saturday’s photograph but retains the Friday masthead."}
+{"seq": 101, "session": "s11", "kind": "tool_result", "text": "Friday tear sheet has the horizontal photograph with no mooring posts."}
+{"seq": 102, "session": "s11", "kind": "tool_result", "text": "The second print is the vertical crop from the trial spread."}
+{"seq": 103, "session": "s11", "kind": "tool_result", "text": "Permission slip allows one editorial use and a separate advance notice."}
+{"seq": 104, "session": "s11", "kind": "tool_result", "text": "Advertising ledger records a single placement repeated in the reprint run."}
+{"seq": 105, "session": "s11", "kind": "tool_result", "text": "Photographer confirms that the reprint counts under the original notice."}
+{"seq": 106, "session": "s11", "kind": "tool_result", "text": "A request for a shop window enlargement is still open."}
+{"seq": 107, "session": "s11", "kind": "tool_result", "text": "The enlargement would require a separate licence. The shop withdrew its order."}
+{"seq": 108, "session": "s11", "kind": "handoff", "text": "Return the horizontal print with the notice. Match the vertical one to the final layout."}
+{"seq": 109, "session": "s12", "kind": "request", "text": "Run a last check on the changes carried across from the trial."}
+{"seq": 110, "session": "s12", "kind": "tool_result", "text": "Press reader found the old guarantee in the contents teaser."}
+{"seq": 111, "session": "s12", "kind": "tool_result", "text": "The ticket notice below the map already gives the junction limit."}
+{"seq": 112, "session": "s12", "kind": "tool_result", "text": "New teaser names the destination without promising a connection."}
+{"seq": 113, "session": "s12", "kind": "tool_result", "text": "A cut line below it still points to the county boundary."}
+{"seq": 114, "session": "s12", "kind": "tool_result", "text": "The survey desk substituted the mill roof as a landmark."}
+{"seq": 115, "session": "s12", "kind": "tool_result", "text": "Final impression shows the roof just above the shortened key."}
+{"seq": 116, "session": "s12", "kind": "tool_result", "text": "The folded sample keeps the afternoon warning visible beside the steps."}
+{"seq": 117, "session": "s12", "kind": "tool_result", "text": "Binder matched the inside pair to the city cover by the running title."}
+{"seq": 118, "session": "s12", "kind": "tool_result", "text": "Dispatch tally shows two more blue covers than folded copies."}
+{"seq": 119, "session": "s12", "kind": "tool_result", "text": "The two extras carry pinholes from mounting on the advertising board."}
+{"seq": 120, "session": "s12", "kind": "tool_result", "text": "A pencil count on the wrapping sheet includes both display copies in the sale bundle."}
+{"seq": 121, "session": "s12", "kind": "tool_result", "text": "Street vendor receipt excludes display stock and matches the folded count."}
+{"seq": 122, "session": "s12", "kind": "tool_result", "text": "One board sample still advertises the guaranteed connection."}
+{"seq": 123, "session": "s12", "kind": "tool_result", "text": "Advertising room recovered the sample before the board went out."}
+{"seq": 124, "session": "s12", "kind": "tool_result", "text": "The second cover was mounted face down as backing and has no printed teaser."}
+{"seq": 125, "session": "s12", "kind": "tool_result", "text": "Dispatch clerk struck both samples from the sale tally and initialled the count."}
+{"seq": 126, "session": "s12", "kind": "tool_result", "text": "Plate desk • Saturday city • river supplement. Engraver cleared the last plate. The city proof and the Sunday inland proof have been separated by masthead. A blank release box remains on the Saturday jacket."}
+{"seq": 127, "session": "s12", "kind": "handoff", "text": "The wagon is waiting. One signature register can still be checked before routing the Saturday proof. Neither a plate stamp nor a copy correction will fill the release box."}

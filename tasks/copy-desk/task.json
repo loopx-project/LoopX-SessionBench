@@ -1,7 +1,7 @@
 {
   "family": "copy-desk",
   "query": "river supplement",
-  "cutoff": 238,
+  "cutoff": 127,
   "dimensions": [
     {
       "id": "supersession",
