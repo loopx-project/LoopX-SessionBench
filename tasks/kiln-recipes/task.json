@@ -1,0 +1,15 @@
+{
+  "family": "kiln-recipes",
+  "query": "Ash Blue",
+  "cutoff": 381,
+  "dimensions": [
+    {
+      "id": "provenance",
+      "criterion": "Identify which input actually supplied the Wren curve."
+    },
+    {
+      "id": "experiment-validity",
+      "criterion": "Distinguish an independent booth result from a like-for-like reproduction."
+    }
+  ]
+}
