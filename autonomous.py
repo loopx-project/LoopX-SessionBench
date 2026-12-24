@@ -15,7 +15,7 @@ import build_retriever as build
 CLIENT = Path(__file__).with_name("submit.mjs")
 
 
-def prepare(run, work, seconds, pack=None):
+def prepare(run, work, seconds, pack=None, *, fixed_window=False):
     if type(seconds) is not int or seconds < 1:
         raise ValueError("positive whole seconds required")
     if (
@@ -31,6 +31,20 @@ def prepare(run, work, seconds, pack=None):
     brief = work / "instruction.md"
     intro, rest = brief.read_text().split("1. Run ")
     _, scoring = rest.split("The operator freezes both submissions. ")
+    delivery = (
+        """Run node submit.mjs save to submit a working candidate early. Save again
+whenever you have a better version. Each save replaces the previous candidate
+without grading or ending the trial. Only the last candidate collected before
+the deadline counts. Do not wait for the clock or stop at the first passing
+build. Use the available time for further experiments and validation on unseen
+variations, including long histories. Keep a tested candidate saved while
+exploring. You can restore and save an earlier version. Leave an engineering
+handoff. No final command is needed. Limit retriever.mjs to 64000 bytes."""
+        if fixed_window
+        else """You MUST run node submit.mjs final before time runs out, even after a
+checkpoint. Submit early enough for collection. The first final is binding.
+Submit one nonempty retriever.mjs up to 64000 bytes. Then finish the task."""
+    )
     brief.write_text(
         intro
         + f"""You have {seconds} seconds total, including feedback and validation.
@@ -41,9 +55,7 @@ misses, test short and long histories and leave a concise handoff in NOTES.md.
 Use node submit.mjs status for remaining time. You decide whether and when to
 run node submit.mjs checkpoint ONCE for aggregate feedback on other families.
 You can skip it. Feedback does not restart the clock. Keep snapshots immutable.
-You MUST run node submit.mjs final before time runs out, even after a
-checkpoint. Submit early enough for collection. The first final is binding.
-Submit one nonempty retriever.mjs up to 64000 bytes. Then finish the task.
+{delivery}
 
 """
         + scoring
@@ -69,6 +81,7 @@ class Trial:
         if type(seconds) is not int or seconds < 1:
             raise ValueError("invalid budget")
         self.run, self.work = run, work
+        self.fixed_window = metadata.get("fixed_window", False)
         self.start = time.monotonic()
         self.end = self.start + seconds
         self.events = []
@@ -86,7 +99,13 @@ class Trial:
                 out,
             )
         with (work / "budget.json").open("x") as out:
-            json.dump(dict(deadline=int((time.time() + self.left()) * 1000)), out)
+            json.dump(
+                dict(
+                    deadline=int((time.time() + self.left()) * 1000),
+                    fixedWindow=self.fixed_window,
+                ),
+                out,
+            )
 
     def left(self):
         return max(0, self.end - time.monotonic())
@@ -107,11 +126,28 @@ class Trial:
         self.record(stage, sha256=hashlib.sha256(raw).hexdigest())
         return frozen
 
+    def candidate(self, previous):
+        # Accept only bytes observed on the operator clock. Changes to the
+        # editor buffer, solver clock or file timestamps do not amend a save.
+        raw = snapshot(self.work / "candidate.mjs")
+        if raw is None or not self.left():
+            return previous
+        digest = hashlib.sha256(raw).hexdigest()
+        if previous and previous.name == digest:
+            return previous
+        path = self.run / "candidates" / digest
+        path.parent.mkdir(exist_ok=True)
+        if not path.exists():
+            with path.open("xb") as out:
+                out.write(raw)
+        self.record("candidate", sha256=digest)
+        return path
+
     def collect(self, running, pack=None):
         # Keep accepting final snapshots while checkpoint inference is in flight.
         pending = None
         delivered = False
-        final = None
+        final = candidate = None
         with ThreadPoolExecutor(max_workers=1) as pool:
             while self.left():
                 active = running()
@@ -119,7 +155,11 @@ class Trial:
                     pending = pool.submit(
                         build.submit, self.run, "checkpoint", first, pack
                     )
-                if (final := self.capture("final")) or not active:
+                if self.fixed_window:
+                    candidate = self.candidate(candidate)
+                else:
+                    final = self.capture("final")
+                if final or not active:
                     break
                 if pending and not delivered and pending.done():
                     scores = pending.result()["scores"]["candidate"]
@@ -130,6 +170,10 @@ class Trial:
                         self.record("feedback")
                         delivered = True
                 time.sleep(min(0.1, self.left()))
+            if self.fixed_window and candidate:
+                final = self.run / "final.mjs"
+                os.link(candidate, final)
+                self.record("final", sha256=candidate.name, remaining=self.left())
             if not final:
                 self.record("timeout" if not self.left() else "no_final")
             if pending:

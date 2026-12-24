@@ -118,3 +118,32 @@ class Autonomous(unittest.TestCase):
         self.assertEqual(
             [r["event"] for r in self.trial.events], ["checkpoint", "final"]
         )
+
+    @unittest.skipUnless(shutil.which("node"), "requires Node")
+    def test_replace_until_operator_cutoff(self):
+        work, run = self.work.parent / "w", self.run_dir.parent / "r"
+        with patch.object(build, "cases", return_value=[]):
+            autonomous.prepare(run, work, 30, fixed_window=True)
+        trial = autonomous.Trial(run, work, 30, dict(fixed_window=True))
+        cmd = ["node", "submit.mjs"]
+        self.assertNotIn("submit.mjs final", (work / "instruction.md").read_text())
+        self.assertNotEqual(
+            subprocess.run(cmd + ["final"], cwd=work, capture_output=True).returncode, 0
+        )
+        versions = iter(["one", "two", "late"])
+
+        def running():
+            version = next(versions)
+            (work / "retriever.mjs").write_text(version)
+            subprocess.run(cmd + ["save"], cwd=work, capture_output=True, check=True)
+            if version == "late":
+                trial.end = 0
+            return True
+
+        final = trial.collect(running)
+        self.assertEqual(final.read_text(), "two")
+        self.assertEqual(
+            [r["event"] for r in trial.events], ["candidate", "candidate", "final"]
+        )
+        self.assertEqual(len(list((run / "candidates").iterdir())), 2)
+        self.assertFalse((work / "feedback.json").exists())

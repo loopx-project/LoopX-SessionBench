@@ -154,6 +154,36 @@ class Harness(unittest.TestCase):
                     if "bootstrap" in args:
                         self.assertIn("--no-global-sync", args)
 
+    def test_api_requires_a_scoped_endpoint_and_login(self):
+        from tempfile import TemporaryDirectory
+
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            args = SimpleNamespace(
+                source=root / "loopx",
+                revision="pin",
+                workspace=root / "work",
+                run=root / "run",
+                arm="plain",
+                auth=None,
+                model="example",
+                effort="high",
+            )
+            for url, key in [
+                ("https://example.invalid", ""),
+                ("http://example.invalid", "example"),
+                ("http://127.0.0.1.example.invalid", "example"),
+                ("https://user@example.invalid", "example"),
+            ]:
+                with (
+                    patch.dict(os.environ, OPENAI_BASE_URL=url, OPENAI_API_KEY=key),
+                    patch("shutil.which", return_value="command"),
+                    patch("subprocess.check_output", side_effect=["pin", ""]),
+                ):
+                    with self.assertRaisesRegex(ValueError, "endpoint"):
+                        builder_loopx.execute(args)
+            self.assertFalse(args.run.exists())
+
     def test_exit_zero_without_delivery_and_login_cleanup(self):
         import tempfile
 
@@ -285,7 +315,7 @@ class SharedRunner(unittest.TestCase):
             ("plain", dict(task_entry="loopx-planned")),
             ("turn", dict(context_delivery="on")),
             ("heartbeat", dict(turn_timeout=1100)),
-            ("turn", dict(seconds=5)),
+            ("turn", dict(seconds=0)),
         ]:
             with self.assertRaises(ValueError):
                 self.profile(arm, **kwargs)
@@ -308,6 +338,7 @@ class SharedRunner(unittest.TestCase):
             def plan(*args, **kwargs):
                 child = kwargs["env"]
                 self.assertEqual(child["LOOPX_TASK_STAGE"], "plan")
+                self.assertEqual(float(child["LOOPX_PHASE_DEADLINE_EPOCH"]), 1900)
                 self.assertEqual(child["LOOPX_CODEX_TURN_TIMEOUT_SEC"], "120")
                 self.assertEqual(
                     child["LOOPX_PHASE_DEADLINE_EPOCH"],
@@ -316,12 +347,16 @@ class SharedRunner(unittest.TestCase):
                 self.write_plan(child)
 
             with (
+                patch("time.time", return_value=1000),
                 patch("subprocess.run", side_effect=plan) as run,
                 patch("subprocess.Popen") as start,
             ):
                 builder_loopx.launch(trial, env, self.root, reserve, 120, None)
                 cmd = start.call_args.args[0]
                 self.assertNotIn("LOOPX_TASK_STAGE", env)
+                self.assertEqual(
+                    float(env["LOOPX_PHASE_DEADLINE_EPOCH"]) - reserve, 1900
+                )
                 self.assertEqual(env["LOOPX_CODEX_TURN_TIMEOUT_SEC"], "120")
                 self.assertEqual(run.called, arm != "plain")
                 if arm == "plain":

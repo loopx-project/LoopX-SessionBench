@@ -121,7 +121,11 @@ The local adapter imports `Execution`, `DEFAULT_REPLAN_AFTER_TURNS`,
 [pinned LoopX checkout](https://github.com/loopx-project/loopx/tree/main/benchmark/runtime).
 Use a clean checkout with its Python environment, Node 24 and `npm ci` for
 the pinned OAR dependency. Install Codex CLI, Git and the Docker image above.
-Choose an available model and an external benchmark login.
+Choose an available model and a dedicated benchmark login. For a Responses
+endpoint, replace `--auth "$AUTH_FILE"` with `--api` below. Supply
+`OPENAI_BASE_URL` and `OPENAI_API_KEY` in the operator process only.
+Use HTTPS or a trusted IPv4 loopback adapter with an ephemeral local token.
+The API path uses no login link. Keep the same provider and model across arms.
 Use new directories outside both repositories.
 
 ```bash
@@ -156,16 +160,30 @@ substitution. Each native session must report the requested model and effort
 in its turn contexts. Missing or conflicting evidence keeps the frozen artifact
 out of scoring. This checks the reported route, not the provider's backend.
 
-**Clock.** This challenge sets its own 1,200-second default phase budget.
-Goal bootstrap, planning, scheduler admission, all wakes and feedback share it.
-The solver clock subtracts the runtime cleanup reserve, currently 160 seconds
-for Plain and Turn and zero for heartbeat. Equal phase time can therefore mean
-unequal development time. The optional per-wake cap never resets the phase.
-The first final freezes the artifact. Up to 45 seconds of remaining time
-allow writeback before the operator stops the process. The scheduler checks
-the operator's frozen file before starting another wake. A checkpoint does
-not stop work. Report interrupted writeback separately from a missing final.
-Final grading is offline.
+**Fixed work window.** The five builder arms measure what an engineer can
+deliver under the same wall-time limit. Set `--seconds` once for every arm
+(default 1,200). Bootstrap, planning, scheduler admission, all wakes and
+waiting for feedback consume that budget. The runtime's cleanup reserve sits
+outside it. A per-wake limit never resets the clock.
+
+| Builder command | Operator behavior |
+|---|---|
+| `node submit.mjs status` | Report approximate time left |
+| `node submit.mjs save` | Replace the candidate without scoring it. Keep working. |
+| `node submit.mjs checkpoint` | Request a single aggregate on a separate panel. Keep working. |
+
+This protocol differs from the standalone autonomous trial above. There is
+no `final` command in the builder workspace. At the deadline the operator
+uses the last save it collected in time. An early worker exit ends collection
+for that run. Report unused time. A checkpoint or an unsaved edit cannot
+replace a missing candidate. The last saved version can regress. Never pick
+the highest scoring version after looking at final judgments.
+
+The scheduler checks the frozen file before another wake. The worker can
+take up to 45 seconds for writeback without changing the submission. Record
+interrupted writeback separately. Only grade after collection and model checks.
+For a time curve, predeclare observation times and replay the most recent
+save at each point offline. Count missing saves as missing deliveries.
 
 **Local execution.** This path runs the shared workers and scheduler on a
 disposable POSIX host. It uses workspace-write, disabled web search, stdio and
@@ -187,7 +205,7 @@ planning from execution and count actual wakes. The scheduler can stop after
 one wake. Do not infer replans from the configured threshold. Preserve failures,
 replacements and missing deliveries. A zero exit alone does not imply delivery.
 Report checkpoint and final artifacts on the same final families, wall time
-to submission and worker exit, uncached input, cached input, output and tool
+to each save, freeze and worker exit, uncached input, cached input, output and tool
 calls. The exit event uses the last cumulative counters per native session.
 Missing usage is unknown. Repeat across seeds and fresh panels before drawing
 conclusions about harnesses.

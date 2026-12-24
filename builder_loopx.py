@@ -10,6 +10,7 @@ import shutil
 import subprocess
 import sys
 import time
+from urllib.parse import urlsplit
 
 import autonomous
 import build_retriever as build
@@ -82,8 +83,9 @@ def configure(env, args):
         timeout_seconds=args.turn_timeout,
     )
     reserve = scheduler.phase_work_reserve(execution.mode)
-    if args.seconds <= reserve or (
-        args.turn_timeout is not None and args.seconds <= args.turn_timeout + 150
+    if args.seconds <= 0 or (
+        args.turn_timeout is not None
+        and args.seconds + reserve <= args.turn_timeout + 150
     ):
         raise ValueError("insufficient phase budget for runner cleanup")
     if not execution.uses_loopx and args.replan_after_turns is not None:
@@ -126,7 +128,7 @@ def bootstrap(env, replan):
         "--project",
         ".",
         "--objective",
-        "Build and submit a local session retriever per instruction.md",
+        "Build and improve a session retriever within the work budget per instruction.md",
         "--goal-doc",
         env["LOOPX_TASK_DOC"],
         "--adapter-kind",
@@ -160,7 +162,7 @@ def bootstrap(env, replan):
         "--role",
         "agent",
         "--text",
-        "[P0] Complete instruction.md now. Run node submit.mjs final before the single deadline.",
+        "[P0] Follow instruction.md. Save a candidate early and use the work budget to improve and validate it.",
         "--task-class",
         "advancement_task",
         "--action-kind",
@@ -222,14 +224,9 @@ def launch(trial, env, state, reserve, turn_timeout, log):
 
     work = trial.work
     # One phase, including planning. Show the solver the work cutoff.
-    env["LOOPX_PHASE_DEADLINE_EPOCH"] = str(time.time() + trial.left())
-    if reserve:
-        (work / "budget.json").write_text(
-            json.dumps(
-                dict(deadline=int((time.time() + trial.left() - reserve) * 1000))
-            )
-        )
-    if trial.left() <= reserve:
+    cutoff = time.time() + trial.left()
+    env["LOOPX_PHASE_DEADLINE_EPOCH"] = str(cutoff)
+    if not trial.left():
         raise TimeoutError("budget exhausted during setup")
     if turn_timeout is not None:
         env["LOOPX_CODEX_TURN_TIMEOUT_SEC"] = str(turn_timeout)
@@ -258,7 +255,10 @@ def launch(trial, env, state, reserve, turn_timeout, log):
         ):
             raise RuntimeError("planning did not yield verified, ready Todos")
         trial.record("plan_verified", todos=len(plan["todo_ids"]))
-    timeout = trial.left() - reserve
+    # Only execution subtracts a runner reserve. Keep that allowance
+    # outside the operator's immutable work window for every arm.
+    env["LOOPX_PHASE_DEADLINE_EPOCH"] = str(cutoff + reserve)
+    timeout = trial.left()
     if timeout <= 0:
         raise TimeoutError("budget exhausted before execution")
     if turn_timeout is not None:
@@ -284,7 +284,7 @@ def launch(trial, env, state, reserve, turn_timeout, log):
             final = trial.collect(lambda: proc.poll() is None)
             # Allow the submitting wake to finish its product writeback.
             with suppress(subprocess.TimeoutExpired):
-                proc.wait(timeout=min(45, trial.left()))
+                proc.wait(timeout=45)
         finally:
             if proc.poll() is None:
                 trial.record("controller_stop")
@@ -313,8 +313,28 @@ def execute(args):
     env = settings(args.arm, source, work, state, args.model, args.effort)
     if not env["CODEX_BIN"] or not env["LOOPX_CLI"]:
         raise ValueError("activate LoopX and install Codex")
-    if args.auth.resolve().is_relative_to(work) or not args.auth.is_file():
-        raise ValueError("external Codex login required")
+    if args.auth:
+        if args.auth.resolve().is_relative_to(work) or not args.auth.is_file():
+            raise ValueError("external Codex login required")
+    else:
+        url = os.environ.get("OPENAI_BASE_URL", "")
+        key = os.environ.get("OPENAI_API_KEY")
+        endpoint = urlsplit(url)
+        if (
+            not key
+            or not endpoint.hostname
+            or endpoint.username is not None
+            or endpoint.query
+            or endpoint.fragment
+            or not (
+                endpoint.scheme == "https"
+                or (endpoint.scheme == "http" and endpoint.hostname == "127.0.0.1")
+            )
+        ):
+            raise ValueError(
+                "HTTPS or local IPv4 loopback endpoint and API key required"
+            )
+        env.update(OPENAI_BASE_URL=url, OPENAI_API_KEY=key)
     if args.arm == "turn":
         pin = json.loads((source / "package.json").read_text())["dependencies"][
             "@botiverse/oar"
@@ -333,7 +353,7 @@ def execute(args):
     ).strip()
     sys.path.insert(0, str(source))
     reserve, replan = configure(env, args)
-    autonomous.prepare(run, work, args.seconds)
+    autonomous.prepare(run, work, args.seconds, fixed_window=True)
     home = Path(env["LOOPX_CODEX_HOME"])
     home.mkdir(mode=0o700, parents=True)
     if args.arm != "plain":
@@ -362,7 +382,8 @@ def execute(args):
             LOOPX_EFFECT_RUNTIME_TRANSPORT="stdio",
         )
     auth = home / "auth.json"
-    auth.symlink_to(args.auth.resolve())
+    if args.auth:
+        auth.symlink_to(args.auth.resolve())
     try:
         with (run / "worker.log").open("xb") as log:
             trial = autonomous.Trial(
@@ -371,6 +392,8 @@ def execute(args):
                 args.seconds,
                 dict(
                     arm=args.arm,
+                    fixed_window=True,
+                    api=not args.auth,
                     revision=args.revision,
                     codex=cli_version,
                     model=args.model,
@@ -406,8 +429,15 @@ def execute(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ("run", "workspace", "source", "auth"):
+    for name in ("run", "workspace", "source"):
         parser.add_argument("--" + name, type=Path, required=True)
+    login = parser.add_mutually_exclusive_group(required=True)
+    login.add_argument("--auth", type=Path)
+    login.add_argument(
+        "--api",
+        action="store_true",
+        help="Use OPENAI_BASE_URL and OPENAI_API_KEY for a Responses provider",
+    )
     parser.add_argument("--revision", required=True)
     parser.add_argument("--arm", choices=("plain", "turn", "heartbeat"), required=True)
     parser.add_argument("--task-entry", choices=("loopx-planned", "seeded-todo"))
