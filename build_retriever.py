@@ -79,6 +79,9 @@ def run_module(source, data):
             "--pull=never",
             "--network=none",
             "--read-only",
+            # Match check.mjs and preserve Node file entrypoint semantics.
+            "--tmpfs=/work:rw,nosuid,nodev,noexec,size=128k,mode=1777",
+            "--workdir=/work",
             "--cpus=1",
             "--memory=512m",
             "--pids-limit=48",
@@ -90,7 +93,8 @@ def run_module(source, data):
             "-o",
             "pipefail",
             "-c",
-            'timeout -k 1 5 node --input-type=module -e "$1" 2>/dev/null | head -c 4097',
+            'printf "%s" "$1" > retriever.mjs && '
+            "timeout -k 1 5 node retriever.mjs 2>/dev/null | head -c 4097",
             "evaluate",
             source,
         ],

@@ -84,6 +84,19 @@ class Challenge(unittest.TestCase):
     @unittest.skipUnless(
         os.getenv("SESSIONBENCH_BUILD_TEST"), "requires local Node Docker image"
     )
+    def test_matches_development_file_entrypoint(self):
+        source = """
+import { pathToFileURL } from 'node:url';
+import { readFileSync } from 'node:fs';
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  console.log(JSON.stringify([JSON.parse(readFileSync(0, 'utf8')).seq]));
+}
+"""
+        self.assertEqual(challenge.run_module(source, {"seq": 11}), [11])
+
+    @unittest.skipUnless(
+        os.getenv("SESSIONBENCH_BUILD_TEST"), "requires local Node Docker image"
+    )
     def test_sandbox(self):
         self.assertEqual(challenge.run_module("console.log('[2]')", {}), [2])
         for code in [
