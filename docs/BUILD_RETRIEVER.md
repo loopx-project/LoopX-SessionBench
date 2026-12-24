@@ -162,7 +162,10 @@ The solver clock subtracts the runtime cleanup reserve, currently 160 seconds
 for Plain and Turn and zero for heartbeat. Equal phase time can therefore mean
 unequal development time. The optional per-wake cap never resets the phase.
 The first final freezes the artifact. Up to 45 seconds of remaining time
-allow writeback before the operator stops the process. Final grading is offline.
+allow writeback before the operator stops the process. The scheduler checks
+the operator's frozen file before starting another wake. A checkpoint does
+not stop work. Report interrupted writeback separately from a missing final.
+Final grading is offline.
 
 **Local execution.** This path runs the shared workers and scheduler on a
 disposable POSIX host. It uses workspace-write, disabled web search, stdio and

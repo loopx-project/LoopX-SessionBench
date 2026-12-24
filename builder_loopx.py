@@ -5,6 +5,7 @@ from contextlib import suppress
 import json
 import os
 from pathlib import Path
+import shlex
 import shutil
 import subprocess
 import sys
@@ -270,6 +271,13 @@ def launch(trial, env, state, reserve, turn_timeout, log):
         state_file=str(state / "scheduler.json"),
         host_timeout=timeout,
     )
+    if "--wake-cmd" in command:
+        # Let the submitting wake finish writeback, without starting another
+        # model call after the operator has frozen the final module.
+        wake = command.index("--wake-cmd") + 1
+        stop = int(command[command.index("--wake-stop-exit-code") + 1])
+        sealed = shlex.quote(str(trial.run / "final.mjs"))
+        command[wake] = f"if test -f {sealed}; then exit {stop}; fi; " + command[wake]
     trial.record("execution")
     with subprocess.Popen(command, cwd=work, env=env, stdout=log, stderr=log) as proc:
         try:

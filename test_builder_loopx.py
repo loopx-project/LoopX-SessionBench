@@ -300,7 +300,7 @@ class SharedRunner(unittest.TestCase):
     def test_real_dispatch_and_shared_deadline(self):
         from unittest.mock import Mock
 
-        trial = Mock(work=self.root)
+        trial = Mock(work=self.root, run=self.root)
         trial.left.return_value = 900
         for arm in ("turn", "heartbeat", "plain"):
             env, reserve, _ = self.profile(arm)
@@ -333,10 +333,35 @@ class SharedRunner(unittest.TestCase):
                     )
                     self.assertEqual("--wake-host-failure" in cmd, arm == "heartbeat")
 
+    def test_only_a_sealed_final_stops_new_wakes(self):
+        import subprocess
+        from unittest.mock import Mock
+
+        run = self.root / "operator's run"
+        run.mkdir()
+        trial = Mock(run=run, work=self.root)
+        trial.left.return_value = 900
+        for arm in ("turn", "heartbeat"):
+            env, reserve, _ = self.profile(arm, task_entry="seeded-todo")
+            with (
+                patch("subprocess.Popen") as start,
+                patch.object(sys, "executable", "true"),
+            ):
+                builder_loopx.launch(trial, env, self.root, reserve, None, None)
+            cmd = start.call_args.args[0]
+            wake = ["sh", "-c", cmd[cmd.index("--wake-cmd") + 1]]
+            stop = int(cmd[cmd.index("--wake-stop-exit-code") + 1])
+            (run / "checkpoint.mjs").touch()
+            (self.root / "final.mjs").touch()
+            self.assertEqual(subprocess.run(wake).returncode, 0)
+            (run / "final.mjs").touch()
+            self.assertEqual(subprocess.run(wake).returncode, stop)
+            (run / "final.mjs").unlink()
+
     def test_unverified_or_blocked_plan_stops(self):
         from unittest.mock import Mock
 
-        trial = Mock(work=self.root)
+        trial = Mock(work=self.root, run=self.root)
         trial.left.return_value = 600
         env, reserve, _ = self.profile("turn")
         for status, verified, mismatched in (
