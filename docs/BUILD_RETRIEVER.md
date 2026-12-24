@@ -106,59 +106,85 @@ cohorts separate.
 
 ## Compare LoopX builder harnesses
 
-这里测的是 Agent 用什么框架**开发**检索器。三个实验组交付相同接口的模块，统一在独立容器中评分。另一个问题是成品能否帮助下游 Agent 修复代码，见[工程续做实验](EXECUTION.md)。
+这里评测 Agent 如何开发检索器。固定模型、任务、查分机会和总预算，分别比较 Turn 与 heartbeat，以及同一框架下自主规划和预置任务的差别。成品对[下游工程任务](EXECUTION.md)的帮助需要另测。
 
-| Arm | Shared LoopX benchmark worker | Delivery check |
-|---|---|---|
-| `plain` | Direct Codex execution with the brief | Operator snapshot |
-| `turn` | LoopX governed Turn with a seeded Todo | Turn checks syntax of the submitted file, operator scores behavior |
-| `heartbeat` | LoopX heartbeat prompt, admission and context delivery with the same Todo | Operator snapshot, check the wake receipt for context availability |
+| Run | CLI selection | Initial work | Dispatch |
+|---|---|---|---|
+| Plain | `--arm plain` | Engineering brief | Direct Codex |
+| Turn | `--arm turn` | LoopX planning | Scheduled Turn |
+| Heartbeat | `--arm heartbeat` | LoopX planning | Scheduled heartbeat |
+| Turn without initial planning | `--arm turn --task-entry seeded-todo` | One generic Todo | Scheduled Turn |
+| Heartbeat without initial planning | `--arm heartbeat --task-entry seeded-todo` | One generic Todo | Scheduled heartbeat |
 
-Each run uses **one execution wake** from
-[the shared benchmark runtime](https://github.com/loopx-project/loopx/tree/main/benchmark/runtime).
-It can include many model calls, edits and tests. This isolates the execution
-path. Multi-wake scheduling, initial Todo planning and provider failover are
-outside this comparison. A LoopX process recovery checkpoint is separate
-from a builder requesting a score.
-
-Use a disposable POSIX environment with a trusted LoopX source checkout,
-a Python 3.11+ environment for that revision, its `loopx` on PATH, Codex CLI,
-Git, Node 24 and the pinned Docker image above. In the LoopX checkout run
-`npm ci` for the pinned OAR dependency. Use a separate benchmark login.
-Select a model accepted for systems reasoning. For example, use the same
-reviewed LoopX commit and model in each arm.
+The local adapter imports `Execution`, `DEFAULT_REPLAN_AFTER_TURNS`,
+`phase_work_reserve` and `worker_command` from the
+[pinned LoopX checkout](https://github.com/loopx-project/loopx/tree/main/benchmark/runtime).
+Use a clean checkout with its Python environment, Node 24 and `npm ci` for
+the pinned OAR dependency. Install Codex CLI, Git and the Docker image above.
+Choose an available model and an external benchmark login.
+Use new directories outside both repositories.
 
 ```bash
 export PATH="$LOOPX/.venv/bin:$PATH"
-for arm in plain turn heartbeat; do
-  python builder_loopx.py --arm "$arm" --model "$MODEL" --effort high \
-    --source "$LOOPX" --revision "$PIN" --auth "$AUTH_FILE" \
-    --run "$TRIALS/$arm" --workspace "$SOLVERS/$arm" --seconds 1200
-done
+run_builder() {
+  name=$1
+  shift
+  python builder_loopx.py --source "$LOOPX" --revision "$PIN" \
+    --model "$MODEL" --effort high --auth "$AUTH_FILE" --seconds 1200 \
+    --run "$TRIALS/$name" --workspace "$SOLVERS/$name" "$@"
+}
+run_builder plain --arm plain
+run_builder turn --arm turn
+run_builder heartbeat --arm heartbeat
+run_builder turn-seeded --arm turn --task-entry seeded-todo
+run_builder heartbeat-seeded --arm heartbeat --task-entry seeded-todo
 ```
 
-Use fresh directories outside both repositories. Setup and bootstrap precede
-the clock. Each worker gets a new profile. The two LoopX arms have independent
-registries, Goals and runtimes. Heartbeat uses stdio for the local runtime and
-adds writable roots for decision capture and context hooks. A failed admission
-can exit successfully **without delivering**. Inspect the worker exit, receipts
-and final independently. Keep missed deliveries and infrastructure faults
-in the experiment ledger, including any replacement attempts.
+**Configuration.** Omitted task entry, iteration context and context delivery
+follow the pinned runtime. At the tested revision, Turn and heartbeat use
+`loopx-planned`, resume and a six-effective-Turn replan threshold. Heartbeat
+also uses context delivery. Override with `--task-entry`, `--iteration-context`,
+`--context-delivery`, `--replan-after-turns` or `--turn-timeout`. See `--help`.
+Preseeding skips only initial planning. The product can still replan. Plain
+has no Goal. Read the resolved settings in `started.json` for every trial.
 
-This adapter is for cooperative **public rehearsal only**. Workspace-write
-restricts writes but does not isolate host reads. Its temporary login link,
-source and operator files must be treated as accessible to a local process.
-Keep secrets, private panels and unrelated projects off that machine.
-Use the external isolated protocol for confirmation. Never upload trial roots.
+**Model pin.** Supply the exact native model and effort once. Worker startup
+uses the runtime's ordinary workload default unless you explicitly request
+`--workload-class systems_reasoning` or another workload. Strict studies may
+pass a reviewed `--allow-frontier-model` override on older pins. No automatic
+substitution. Each native session must report the requested model and effort
+in its turn contexts. Missing or conflicting evidence keeps the frozen artifact
+out of scoring. This checks the reported route, not the provider's backend.
 
-A proxy setting in the personal Codex configuration does not automatically
-apply to a clean profile. Check connectivity in a fresh profile before a run.
-If your environment needs a CLI wrapper, place it on PATH identically for all
-arms, include delegation restrictions and record the wrapper revision.
+**Clock.** This challenge sets its own 1,200-second default phase budget.
+Goal bootstrap, planning, scheduler admission, all wakes and feedback share it.
+The solver clock subtracts the runtime cleanup reserve, currently 160 seconds
+for Plain and Turn and zero for heartbeat. Equal phase time can therefore mean
+unequal development time. The optional per-wake cap never resets the phase.
+The first final freezes the artifact. Up to 45 seconds of remaining time
+allow writeback before the operator stops the process. Final grading is offline.
 
-Keep the task fingerprint, model, effort, LoopX commit, CLI version, budget and
-entry policy fixed. The worker exit event records cumulative native usage once
-per session when available. Cached inputs are a subset of input. Tool calls
-count native function and custom calls. Missing telemetry is unknown. Review
-both modules for leakage and task-specific branches before admitting a result.
-Repeat across seeds and fresh panels before inferring a harness advantage.
+**Local execution.** This path runs the shared workers and scheduler on a
+disposable POSIX host. It uses workspace-write, disabled web search, stdio and
+fresh skill, registry and runtime state. Heartbeat gets narrow write access for
+decision capture and context hooks. Turn checks syntax of the current module
+at intermediate steps. Only the external evaluator scores a sealed submission.
+A CLI wrapper must support resume. Pass fresh-only flags such as
+`--no-subagents` only to the initial invocation. Check proxy settings in an
+isolated login and use the same wrapper across all five arms.
+
+**Public rehearsal only.** Workspace-write permits host reads. The temporary
+login link and other host files may be accessible. Keep unrelated projects,
+sensitive data and hidden panels off the machine. Use the isolated external
+protocol for confirmation. Never publish profiles, logs or trial directories.
+
+**Audit.** For a planned run require a verified ready plan matching the worker
+receipt before execution. Inspect `state/logs/wakes/*/receipt.json`, distinguish
+planning from execution and count actual wakes. The scheduler can stop after
+one wake. Do not infer replans from the configured threshold. Preserve failures,
+replacements and missing deliveries. A zero exit alone does not imply delivery.
+Report checkpoint and final artifacts on the same final families, wall time
+to submission and worker exit, uncached input, cached input, output and tool
+calls. The exit event uses the last cumulative counters per native session.
+Missing usage is unknown. Repeat across seeds and fresh panels before drawing
+conclusions about harnesses.
