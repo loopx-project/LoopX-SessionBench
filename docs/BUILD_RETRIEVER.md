@@ -40,6 +40,8 @@ Each module receives a single unlabeled history per fresh container. Only the op
 
 Within that diagnostic compare complete families first, then the mean of per-family evidence recall. Within a family average the individual case recalls. A family needs every variant complete. Empty, invalid, timed out or crashing outputs cannot earn credit. Recent, literal and BM25 (query plus handoff) run on the same cases. The operator retains per-case diagnostics under each stage, including source family, panel and dimensions. A checkpoint score and a final score use different panels. Use the final replay of both builds for longitudinal change.
 
+Each operator detail row includes the [report group](PANELS.md#reporting-short-native-histories). Keep short Native replays visible when inspecting failures. They still count toward complete-family coverage. That aggregate measures the entire assigned roster and cannot stand in for long-history retrieval. Neither the module input nor the aggregate checkpoint feedback receives these labels.
+
 Freeze each final artifact before looking at any final diagnostic. Evaluate **every** delivered product on the [same executable pairs](AGENTIC_RETRIEVAL_RFC.md#run-the-public-pilot). Never select a winner from the fixed-query panel.
 
 ## External evaluation packs

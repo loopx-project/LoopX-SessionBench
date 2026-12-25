@@ -20,6 +20,11 @@ def fields(row, expected):
 
 
 def prepare(plan):
+    cap, units, _ = _prepare(plan)
+    return cap, units
+
+
+def _prepare(plan):
     fields(plan, "query_cap assignments")
     cap = plan["query_cap"]
     bench.require(type(cap) is int and cap > 0, "invalid query cap")
@@ -42,11 +47,12 @@ def prepare(plan):
         key = name, repeat
         bench.require(key not in units, "duplicate assignment")
         units[key] = task["family"], h, j, hop
+    groups = {bench.report_group(t, h, j) for _, t, h, j in tasks.values()}
     bench.require(
-        len({bench.panel(t) for _, t, _, _ in tasks.values()}) == 1,
-        "report Core, Long and Native separately",
+        len(groups) == 1,
+        "report Core, Long, Native and below-pilot Native separately",
     )
-    return cap, units
+    return cap, units, groups.pop()
 
 
 def evaluate(row, unit, cap):
@@ -179,7 +185,7 @@ def shortcut_checks(unit, returned, tail_events):
 def report(plan, observations, *, tail_events=None):
     if tail_events is not None:
         bench.require(type(tail_events) is int and tail_events >= 0, "invalid tail size")
-    cap, units = prepare(plan)
+    cap, units, report_group = _prepare(plan)
     records = {v: {} for v in VIEWS}
     for row in observations:
         bench.require(
@@ -237,6 +243,7 @@ def report(plan, observations, *, tail_events=None):
 
     result = dict(
         query_cap=cap,
+        report_group=report_group,
         families=len({unit[0] for unit in units.values()}),
         statuses={
             v: dict(

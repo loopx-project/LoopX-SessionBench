@@ -10,6 +10,19 @@
 
 Publish each variant as a separate four-file directory. Use the same family across translations, replays and repaired versions. Never average panels into one score. Public variants and their connected sources are development data. The evaluator refuses a mixed-panel schedule. The retrieval comparison reports by_panel means and leaves summary null when panels differ. Compare systems within the same frozen task revision.
 
+## Reporting short Native histories
+
+**中文**　Native 表示来源。先保留全部原始题目和家族，再按工具观测数分开报告。少于 100 条工具结果，或最后一条必要证据后少于 50 条工具结果的 Native 题，单列在 `native_below_pilot`。通过这项检查也不能证明有 128K 长程依赖。
+
+The 19-event `projection-replay` checks a real Workbench regression. Its entire history fits in the last 20 events. A hit is useful for checking the integration, but says little about retrieval across a long gap.
+
+Run `python3 bench.py check --tokens` and `python3 bench.py compare`. Read the reports as follows.
+
+- `panel` and the coverage inventory describe provenance. Both groups remain Native. No new task fields are required.
+- `report_group` uses the [existing pilot screen](LONG_HISTORY.md). Native cases with at least 100 tool results and at least 50 strictly after the chronologically last required record stay in `native`. Other Native cases go to `native_below_pilot`. Count tools in the frozen original history, before observing outcomes. A later handoff cannot satisfy either count.
+- In comparisons, `report_groups` maps each slug to its key in `by_panel`. Report both groups with their own denominators. Per-task ranks and links remain available. The combined `summary` is null for mixed groups and for a below-pilot group alone. In controlled search, run one `metrics.py` plan per group, including failures and missing assignments.
+- This split says nothing about token distance, evidence necessity or reader independence. Report measured distances, tail controls and challenge status separately. Never pool old Native averages with the revised ones. The [builder diagnostic](BUILD_RETRIEVER.md) still checks every variant in its assigned family.
+
 ## Preserve the causal structure
 
 1. Pick a decision before the next command. Write a handoff in the voice of the next on-call engineer. Give the target, time or action budget, cost of a wrong move and expected output. Withhold search hints the engineer would not have.

@@ -51,7 +51,9 @@ def cases(stage, pack=None):
             instruction, t, h, gold = bench.load(
                 r["task"], root=pack / "tasks" if pack else None
             )
-            yield r, dict(query=t["query"], instruction=instruction, history=h), gold
+            details = dict(r, report_group=bench.report_group(t, h, gold))
+            data = dict(query=t["query"], instruction=instruction, history=h)
+            yield details, data, gold
 
 
 def prepare(dest):

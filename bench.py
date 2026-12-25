@@ -346,6 +346,30 @@ def token_distances(history, marks, encode):
     )
 
 
+NATIVE_BELOW_PILOT = "native_below_pilot"
+
+
+def meets_pilot_size(tools, gap):
+    return tools >= 100 and gap >= 50
+
+
+def _report_group(task, total, after):
+    tier = panel(task)
+    if tier == "native" and not meets_pilot_size(total, after):
+        return NATIVE_BELOW_PILOT
+    return tier
+
+
+def report_group(task, history, gold):
+    """Native describes provenance. Keep below-pilot observations separately visible."""
+    tier = panel(task)
+    if tier != "native":
+        return tier
+    last = max(mark["seq"] for mark in evidence(gold))
+    tools = [row["seq"] for row in history if row["kind"] == "tool_result"]
+    return _report_group(task, len(tools), sum(seq > last for seq in tools))
+
+
 def check(name, *, tokens=False):
     _, task, h, j = load(name)
     target = [e["seq"] for e in evidence(j)]
@@ -368,6 +392,7 @@ def check(name, *, tokens=False):
     result = dict(
         task=name,
         panel=panel(task),
+        report_group=_report_group(task, n, chain_tools_after),
         required=len(target),
         gaps=[len(h) - i for i in target],
         chain_windows={k: min(target) > len(h) - k for k in (20, 100, 500, 1000)},
@@ -388,9 +413,9 @@ def check(name, *, tokens=False):
         rank=later_matches + 1,
         hit_at_5=score(h, ranked[:5], j),
         tail_20=j["seq"] > len(h) - 20,
-        pilot_size=n >= 100 and gap >= 50,
+        pilot_size=meets_pilot_size(n, gap),
         chain_tools_after=chain_tools_after,
-        chain_pilot_size=n >= 100 and chain_tools_after >= 50,
+        chain_pilot_size=meets_pilot_size(n, chain_tools_after),
     )
     if tokens:
         try:
@@ -453,7 +478,7 @@ def compare(names, obelisk=None, loopx=None):
     groups = {}
     for name in names:
         ask, task, h, gold = load(name)
-        groups.setdefault(panel(task), []).append(name)
+        groups.setdefault(report_group(task, h, gold), []).append(name)
         rankings = {
             "recent": [r["seq"] for r in h[-5:][::-1]],
             "literal": baseline(h, task)[:5],
@@ -485,7 +510,14 @@ def compare(names, obelisk=None, loopx=None):
     return dict(
         rank_at_5=results,
         links_at_5=counts,
-        summary=next(iter(summaries.values())) if len(summaries) == 1 else None,
+        report_groups={
+            name: tier for tier, members in groups.items() for name in members
+        },
+        summary=(
+            next(iter(summaries.values()))
+            if len(summaries) == 1 and NATIVE_BELOW_PILOT not in summaries
+            else None
+        ),
         by_panel=summaries,
     )
 
