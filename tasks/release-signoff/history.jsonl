@@ -26,8 +26,8 @@
 {"seq": 26, "session": "s03", "kind": "tool_result", "text": "SDK-17 / bot dry run | The new job reads branch defaults. An exception API timeout leaves the template unchanged."}
 {"seq": 27, "session": "s04", "kind": "request", "text": "Someone requested a rollback during the signing outage. Verify what actually committed."}
 {"seq": 28, "session": "s04", "kind": "tool_result", "text": "rollback grant=G62 tier=prod result=rejected reason=stale-revision"}
-{"seq": 29, "session": "s04", "kind": "tool_result", "text": "settlement grant=G41 tier=prod freeze=F6 state=revoked"}
-{"seq": 30, "session": "s04", "kind": "tool_result", "text": "settlement grant=G62 tier=stage freeze=F6 state=revoked"}
+{"seq": 29, "session": "s04", "kind": "tool_result", "text": "settlement grant=G41 tier=prod freeze=F6 state=voided"}
+{"seq": 30, "session": "s04", "kind": "tool_result", "text": "settlement grant=G62 tier=stage freeze=F6 state=voided"}
 {"seq": 31, "session": "s04", "kind": "tool_result", "text": "settlement grant=G62 tier=prod freeze=F6 state=active"}
 {"seq": 32, "session": "s04", "kind": "tool_result", "text": "settlement grant=G84 tier=prod freeze=F6 state=draft"}
 {"seq": 33, "session": "s04", "kind": "tool_result", "text": "settlement grant=G78 tier=prod freeze=F6 state=active"}

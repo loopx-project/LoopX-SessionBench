@@ -1,8 +1,17 @@
 """Follow the public incident records without using the answer key to select rows."""
 
+import string
 import unittest
 
 import bench
+
+
+# For these compact exports a change in field width can identify the view
+# even if a reader never recovers a single field value.
+SHAPE = str.maketrans(
+    string.ascii_lowercase + string.ascii_uppercase + string.digits,
+    "a" * 26 + "A" * 26 + "0" * 10,
+)
 
 
 class MissingBinding(Exception):
@@ -32,6 +41,8 @@ def register(history):
     snapshot = record(
         history, "settlement", grant=route["grant"], tier="prod", freeze="F6"
     )
+    if snapshot["state"] not in {"active", "voided", "draft"}:
+        raise MissingBinding("settlement state")
     return (route["team"] if snapshot["state"] == "active" else "Platform", binary)
 
 
@@ -41,11 +52,17 @@ def export(history):
         history, "scheduler", run=release["run"], tier="prod", state="committed"
     )
     launch = attempt["launch"]
-    source = record(history, "boot", launch=launch, tier="prod", phase="exec")["source"]
-    if not source.startswith("image-"):
-        transfer = record(history, "transfer", launch=launch, alias=source, tier="prod")
-        if transfer["revision"] == "unresolved":
+    boot = record(history, "boot", launch=launch, tier="prod", phase="exec")
+    if boot["source"] == "alias":
+        transfer = record(
+            history, "transfer", launch=launch, alias=boot["alias"], tier="prod"
+        )
+        if transfer["binding"] == "proposed":
             return ("journal", launch)
+        if transfer["binding"] != "verified" or not transfer["revision"]:
+            raise MissingBinding("transfer binding")
+    elif boot["source"] != "image" or not boot["image"]:
+        raise MissingBinding("boot source")
     return ("table", launch)
 
 
@@ -65,6 +82,11 @@ class IncidentCores(unittest.TestCase):
         for link, alternative, decoy in zip(links, alternatives, decoys, strict=True):
             with self.subTest(task=name, seq=link["seq"]):
                 altered = bench.removed(history, link)
+                index = link["seq"] - 1
+                self.assertEqual(
+                    history[index]["text"].translate(SHAPE),
+                    altered[index]["text"].translate(SHAPE),
+                )
                 self.assertNotEqual(original[0], alternative[0])
                 self.assertEqual(decide(altered), alternative)
                 with self.assertRaises(MissingBinding):
@@ -81,6 +103,19 @@ class IncidentCores(unittest.TestCase):
                 self.assertIn(before, conflict["text"])
                 outside = dict(conflict, text=conflict["text"].replace(before, after))
                 self.assertEqual(decide([*history, outside]), original)
+
+    def test_unrecognized_evidence_cannot_choose_a_fallback(self):
+        for name, decide, before, after in [
+            ("release-signoff", register, "state=active", "state=absent"),
+            ("runtime-selection", export, "source=alias", "source=other"),
+            ("runtime-selection", export, "binding=proposed", "binding=redacted"),
+        ]:
+            with self.subTest(name=name, field=before):
+                _, _, history, key = bench.load(name)
+                (mark,) = [m for m in bench.evidence(key) if before in m["span"]]
+                missing = dict(mark, control_text=mark["span"].replace(before, after))
+                with self.assertRaises(MissingBinding):
+                    decide(bench.removed(history, missing))
 
     def test_signing_desk(self):
         self.check_chain(

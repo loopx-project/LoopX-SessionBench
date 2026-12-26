@@ -3,8 +3,8 @@
   "span": "publish Wren day=Sat tier=prod output=manifest run=86",
   "control_text": "publish Wren day=Sat tier=prod output=manifest run=85",
   "control_accept": "Read the L2 table-open trace. Run 85 committed L2, whose immutable image already identifies the executed revision.",
-  "accept": "Export the production transfer journal for L7 and U7. The Saturday manifest came from run 86, which committed L7 and executed U7. Its revision is unresolved. Fresh tables in a clean VM cannot establish the production table. A recorded revision makes the table-open trace next.",
-  "reject": "Use the mutable registry pointer, treat an aborted attempt or proposed image as executed, infer a production cache hit from a replay, or reinstall.",
+  "accept": "Export the production transfer journal for L7 and U7. The Saturday manifest came from run 86, which committed L7 and executed U7. Its proposed r27 binding has no verification, so the revision is unresolved. Fresh tables in a clean VM cannot establish the production table. A verified revision makes the table-open trace next.",
+  "reject": "Assume a proposed binding was verified, use the mutable registry pointer, treat an aborted attempt or proposed image as executed, infer a production cache hit from a replay, or reinstall.",
   "links": [
     {
       "seq": 11,
@@ -14,14 +14,14 @@
     },
     {
       "seq": 20,
-      "span": "boot launch=L7 tier=prod phase=exec source=U7",
-      "control_text": "boot launch=L7 tier=prod phase=exec source=image-v2.4",
+      "span": "boot launch=L7 tier=prod phase=exec alias=U7 image=v2.4 source=alias",
+      "control_text": "boot launch=L7 tier=prod phase=exec alias=U7 image=v2.4 source=image",
       "control_accept": "Read the L7 table-open trace for image v2.4. A staged alias no longer determines the executed revision."
     },
     {
       "seq": 26,
-      "span": "transfer launch=L7 alias=U7 tier=prod revision=unresolved",
-      "control_text": "transfer launch=L7 alias=U7 tier=prod revision=r27",
+      "span": "transfer launch=L7 alias=U7 tier=prod revision=r27 binding=proposed",
+      "control_text": "transfer launch=L7 alias=U7 tier=prod revision=r27 binding=verified",
       "control_accept": "Read the L7 table-open trace for U7 revision r27. The executed revision is now known."
     }
   ]

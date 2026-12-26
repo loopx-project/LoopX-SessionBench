@@ -21,7 +21,7 @@
     {
       "seq": 31,
       "span": "settlement grant=G62 tier=prod freeze=F6 state=active",
-      "control_text": "settlement grant=G62 tier=prod freeze=F6 state=revoked",
+      "control_text": "settlement grant=G62 tier=prod freeze=F6 state=voided",
       "control_accept": "Read Platform. The signed freeze snapshot revokes G62 even if an earlier rollback attempt failed."
     }
   ]

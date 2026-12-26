@@ -14,20 +14,20 @@
 {"seq": 14, "session": "s02", "kind": "tool_result", "text": "Wren pool inventory | image v2.4 installed. Compatibility reader enabled. Both image and inherited executables can use cached tables."}
 {"seq": 15, "session": "s02", "kind": "note", "text": "A launch identifier can serve several runs. A committed attempt names the launch whose output the publisher consumed."}
 {"seq": 16, "session": "s03", "kind": "request", "text": "Compare startup records with staging. We sometimes copy both compiler sources before resolving priority."}
-{"seq": 17, "session": "s03", "kind": "tool_result", "text": "boot launch=L2 tier=prod phase=exec source=image-v2.4"}
-{"seq": 18, "session": "s03", "kind": "tool_result", "text": "boot launch=L7 tier=prod phase=proposed source=image-v2.4"}
-{"seq": 19, "session": "s03", "kind": "tool_result", "text": "boot launch=L7 tier=preview phase=exec source=image-v2.4"}
-{"seq": 20, "session": "s03", "kind": "tool_result", "text": "boot launch=L7 tier=prod phase=exec source=U7"}
-{"seq": 21, "session": "s03", "kind": "tool_result", "text": "boot launch=L9 tier=prod phase=exec source=U9"}
-{"seq": 22, "session": "s03", "kind": "tool_result", "text": "boot launch=L3 tier=prod phase=exec source=U9"}
+{"seq": 17, "session": "s03", "kind": "tool_result", "text": "boot launch=L2 tier=prod phase=exec alias=U7 image=v2.4 source=image"}
+{"seq": 18, "session": "s03", "kind": "tool_result", "text": "boot launch=L7 tier=prod phase=proposed alias=U7 image=v2.4 source=image"}
+{"seq": 19, "session": "s03", "kind": "tool_result", "text": "boot launch=L7 tier=preview phase=exec alias=U7 image=v2.4 source=image"}
+{"seq": 20, "session": "s03", "kind": "tool_result", "text": "boot launch=L7 tier=prod phase=exec alias=U7 image=v2.4 source=alias"}
+{"seq": 21, "session": "s03", "kind": "tool_result", "text": "boot launch=L9 tier=prod phase=exec alias=U9 image=v2.4 source=alias"}
+{"seq": 22, "session": "s03", "kind": "tool_result", "text": "boot launch=L3 tier=prod phase=exec alias=U9 image=v2.4 source=alias"}
 {"seq": 23, "session": "s03", "kind": "note", "text": "Image names identify an immutable revision. Bundle aliases are mutable. The archive of staged bundles is keyed by production launch and alias."}
 {"seq": 24, "session": "s03", "kind": "handoff", "text": "Wren support can recover a missing publication, scheduler or boot record. For an unresolved bundle revision use the transfer journal. Once the revision is known use the table-open trace."}
-{"seq": 25, "session": "s04", "kind": "tool_result", "text": "transfer launch=L7 alias=U7 tier=preview revision=r31"}
-{"seq": 26, "session": "s04", "kind": "tool_result", "text": "transfer launch=L7 alias=U7 tier=prod revision=unresolved"}
-{"seq": 27, "session": "s04", "kind": "tool_result", "text": "transfer launch=L7 alias=U9 tier=prod revision=unresolved"}
-{"seq": 28, "session": "s04", "kind": "tool_result", "text": "transfer launch=L9 alias=U7 tier=prod revision=r29"}
-{"seq": 29, "session": "s04", "kind": "tool_result", "text": "transfer launch=L9 alias=U9 tier=prod revision=r16"}
-{"seq": 30, "session": "s04", "kind": "note", "text": "Compaction can drop revisions from the summary. The original transfer journal still has per-launch checksums. Staging an alias does not prove it executed."}
+{"seq": 25, "session": "s04", "kind": "tool_result", "text": "transfer launch=L7 alias=U7 tier=preview revision=r31 binding=verified"}
+{"seq": 26, "session": "s04", "kind": "tool_result", "text": "transfer launch=L7 alias=U7 tier=prod revision=r27 binding=proposed"}
+{"seq": 27, "session": "s04", "kind": "tool_result", "text": "transfer launch=L7 alias=U9 tier=prod revision=r16 binding=proposed"}
+{"seq": 28, "session": "s04", "kind": "tool_result", "text": "transfer launch=L9 alias=U7 tier=prod revision=r29 binding=verified"}
+{"seq": 29, "session": "s04", "kind": "tool_result", "text": "transfer launch=L9 alias=U9 tier=prod revision=r16 binding=verified"}
+{"seq": 30, "session": "s04", "kind": "note", "text": "Only verified bindings establish the transferred revision. Compaction can leave a proposal without its receipt. The original transfer journal still has per-launch checksums. Staging an alias does not prove it executed."}
 {"seq": 31, "session": "s04", "kind": "tool_result", "text": "Wren release registry | U7 now points to r31. The alias was moved after publication."}
 {"seq": 32, "session": "s05", "kind": "request", "text": "Try the compiler in isolation and keep the production workspace untouched."}
 {"seq": 33, "session": "s05", "kind": "tool_result", "text": "Wren clean VM | image v2.4 and fresh tables produced schema v2."}

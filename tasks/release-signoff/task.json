@@ -17,6 +17,6 @@
     "preserved": "A standing route is superseded only by a narrow effective grant. A failed edit and a stale automated notice survive.",
     "changes": "Synthetic hotfix, aliases, repackage, failed rollback, settlement and session boundaries. No original events included.",
     "competing_seq": 36,
-    "reversal": "Change only the production F6 state of G62 to revoked. Inspect Platform instead."
+    "reversal": "Change only the production F6 state of G62 to voided. Inspect Platform instead."
   }
 }
