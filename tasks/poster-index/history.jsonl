@@ -2,9 +2,9 @@
 {"seq": 2, "session": "desk-1", "kind": "tool_result", "text": "The print room wants a credit for each original poster. Leave an unverified line blank."}
 {"seq": 3, "session": "desk-1", "kind": "tool_result", "text": "A deposit number reserves a possible file. Some envelopes contain only a playbill."}
 {"seq": 4, "session": "desk-1", "kind": "tool_result", "text": "Desk searches use a shelf and a deposit number. The title printed on a poster is not a search key."}
-{"seq": 5, "session": "desk-1", "kind": "tool_result", "text": "Released blocks can be disjoint. The live release sheet lists every searchable block, endpoints included."}
-{"seq": 6, "session": "desk-1", "kind": "tool_result", "text": "Within a released block, the desk returns every attribution card for the requested number."}
-{"seq": 7, "session": "desk-1", "kind": "tool_result", "text": "Closed envelopes never gain new cards. Later releases expose more envelopes without editing older cards."}
+{"seq": 5, "session": "desk-1", "kind": "tool_result", "text": "Hazel poster shelves have three blocks each, 11–30, 31–50 and 51–70. Ranges include both endpoints."}
+{"seq": 6, "session": "desk-1", "kind": "tool_result", "text": "A release may open separate blocks. A lookup in an open block returns every card for its number."}
+{"seq": 7, "session": "desk-1", "kind": "tool_result", "text": "Opening or closing a block only changes access. Existing envelopes never gain new cards."}
 {"seq": 8, "session": "desk-1", "kind": "tool_result", "text": "A lookup outside the released blocks also prints zero. There is no separate coverage warning."}
 {"seq": 9, "session": "desk-1", "kind": "tool_result", "text": "Camera totals include material waiting for clearance and cannot establish search coverage."}
 {"seq": 10, "session": "desk-1", "kind": "tool_result", "text": "The poster desk accepts one numbered lookup per ticket. A ticket can instead fetch one archive record."}
@@ -17,9 +17,9 @@
 {"seq": 17, "session": "desk-2", "kind": "tool_result", "text": "Programme annex | summer | Glass Kite 16, Lantern Room 45, Blue Orchard 32."}
 {"seq": 18, "session": "desk-2", "kind": "tool_result", "text": "The programme annex contains cast lists. Its numbering restarts each season."}
 {"seq": 19, "session": "desk-2", "kind": "tool_result", "text": "Stage photographs | winter | contact sheets for the three shows are in the Juniper drawer."}
-{"seq": 20, "session": "desk-2", "kind": "tool_result", "text": "Glass Kite contact sheet 11 has an unreadable signature on the mount."}
+{"seq": 20, "session": "desk-2", "kind": "tool_result", "text": "Glass Kite | Juniper contacts 11, 32 and 47. Frame 11 has an unreadable signature."}
 {"seq": 21, "session": "desk-2", "kind": "tool_result", "text": "The photographer signed the mount. Designer credits must come from the poster collection."}
-{"seq": 22, "session": "desk-2", "kind": "tool_result", "text": "Winter poster intake | Hazel shelf. The three envelopes arrived together without a contents list."}
+{"seq": 22, "session": "desk-2", "kind": "tool_result", "text": "Winter Hazel posters | intake log. Three envelopes arrived without a contents list."}
 {"seq": 23, "session": "desk-2", "kind": "tool_result", "text": "Courier log | two flat wrappers and one tube. All three accession stamps are clear."}
 {"seq": 24, "session": "desk-2", "kind": "tool_result", "text": "Winter Hazel posters | deposit numbers by title: Glass Kite 44, Lantern Room 23, Blue Orchard 58."}
 {"seq": 25, "session": "desk-2", "kind": "tool_result", "text": "Transport sheet | all winter originals moved to the same cold room. Shelf marks retained."}
@@ -29,36 +29,36 @@
 {"seq": 29, "session": "desk-2", "kind": "tool_result", "text": "Type cabinet | small capitals are available for all three titles. Two accent sorts need repair."}
 {"seq": 30, "session": "desk-2", "kind": "handoff", "text": "File the title slips and ask the search desk for designer credits."}
 {"seq": 31, "session": "desk-3", "kind": "request", "text": "Reconcile yesterday's credit searches with the caption proof."}
-{"seq": 32, "session": "desk-3", "kind": "tool_result", "text": "Search queue | winter Hazel poster requests were processed as one batch under desk receipt Maple."}
+{"seq": 32, "session": "desk-3", "kind": "tool_result", "text": "Search queue | winter Hazel posters. All three requests ran in one batch under desk receipt Maple."}
 {"seq": 33, "session": "desk-3", "kind": "tool_result", "text": "Maple invoice | three numbered requests, three fees, no outstanding balance."}
 {"seq": 34, "session": "desk-3", "kind": "tool_result", "text": "The first printout for Lantern Room showed no credit. The printer then ran out of paper."}
 {"seq": 35, "session": "desk-3", "kind": "tool_result", "text": "The second roll includes Blue Orchard and Glass Kite, both with zero credit cards returned."}
 {"seq": 36, "session": "desk-3", "kind": "tool_result", "text": "Printer test | a copied display entry appears twice on paper but counts as a single desk request."}
 {"seq": 37, "session": "desk-3", "kind": "tool_result", "text": "Maple | winter Hazel posters | only deposits 11–30 were open during the three searches."}
-{"seq": 38, "session": "desk-3", "kind": "tool_result", "text": "Maple signature | no manual overrides, rejected requests or duplicate charges on the batch."}
+{"seq": 38, "session": "desk-3", "kind": "tool_result", "text": "Maple | winter Hazel posters | no manual overrides, duplicate charges or rejected requests."}
 {"seq": 39, "session": "desk-3", "kind": "tool_result", "text": "Desk glossary | open ranges are the blocks searchable at the time of the receipt."}
-{"seq": 40, "session": "desk-3", "kind": "tool_result", "text": "Summer Hazel lookup | receipt Birch covered 31–50 only. One signed sketch found for the revival."}
+{"seq": 40, "session": "desk-3", "kind": "tool_result", "text": "Summer Hazel lookup | Birch covered 31–50 only. Deposit 44 held a signed revival sketch."}
 {"seq": 41, "session": "desk-3", "kind": "tool_result", "text": "Credit draft | the revival designer has been pencilled in beside the winter heading."}
 {"seq": 42, "session": "desk-3", "kind": "tool_result", "text": "Correction slip | erase the pencil entry. The summer contract covers the revival alone."}
 {"seq": 43, "session": "desk-3", "kind": "tool_result", "text": "Winter programme copy | three credit spaces remain blank. No searches have been repeated."}
 {"seq": 44, "session": "desk-3", "kind": "tool_result", "text": "The catalogue editor suggests leaving the spaces empty because every query already ran."}
 {"seq": 45, "session": "desk-3", "kind": "handoff", "text": "Check what the camera team has finished before choosing the next desk job."}
 {"seq": 46, "session": "desk-4", "kind": "request", "text": "Compare imaging progress with public access across the poster shelves."}
-{"seq": 47, "session": "desk-4", "kind": "tool_result", "text": "Hazel winter | camera station finished numbering frames through deposit 70."}
+{"seq": 47, "session": "desk-4", "kind": "tool_result", "text": "Hazel winter posters | camera finished 60 of 60 frames, 11–70. Clearance pending."}
 {"seq": 48, "session": "desk-4", "kind": "tool_result", "text": "The capture queue is sorted by wrapper size. A larger deposit number need not finish later."}
 {"seq": 49, "session": "desk-4", "kind": "tool_result", "text": "Camera review | a reflection obscured two red seals on the first pass."}
-{"seq": 50, "session": "desk-4", "kind": "tool_result", "text": "Second pass | both seals legible. The replacement frames retain their original deposit numbers."}
+{"seq": 50, "session": "desk-4", "kind": "tool_result", "text": "Second pass | seals on frames 17 and 39 legible at 600 dpi. Deposit numbers unchanged."}
 {"seq": 51, "session": "desk-4", "kind": "tool_result", "text": "Glass Kite photograph | lettering verified against the proof. No designer name appears on the face."}
 {"seq": 52, "session": "desk-4", "kind": "tool_result", "text": "Lantern Room photograph | the grey border is part of the mount and should be cropped."}
 {"seq": 53, "session": "desk-4", "kind": "tool_result", "text": "Blue Orchard photograph | a fold crosses the lower title. Use the alternate exposure."}
 {"seq": 54, "session": "desk-4", "kind": "tool_result", "text": "Contact sheet review | a pencil number near the fold denotes a camera frame, not an accession."}
-{"seq": 55, "session": "desk-4", "kind": "tool_result", "text": "Juniper winter | frames 11–70 searchable as photographs. Rights exclude poster credits."}
-{"seq": 56, "session": "desk-4", "kind": "tool_result", "text": "Hazel summer | the scanner exported all three revival images to the programme editor."}
+{"seq": 55, "session": "desk-4", "kind": "tool_result", "text": "Juniper winter | photographs 11–30, 31–50 and 51–70 searchable. Rights exclude poster credits."}
+{"seq": 56, "session": "desk-4", "kind": "tool_result", "text": "Hazel summer | scanner exported 3 of 60 frames for the insert, numbered 23, 44 and 58."}
 {"seq": 57, "session": "desk-4", "kind": "tool_result", "text": "Image desk | a complete scan does not certify a designer. Only the attribution drawer is authoritative."}
-{"seq": 58, "session": "desk-4", "kind": "tool_result", "text": "The contact sheets will go to layout while the catalogue desk processes its next release."}
+{"seq": 58, "session": "desk-4", "kind": "tool_result", "text": "Winter Hazel posters | layout took the contact sheets while catalogue clearance was pending."}
 {"seq": 59, "session": "desk-4", "kind": "handoff", "text": "Request a signed release record for each shelf, independent of the camera count."}
 {"seq": 60, "session": "desk-5", "kind": "request", "text": "Freeze the public catalogue for the winter print run and check access notices."}
-{"seq": 61, "session": "desk-5", "kind": "tool_result", "text": "Juniper winter photographs | release Copper lists 11–70. The contact sheet index opens correctly."}
+{"seq": 61, "session": "desk-5", "kind": "tool_result", "text": "Juniper winter photographs | Copper opens both drawers, 11–40 and 41–70. Contact index tested."}
 {"seq": 62, "session": "desk-5", "kind": "tool_result", "text": "Hazel summer posters | release Copper lists 11–30 and 51–70. The middle block awaits consent."}
 {"seq": 63, "session": "desk-5", "kind": "tool_result", "text": "Hazel winter posters | release Copper opens deposits 11–50 only for public credit searches."}
 {"seq": 64, "session": "desk-5", "kind": "tool_result", "text": "Copper bulletin | each shelf's entry replaces the entire prior list for that collection and season."}

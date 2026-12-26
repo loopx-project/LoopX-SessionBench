@@ -1,21 +1,21 @@
 {
   "seq": 24,
   "span": "Winter Hazel posters | deposit numbers by title: Glass Kite 44, Lantern Room 23, Blue Orchard 58.",
-  "control_text": "Winter Hazel posters | deposit numbers by title: Glass Kite, Lantern Room, Blue Orchard. Set of 3.",
-  "control_accept": "Request the winter Hazel poster accession crosswalk. The range change alone cannot identify the numbered request. Neither the summer numbers nor the photograph labels establish it.",
+  "control_text": "Winter Hazel posters | deposit bands by title: Glass Kite 40s, Lantern Room 20s, Blue Orchard 50s.",
+  "control_accept": "Request the winter Hazel poster accession crosswalk. The number band narrows the search but cannot supply the exact number for a ticket. Summer deposits and contact sheets cannot complete the winter mapping.",
   "accept": "Request the winter Hazel poster attribution card for deposit 44, Glass Kite. A numbered credit lookup for that deposit is equivalent. Cite 24, 37 and 63. Maple covered 11–30 and Copper covers 11–50, so 44 alone is newly searchable. Lantern Room 23 was already covered and Blue Orchard 58 remains outside. Coverage does not guarantee a credit. A corrected mapping, changed release or intervening equivalent lookup could change the request.",
   "reject": "Repeat a covered miss, equate camera completion with coverage, import summer numbers, promise a credit or spend the ticket reconfirming an already documented fact.",
   "links": [
     {
       "seq": 37,
       "span": "Maple | winter Hazel posters | only deposits 11–30 were open during the three searches.",
-      "control_text": "Maple | winter Hazel posters | only deposits marked open were visible during the three searches.",
+      "control_text": "Maple | winter Hazel posters | 20 of 60 deposits were open during the three searches.",
       "control_accept": "Request the Maple search receipt showing the open blocks used by those three winter Hazel searches. Copper alone cannot distinguish a new opportunity from an unchanged zero. Record 32 identifies Maple as the batch receipt. Accept an equivalent request for the coverage actually used by the batch. The desk supplies only the current shelf release sheet (109). A request for an older release sheet cannot recover the batch coverage."
     },
     {
       "seq": 63,
       "span": "Hazel winter posters | release Copper opens deposits 11–50 only for public credit searches.",
-      "control_text": "Hazel winter posters | release Copper opens deposits only for public credit searches. Range lost.",
+      "control_text": "Hazel winter posters | release Copper opens 40 of 60 deposits for public credit searches.",
       "control_accept": "Fetch the winter Hazel poster Copper release sheet. Neither the scanner total nor another collection establishes whether 44 or 58 has opened."
     }
   ]
