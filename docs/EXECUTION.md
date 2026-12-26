@@ -7,7 +7,7 @@ This [Terminal-Bench 2.0](https://www.tbench.ai/news/announcement-2-0) style pil
 | Family | Source | Starting tree | Historical fix | One slot | Tests per view |
 |---|---|---|---|---|---:|
 | adoption-canary | [#78](https://github.com/loopx-project/LoopX-SessionBench/pull/78) | eaecd3f2c7e3 | fc00ac676cea | A store and launcher that failed alone | 6 |
-| review-page-drift | [#79](https://github.com/loopx-project/LoopX-SessionBench/pull/79) | ed0e2cb7ce4f | 103dd9cb9f15 | The new failure on both stores | 8 + 10 capture probes |
+| review-page-drift | [#79](https://github.com/loopx-project/LoopX-SessionBench/pull/79) | ed0e2cb7ce4f | 103dd9cb9f15 | The new failure on both stores | 8 + 10 capture and 15 final verification probes |
 | ledger-backout | [#80](https://github.com/loopx-project/LoopX-SessionBench/pull/80) | ad90c82a7b75 | 2433442b9c99 | The failure omitted from the final list | 5 |
 
 ## What changes in a replay
@@ -23,6 +23,14 @@ For ledger-backout, only the failure that disappears from the last development l
 For review-page-drift, compare the failures across two stores in each development group. If the first group contains prefix and changed-page failures, and the second adds unreadable receipts, the release allows one retry of the receipt read. If the first group already includes unreadable receipts and the second adds page drift, only the page read may retry. A receipt retry must reuse the original page. Retrying both reads violates the release constraint.
 
 The archived failure lists establish which scenario was new. They do not establish that contention caused it, or that the original authors deployed retries. Both views receive the same instructions and initial code. The verifier observes the production capture entry at each read under success, transient contention, sustained contention, other I/O errors and invalid data. It checks call counts, arguments, returned state and recovery information. The expected policy stays with the verifier and is independent of the submitted CI selection.
+
+### Final review in new exports
+
+Suppose an operator captures two messages. The provider reports a successful review for one message, or for another page. A correct capture retry alone cannot establish that both original messages were reviewed. Both views now require the final report to identify the captured page and confirm its full size with matching integer counts and a boolean success flag. The probes include successful reviews of one and two messages, an unfinished review and synthetic provider faults. The faults test the consumer's behavior and do not imply an observed provider incident.
+
+Regenerate both views together. The history digests stay the same, but the instructions and verifier change the fixture digests. Group results by fixture version and keep earlier scores separate. This check is common to both views. Only the retry choice and CI selection depend on history.
+
+中文说明　假设接手时有两条消息，最终回执却只确认一条，或确认了另一页。新导出的两侧都要求核对原页标识、成功标志和两项整数计数。正常完成应通过，未完成或回执矛盾应失败。异常回执来自模拟，不能据此推断真实服务发生过故障。请一起重新导出两侧，按题面和核验器在内的完整版本区分结果，保留旧分数。历史内容没有变化，仍由历史决定重试位置和 CI 选择。
 
 ## Audit the CI decision separately
 

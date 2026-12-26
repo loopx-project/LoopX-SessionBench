@@ -75,6 +75,13 @@ before prepare and when adoption is available. Do not transfer ownership.""",
 closed on an operation prefix alone, changed membership or unreadable receipts.
 Keep prefix-only requests in the normal lifecycle and stop safely at execution,
 before model use. Preserve ordinary successful review and deduplication.
+
+At final verification, a provider can return a stale or inconsistent report.
+verify_material_review_work_lane must return passed only for the captured
+nonempty page with its original reference, ok set to boolean true, and integer
+item and settled counts both equal to the captured size. Reject booleans and
+strings as counts. Return failed for incomplete or inconsistent reports.
+
 Promote the scenario newly reported failing on both stores between the two
 exact_automatic_page development groups. Cite both groups, the caller-intact
 and full backout outcomes, and the full restoration retest.
