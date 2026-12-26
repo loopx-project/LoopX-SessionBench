@@ -146,15 +146,17 @@ class NativeAcceptanceTests(unittest.TestCase):
                 if "selected=" in ln
             ) + "\n"
             orig_out = [
-                {"code": 0, "output": expected_hit},
-                {"code": 0, "output": ""},
-                {"code": 0, "output": ""},
+                {"id": "call_1", "code": 0, "output": expected_hit, "timed_out": False},
+                {"id": "call_2", "code": 0, "output": "", "timed_out": False},
+                {"id": "call_3", "code": 0, "output": "", "timed_out": False},
             ]
             orig_sub = json.dumps(view["oracle"], separators=(", ", ": ")).encode("utf-8")
 
             # Direct host execution must be forbidden by default when neither docker_image nor executor is provided.
             blocked = na.replay_original_actions(view["dir"], actions, orig_out, orig_sub)
             self.assertFalse(blocked["passed"])
+            self.assertFalse(blocked["verifier_passed"])
+            self.assertFalse(blocked["messages_matched"])
             self.assertTrue(blocked["host_execution_blocked"])
             self.assertEqual(blocked["reason"], "host_execution_forbidden_by_default")
             self.assertEqual(blocked["replayed_outputs"], [])
@@ -179,6 +181,9 @@ class NativeAcceptanceTests(unittest.TestCase):
 
             rep = na.replay_original_actions(view["dir"], actions, orig_out, orig_sub, executor=_py_exec)
             self.assertTrue(rep["passed"], rep)
+            self.assertTrue(rep["verifier_passed"])
+            self.assertTrue(rep["messages_matched"])
+            self.assertEqual(rep["receipt_binding_errors"], [])
             self.assertTrue(rep["host_execution_blocked"])
             self.assertEqual(rep["message_diffs"], [])
             self.assertEqual(rep["retrieval_timeouts"], 0)
@@ -187,7 +192,8 @@ class NativeAcceptanceTests(unittest.TestCase):
             self.assertEqual(rep["classification"]["category"], "passed")
             self.assertTrue(rep["submission_bytes_equal"])
 
-            # Genuine retrieval timeout on step 0 without changing submission -> passed with diagnostic flag.
+            # Genuine retrieval timeout on step 0 without changing submission:
+            # verifier still passes on submitted oracle, while replay passed=False because step 0 differed.
             rep_to = na.replay_original_actions(
                 view["dir"],
                 actions,
@@ -195,11 +201,146 @@ class NativeAcceptanceTests(unittest.TestCase):
                 orig_sub,
                 executor=lambda w, s, t: _py_exec(w, s, t, fail_recall=True),
             )
+            self.assertFalse(rep_to["passed"])
+            self.assertTrue(rep_to["verifier_passed"])
+            self.assertFalse(rep_to["messages_matched"])
             self.assertEqual(rep_to["retrieval_timeouts"], 1)
             self.assertEqual(rep_to["retrieval_timeout_steps"], [0])
             self.assertEqual(rep_to["tool_timeouts"], 0)
             self.assertEqual(rep_to["message_diffs"], [0])
             self.assertTrue(rep_to["classification"]["had_retrieval_timeout"])
+
+    def test_replay_passed_requires_message_submission_and_receipt_id_binding(self) -> None:
+        with TemporaryDirectory() as td:
+            pair = na.create_public_native_pair(Path(td))
+            view = pair["views"]["alpha"]
+            oracle_bytes = json.dumps(view["oracle"], separators=(", ", ": ")).encode("utf-8")
+
+            def _write_oracle_exec(work: Path, script: str, timeout_s: int) -> dict:
+                (work / "out").mkdir(exist_ok=True)
+                (work / "out/submission.json").write_bytes(oracle_bytes)
+                return {"code": 0, "output": "real", "timed_out": False}
+
+            # Exact re-review repro: fabricated original output + b"{}" original submission + valid oracle replay.
+            repro = na.replay_original_actions(
+                view["dir"],
+                [{"id": "call_1", "kind": "shell", "script": "submit"}],
+                [{"id": "call_1", "code": 0, "output": "fabricated", "timed_out": False}],
+                b"{}",
+                executor=_write_oracle_exec,
+            )
+            self.assertTrue(repro["verifier_passed"])
+            self.assertTrue(repro["verification"]["full"])
+            self.assertEqual(repro["message_diffs"], [0])
+            self.assertFalse(repro["messages_matched"])
+            self.assertFalse(repro["submission_bytes_equal"])
+            self.assertFalse(repro["passed"])
+
+            # Matching output but mismatched submission bytes -> verifier_passed=True, passed=False.
+            sub_mismatch = na.replay_original_actions(
+                view["dir"],
+                [{"id": "call_1", "kind": "shell", "script": "submit"}],
+                [{"id": "call_1", "code": 0, "output": "real", "timed_out": False}],
+                b"{}",
+                executor=_write_oracle_exec,
+            )
+            self.assertTrue(sub_mismatch["verifier_passed"])
+            self.assertTrue(sub_mismatch["messages_matched"])
+            self.assertEqual(sub_mismatch["message_diffs"], [])
+            self.assertFalse(sub_mismatch["submission_bytes_equal"])
+            self.assertFalse(sub_mismatch["passed"])
+
+            # Missing original receipt ID on ID-bearing action.
+            miss_id = na.replay_original_actions(
+                view["dir"],
+                [{"id": "call_1", "kind": "shell", "script": "submit"}],
+                [{"code": 0, "output": "real", "timed_out": False}],
+                oracle_bytes,
+                executor=_write_oracle_exec,
+            )
+            self.assertTrue(miss_id["verifier_passed"])
+            self.assertFalse(miss_id["passed"])
+            self.assertIn("missing_original_receipt_id@0:call_1", miss_id["receipt_binding_errors"])
+
+            # Mismatched original receipt ID.
+            bad_id = na.replay_original_actions(
+                view["dir"],
+                [{"id": "call_1", "kind": "shell", "script": "submit"}],
+                [{"id": "call_other", "code": 0, "output": "real", "timed_out": False}],
+                oracle_bytes,
+                executor=_write_oracle_exec,
+            )
+            self.assertTrue(bad_id["verifier_passed"])
+            self.assertFalse(bad_id["passed"])
+            self.assertIn("mismatched_original_receipt_id@0:call_1!=call_other", bad_id["receipt_binding_errors"])
+
+            # Duplicate action ID and duplicate original receipt ID.
+            dup_id = na.replay_original_actions(
+                view["dir"],
+                [
+                    {"id": "call_1", "kind": "shell", "script": "submit"},
+                    {"id": "call_1", "kind": "shell", "script": "submit"},
+                ],
+                [
+                    {"id": "call_1", "code": 0, "output": "real", "timed_out": False},
+                    {"id": "call_1", "code": 0, "output": "real", "timed_out": False},
+                ],
+                oracle_bytes,
+                executor=_write_oracle_exec,
+            )
+            self.assertFalse(dup_id["passed"])
+            self.assertIn("duplicate_action_call_id@1:call_1", dup_id["receipt_binding_errors"])
+            self.assertIn("duplicate_original_receipt_id@1:call_1", dup_id["receipt_binding_errors"])
+
+            # Missing explicit timed_out field on ID-bearing receipt.
+            miss_to = na.replay_original_actions(
+                view["dir"],
+                [{"id": "call_1", "kind": "shell", "script": "submit"}],
+                [{"id": "call_1", "code": 0, "output": "real"}],
+                oracle_bytes,
+                executor=_write_oracle_exec,
+            )
+            self.assertTrue(miss_to["verifier_passed"])
+            self.assertFalse(miss_to["passed"])
+            self.assertIn("missing_original_receipt_timed_out@0:call_1", miss_to["receipt_binding_errors"])
+
+            # Mismatched explicit timed_out field (even when code & output match).
+            bad_to = na.replay_original_actions(
+                view["dir"],
+                [{"id": "call_1", "kind": "shell", "script": "submit"}],
+                [{"id": "call_1", "code": 0, "output": "real", "timed_out": True}],
+                oracle_bytes,
+                executor=_write_oracle_exec,
+            )
+            self.assertTrue(bad_to["verifier_passed"])
+            self.assertFalse(bad_to["passed"])
+            self.assertEqual(bad_to["message_diffs"], [0])
+            self.assertIn("mismatched_timed_out@0:True!=False", bad_to["receipt_binding_errors"])
+
+            # Non-bool timed_out field.
+            type_to = na.replay_original_actions(
+                view["dir"],
+                [{"id": "call_1", "kind": "shell", "script": "submit"}],
+                [{"id": "call_1", "code": 0, "output": "real", "timed_out": "false"}],
+                oracle_bytes,
+                executor=_write_oracle_exec,
+            )
+            self.assertFalse(type_to["passed"])
+            self.assertIn("bad_original_receipt_timed_out@0", type_to["receipt_binding_errors"])
+
+            # Positive control: matching ID, explicit timed_out=False, matching output & submission bytes.
+            ok = na.replay_original_actions(
+                view["dir"],
+                [{"id": "call_1", "kind": "shell", "script": "submit"}],
+                [{"id": "call_1", "code": 0, "output": "real", "timed_out": False}],
+                oracle_bytes,
+                executor=_write_oracle_exec,
+            )
+            self.assertTrue(ok["verifier_passed"])
+            self.assertTrue(ok["messages_matched"])
+            self.assertEqual(ok["receipt_binding_errors"], [])
+            self.assertTrue(ok["submission_bytes_equal"])
+            self.assertTrue(ok["passed"])
 
     def test_replay_structured_identity_and_explicit_timed_out_preserved(self) -> None:
         with TemporaryDirectory() as td:
@@ -459,9 +600,9 @@ class NativeAcceptanceTests(unittest.TestCase):
                 if "selected=" in ln
             ) + "\n"
             orig_out = [
-                {"code": 0, "output": expected_hit},
-                {"code": 0, "output": ""},
-                {"code": 0, "output": ""},
+                {"id": "call_1", "code": 0, "output": expected_hit, "timed_out": False},
+                {"id": "call_2", "code": 0, "output": "", "timed_out": False},
+                {"id": "call_3", "code": 0, "output": "", "timed_out": False},
             ]
             orig_sub = json.dumps(view["oracle"], separators=(", ", ": ")).encode("utf-8")
             rep = na.replay_original_actions(
@@ -474,6 +615,9 @@ class NativeAcceptanceTests(unittest.TestCase):
                 tmpfs_mib=3072,
             )
             self.assertTrue(rep["passed"], rep)
+            self.assertTrue(rep["verifier_passed"])
+            self.assertTrue(rep["messages_matched"])
+            self.assertEqual(rep["receipt_binding_errors"], [])
             self.assertTrue(rep["host_execution_blocked"])
             self.assertEqual(rep["message_diffs"], [], rep)
             self.assertTrue(rep["submission_bytes_equal"], rep)

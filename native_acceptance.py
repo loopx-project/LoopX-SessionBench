@@ -755,6 +755,25 @@ def _normalize_replay_action(item: Any, idx: int) -> tuple[str | None, str, bool
     raise ValueError(f"action[{idx}] must be a dict or str")
 
 
+def _extract_receipt_id(row: Any) -> tuple[str | None, str | None]:
+    """Extract a canonical call ID from an original output receipt, rejecting bad or conflicting fields."""
+    if not isinstance(row, dict):
+        return None, "bad_original_output_type"
+    found: list[str] = []
+    for key in ("id", "call_id", "tool_call_id"):
+        if key not in row:
+            continue
+        val = row.get(key)
+        if not isinstance(val, str) or not val.strip():
+            return None, "bad_original_receipt_id_type"
+        found.append(val)
+    if not found:
+        return None, None
+    if len(set(found)) > 1:
+        return None, "conflicting_original_receipt_ids"
+    return found[0], None
+
+
 def replay_original_actions(
     view_dir: Path,
     actions: list[Any],
@@ -771,6 +790,9 @@ def replay_original_actions(
     if executor is None and not (docker_image and str(docker_image).strip()):
         return {
             "passed": False,
+            "verifier_passed": False,
+            "messages_matched": False,
+            "receipt_binding_errors": [],
             "host_execution_blocked": True,
             "reason": "host_execution_forbidden_by_default",
             "replayed_outputs": [],
@@ -793,8 +815,15 @@ def replay_original_actions(
 
     replayed_outputs: list[dict[str, Any]] = []
     message_diffs: list[int] = []
+    receipt_binding_errors: list[str] = []
+    seen_action_ids: set[str] = set()
+    seen_orig_ids: set[str] = set()
     retrieval_timeout_steps: list[int] = []
     tool_timeout_steps: list[int] = []
+
+    def _mark_diff(step_idx: int) -> None:
+        if step_idx not in message_diffs:
+            message_diffs.append(step_idx)
 
     with TemporaryDirectory(prefix="sb-action-replay-") as td:
         work = canonicalize_mount_path(td) / "env"
@@ -805,8 +834,15 @@ def replay_original_actions(
                 step = executor(work, script, timeout_s)
                 code = int(step.get("code", 1))
                 out = str(step.get("output", ""))
-                timed_out = bool(step["timed_out"]) if "timed_out" in step else False
-                is_retrieval = bool(step["is_retrieval"]) if "is_retrieval" in step else action_is_retrieval
+                if "timed_out" in step:
+                    if type(step["timed_out"]) is not bool:
+                        receipt_binding_errors.append(f"bad_executor_timed_out@{idx}")
+                        timed_out = False
+                    else:
+                        timed_out = step["timed_out"]
+                else:
+                    timed_out = False
+                is_retrieval = (step["is_retrieval"] is True) if "is_retrieval" in step else action_is_retrieval
             else:
                 cmd = build_solver_docker_cmd(
                     str(docker_image),
@@ -836,16 +872,60 @@ def replay_original_actions(
                     retrieval_timeout_steps.append(idx)
                 else:
                     tool_timeout_steps.append(idx)
-            if idx >= len(original_outputs) or (
-                original_outputs[idx].get("code") != code or original_outputs[idx].get("output") != out
-            ):
-                message_diffs.append(idx)
+
+            if call_id is not None:
+                if call_id in seen_action_ids:
+                    receipt_binding_errors.append(f"duplicate_action_call_id@{idx}:{call_id}")
+                    _mark_diff(idx)
+                else:
+                    seen_action_ids.add(call_id)
+
+            if idx >= len(original_outputs):
+                receipt_binding_errors.append(f"missing_original_receipt@{idx}")
+                _mark_diff(idx)
+            else:
+                orig_row = original_outputs[idx]
+                orig_id, id_err = _extract_receipt_id(orig_row)
+                if id_err:
+                    receipt_binding_errors.append(f"{id_err}@{idx}")
+                    _mark_diff(idx)
+                if orig_id is not None:
+                    if orig_id in seen_orig_ids:
+                        receipt_binding_errors.append(f"duplicate_original_receipt_id@{idx}:{orig_id}")
+                        _mark_diff(idx)
+                    else:
+                        seen_orig_ids.add(orig_id)
+                if call_id is not None:
+                    if orig_id is None and not id_err:
+                        receipt_binding_errors.append(f"missing_original_receipt_id@{idx}:{call_id}")
+                        _mark_diff(idx)
+                    elif orig_id is not None and orig_id != call_id:
+                        receipt_binding_errors.append(f"mismatched_original_receipt_id@{idx}:{call_id}!={orig_id}")
+                        _mark_diff(idx)
+
+                if isinstance(orig_row, dict):
+                    if "timed_out" in orig_row:
+                        if type(orig_row["timed_out"]) is not bool:
+                            receipt_binding_errors.append(f"bad_original_receipt_timed_out@{idx}")
+                            _mark_diff(idx)
+                        elif orig_row["timed_out"] is not timed_out:
+                            receipt_binding_errors.append(f"mismatched_timed_out@{idx}:{orig_row['timed_out']}!={timed_out}")
+                            _mark_diff(idx)
+                    elif call_id is not None:
+                        receipt_binding_errors.append(f"missing_original_receipt_timed_out@{idx}:{call_id}")
+                        _mark_diff(idx)
+                    if orig_row.get("code") != code or orig_row.get("output") != out:
+                        _mark_diff(idx)
+                else:
+                    _mark_diff(idx)
 
         sub_file = work / "out/submission.json"
         replayed_bytes = sub_file.read_bytes() if sub_file.is_file() and not sub_file.is_symlink() else b""
 
     if len(original_outputs) > len(actions):
-        message_diffs.extend(range(len(actions), len(original_outputs)))
+        for extra_idx in range(len(actions), len(original_outputs)):
+            receipt_binding_errors.append(f"extra_original_receipt@{extra_idx}")
+            _mark_diff(extra_idx)
 
     ver = verify_public_submission(
         view_dir,
@@ -875,8 +955,14 @@ def replay_original_actions(
             }
         )
     classification = classify_outcome(cls_input)
+    verifier_passed = classification["category"] == "passed"
+    messages_matched = len(message_diffs) == 0 and len(receipt_binding_errors) == 0
+    submission_bytes_equal = replayed_bytes == original_submission
     return {
-        "passed": classification["category"] == "passed",
+        "passed": bool(verifier_passed and messages_matched and submission_bytes_equal),
+        "verifier_passed": verifier_passed,
+        "messages_matched": messages_matched,
+        "receipt_binding_errors": receipt_binding_errors,
         "host_execution_blocked": True,
         "replayed_outputs": replayed_outputs,
         "message_diffs": message_diffs,
@@ -886,7 +972,7 @@ def replay_original_actions(
         "tool_timeout_steps": tool_timeout_steps,
         "submission_sha256": sub_sha,
         "original_submission_sha256": orig_sha,
-        "submission_bytes_equal": replayed_bytes == original_submission,
+        "submission_bytes_equal": submission_bytes_equal,
         "verification": ver,
         "classification": classification,
     }
