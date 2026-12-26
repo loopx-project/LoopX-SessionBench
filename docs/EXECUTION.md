@@ -37,7 +37,7 @@ Check how many marked positions the original selection includes. A cheap choice 
 ### Can a reader recognize a familiar view?
 
 The same command also reports `decision_bounds`. Imagine a reader who has
-memorized every labeled view in this family. Each field counts how many
+memorized every labeled view in this family. Each ceiling counts how many
 CI targets that reader can get right using just one source of information.
 Identical observations get the most frequent target in their group.
 The report omits labels, addresses and example text.
@@ -47,6 +47,7 @@ The report omits labels, addresses and example text.
 | `views` | Number of examples in the comparison |
 | `jsonl_bytes` | Size of the exported history file alone |
 | `metadata` | Session, kind, character count and UTF-8 text length at every address |
+| `unordered_text` | All exact record texts with repetitions, stripped of order and metadata |
 | `adaptive[k]` | Text at up to k addresses, choosing the next address based on previous observations, for k from 0 to 4 |
 
 For example, if two labeled histories have different file lengths and
@@ -139,3 +140,40 @@ Other interfaces may need different commands.
 Keep these synthetic controls out of the scored panel. They test access
 and scripted follow-ups. They cannot establish which commands an agent
 would choose or whether the information improved a repair.
+
+
+### Which changes have a matching control?
+
+Consider a failed deployment. The restart receipt names the active slot.
+Changing only that receipt might change the repair. Changing only the
+earlier rollout request should leave it alone. If both records always
+change together, either one can look sufficient. Include both kinds of
+comparison before attributing success to recovery reasoning.
+
+Read `decision_bounds.controls` separately from the ceilings. It classifies
+each unordered pair of views once. Session or event kind differences
+anywhere take precedence (`unaligned_metadata`). For the remaining pairs,
+compare exact text at matching addresses.
+
+| Changed records | Same target | Different target |
+|---|---|---|
+| Zero | `repeated` | `conflicting` |
+| One | `unchanged_target` | `changed_target` |
+| Two or more | `multiple` | `multiple` |
+
+`reversing_positions` counts distinct addresses among the one-record
+changes with different targets. One record can contain several facts.
+A position may matter in one context and be irrelevant in another.
+These are descriptions of the supplied labels. Check the actual behavior
+with crossed repairs before making a claim about implementation.
+Duplicate views inflate pair counts. Keep the family as the sampling unit.
+
+For a chronology check, exchange two reports while keeping their exact
+texts. If the target flips, `unordered_text` cannot distinguish the pair.
+A reader who knows the panel may still recognize it at a single address.
+Use the adaptive ceiling to see that remaining shortcut.
+
+中文说明　逐对核对哪些历史只改一条记录就会改变目标，哪些改动应保持目标不变。
+例如回滚申请和实际启动的分区可能不同。若两条记录总是一起变化，无法判断哪条起作用。
+交换报告顺序后再看忽略顺序的上限和单条记录的上限。配对数不能当作独立题数，
+实际修复仍需交叉验收。
