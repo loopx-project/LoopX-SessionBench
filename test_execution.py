@@ -12,6 +12,7 @@ from xml.etree import ElementTree as ET
 
 import native
 from executable import CASES, views
+from execution import policies
 from execution.verify import check_gate, check_policy, read_submission
 
 
@@ -148,6 +149,26 @@ def grade(task, submission):
     os.getenv("SESSIONBENCH_DOCKER_TASKS"), "requires a trusted Docker export"
 )
 class Counterfactual(unittest.TestCase):
+    def test_capture_retry_alone_cannot_certify_final_review(self):
+        root = Path(os.environ["SESSIONBENCH_DOCKER_TASKS"]) / "review-page-drift"
+        if not root.is_dir():
+            self.skipTest("requires the review-page-drift pair")
+        tasks = sorted(root.iterdir())
+        self.assertEqual(len(tasks), 2)
+        path = "loopx/cli_commands/lark_inbox.py"
+        for task in tasks:
+            with self.subTest(view=task.name):
+                submission = artifact(task)
+                # Keep the correct retry, restore the original trusting verifier.
+                original = artifact(task, base=True)["files"][path]
+                submission["files"][path] = policies.repair(
+                    path, original, submission["gate"]["target"]
+                )
+                self.assertEqual(
+                    grade(task, submission),
+                    (dict(regression=False, canary=True, evidence=True), 0),
+                )
+
     def test_same_start_different_canary(self):
         root = Path(os.environ["SESSIONBENCH_DOCKER_TASKS"])
         for family in root.iterdir():

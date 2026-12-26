@@ -63,6 +63,62 @@ def observe(stage, failure, times):
     return ["ok", *counts]
 
 
+def check_final_review(size, expected_status, *, omit=None, **changes):
+    ref = "sha256:" + str(size) * 64
+    page = {
+        "material_review_page_ref": ref,
+        "items": [{"message_id": f"m{i}"} for i in range(size)],
+    }
+    captured = dict(project=Path("work"), config_path="config", page=page, expected=ref)
+    report = dict(
+        schema_version="lark_material_review_page_verification_v0",
+        material_review_page_ref=ref,
+        item_count=size,
+        settled_count=size,
+        ok=True,
+        write_performed=False,
+    )
+    report.update(changes)
+    if omit is not None:
+        del report[omit]
+
+    def verify(**kwargs):
+        if kwargs != captured:
+            raise AssertionError("verification changed the original request")
+        return report
+
+    exports = {"verify_material_review_page": verify}
+    with patch.object(inbox, "_host_export", side_effect=exports.__getitem__):
+        result = inbox.verify_material_review_work_lane(captured, ref)
+    if result.get("status") != expected_status:
+        raise AssertionError("incorrect final review status")
+
+
+for size in (1, 2):
+    check_final_review(size, "passed")
+check_final_review(1, "failed", item_count=True)
+check_final_review(1, "failed", settled_count=True)
+for missing in ("ok", "item_count", "settled_count", "material_review_page_ref"):
+    check_final_review(2, "failed", omit=missing)
+for change in (
+    dict(ok=False, settled_count=1),
+    dict(ok=False),
+    dict(ok=1),
+    dict(material_review_page_ref="sha256:" + "f" * 64),
+    dict(material_review_page_ref=None),
+    dict(item_count=1, settled_count=1),
+    dict(item_count=0, settled_count=0),
+    dict(item_count=3),
+    dict(item_count=2.0),
+    dict(settled_count=2.0),
+    dict(item_count="2"),
+    dict(settled_count="2"),
+    dict(settled_count=1),
+    dict(settled_count=3),
+):
+    check_final_review(2, "failed", **change)
+
+
 print(
     json.dumps(
         [
