@@ -1,5 +1,6 @@
 """Follow the public incident records without using the answer key to select rows."""
 
+from itertools import combinations
 import string
 import unittest
 
@@ -12,6 +13,26 @@ SHAPE = str.maketrans(
     string.ascii_lowercase + string.ascii_uppercase + string.digits,
     "a" * 26 + "A" * 26 + "0" * 10,
 )
+
+
+def session_picks(history, *, adjacent):
+    """Take two fixed tool positions per session before the shared tail."""
+    sessions = {}
+    for row in history[:-20]:
+        if row["kind"] == "tool_result":
+            sessions.setdefault(row["session"], []).append(row["seq"])
+    width = max(map(len, sessions.values()))
+    for step in (1, -1):
+        groups = [rows[::step] for rows in sessions.values()]
+        # Include the one-slot window at the far edge.
+        pairs = (
+            zip(range(width), range(1, width + 1))
+            if adjacent
+            else combinations(range(width + 1), 2)
+        )
+        for i, j in pairs:
+            picks = [g[k] for g in groups for k in (i, j) if k < len(g)]
+            yield step, (i, j), picks[:5]
 
 
 class MissingBinding(Exception):
@@ -208,16 +229,9 @@ class IncidentCores(unittest.TestCase):
             _, _, history, key = bench.load(name)
             required = {link["seq"] for link in bench.evidence(key)}
             tail = {row["seq"] for row in history[-20:]}
-            sessions = {}
-            for row in history[:-20]:
-                if row["kind"] == "tool_result":
-                    sessions.setdefault(row["session"], []).append(row["seq"])
-            for reverse in (False, True):
-                groups = [rows[::-1] if reverse else rows for rows in sessions.values()]
-                for start in range(max(map(len, groups))):
-                    picks = [i for rows in groups for i in rows[start : start + 2]]
-                    with self.subTest(task=name, reverse=reverse, offset=start):
-                        self.assertFalse(required <= tail.union(picks[:5]))
+            for step, slots, picks in session_picks(history, adjacent=True):
+                with self.subTest(task=name, step=step, slots=slots):
+                    self.assertFalse(required <= tail.union(picks))
 
     def test_callback_order(self):
         self.check_chain(

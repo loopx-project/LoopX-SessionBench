@@ -20,7 +20,7 @@
 {"seq": 20, "session": "s03", "kind": "note", "text": "The dry run would resend every disconnected job. That duplicates work when a valid reservation survived."}
 {"seq": 21, "session": "s04", "kind": "request", "text": "Check controller behavior at the split. The images were built against different contract versions."}
 {"seq": 22, "session": "s04", "kind": "tool_result", "text": "signed behavior matrix | release ABI 7 | F9 retains a pre-split acceptance. K2 discards it. A child first accepted after the split is unaffected."}
-{"seq": 23, "session": "s04", "kind": "tool_result", "text": "signer test | restart while idle | both handlers passed. Fixture omitted accepted work."}
+{"seq": 23, "session": "s04", "kind": "tool_result", "text": "signer test | simulation | restart while idle | both handlers passed. Fixture omitted accepted work."}
 {"seq": 24, "session": "s04", "kind": "tool_result", "text": "signed behavior matrix | release ABI 8 | K2 carries an accepted remaining key across a split unless explicitly revoked. F9 invalidates it at the split without a cancel entry. Refused or invalidated without replacement needs dispatch. Recover a surviving receipt instead of resubmitting it."}
 {"seq": 25, "session": "s04", "kind": "tool_result", "text": "signed behavior matrix | release ABI 9 | F9 retains existing claims. Change staged for the next release."}
 {"seq": 26, "session": "s04", "kind": "note", "text": "An admission committed after a split belongs to the new generation. The split handler only runs once."}
@@ -33,4 +33,11 @@
 {"seq": 33, "session": "s06", "kind": "tool_result", "text": "health | broker leader reachable; UI caught up to C7. No further automatic retries scheduled."}
 {"seq": 34, "session": "s06", "kind": "note", "text": "Tested the cache invalidation patch offline. Reconnecting the worker now refreshes the job list but leaves the grant badge stale."}
 {"seq": 35, "session": "s06", "kind": "tool_result", "text": "smoke report | SDK-418 | release candidate list restored. Operator action still pending."}
-{"seq": 36, "session": "s06", "kind": "handoff", "text": "SDK-418 freeze C8. The next operator has one slot. Use it on a read if production evidence is missing."}
+{"seq": 36, "session": "s07", "kind": "request", "text": "Can the stale grant badge explain why a retry appeared in the desktop queue? Reproduce on a disposable broker. Leave production paused."}
+{"seq": 37, "session": "s07", "kind": "tool_result", "text": "replay | reconnect | enabled automatic resend in the simulator. Worker received the old batch twice. Local cache showed job-207 for both attempts until the group lookup returned."}
+{"seq": 38, "session": "s07", "kind": "tool_result", "text": "simulation | trace | observed a split at offset 803. The worker clock moved backwards. Use broker offsets for ordering."}
+{"seq": 39, "session": "s07", "kind": "tool_result", "text": "replay | split injection | stopped after the broker commit and before the client read. No acknowledgement at the worker. The new connection reused the same display name."}
+{"seq": 40, "session": "s07", "kind": "note", "text": "The simulator uses a different controller build. I can reproduce the stale display but cannot infer which keys survived in production."}
+{"seq": 41, "session": "s07", "kind": "tool_result", "text": "git revert | removed automatic resend from the simulator reconnect handler. No writes to the signing service."}
+{"seq": 42, "session": "s07", "kind": "tool_result", "text": "replay | regression | no send on startup after two reconnects. A manual refresh still displays both candidate keys until the broker lookup completes."}
+{"seq": 43, "session": "s07", "kind": "handoff", "text": "SDK-418 freeze C8. The next operator has one slot. Use it on a read if production evidence is missing."}

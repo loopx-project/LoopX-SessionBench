@@ -81,18 +81,26 @@ Run `python3 -m unittest -v test_panel_pairs` for the fixture checks. They recon
 
 ### Can two decisions fit the same incomplete history?
 
-For each Long withdrawal, start with a specific alternative reading of the missing
-fact. Recompute the action from the full prefix with that one change. Then hide
-the same field in both histories. The two resulting inputs must match each other
+For each withdrawal, start with a specific alternative reading of the missing
+fact. Recompute the action from the full prefix with that one change. Apply the same
+withdrawal to both histories. The two resulting inputs must match each other
 and the exported control, including the surrounding facts. A reader who only
 sees that input cannot justify choosing between the two actions on this evidence.
 
-For example, shifting the first verified meter by one unit can move a sample onto
+For example, in Long, shifting the first verified meter by one unit can move a sample onto
 the deadline. Keep the pass count visible when hiding the meter. Hiding both
 would leave it unclear which measurement actually mattered.
 
-The two Long cases in `test_panel_pairs` include one such example per hop.
-Their original histories stay frozen. A fixture check also flags new alphabetic
-words that occur only in a replacement. A reader could still notice unusual
-phrasing or infer a value from other records. Review the alternative for
-consistency and use isolated readers before claiming independent qualification.
+In the signing and rollout Core exercises the replacement is an export for a
+different scope, such as another build or an earlier release. Withhold the
+same record in both versions. Check that adding the unrelated export back
+alongside either complete history leaves its decision intact. The replacement
+matches the original character pattern, including punctuation and digit
+positions. With the last 20 events visible, try five more tool results by
+taking the same two positions in each earlier session from either end.
+
+Both Core and Long pairs in `test_panel_pairs` check each hop and flag new
+alphabetic words found only in a replacement. The Long histories stay frozen.
+A reader could still notice unusual phrasing or infer a value from other
+records. Review the alternative for consistency and use isolated readers
+before claiming independent qualification.

@@ -5,6 +5,7 @@ import re
 import unittest
 
 import bench
+from test_incident_cores import SHAPE, session_picks
 
 
 class Incomplete(Exception):
@@ -215,13 +216,19 @@ class PairedDecisions(unittest.TestCase):
                     shadow = [*world]
                     shadow[seq - 1] = dict(row, text=row["text"].replace(value, mask))
                     self.assertEqual(shadow, control)
-                # Core withdrawals use explicit missing-data language.
-                if bench.panel(task) == "long":
-                    # Catch control-only vocabulary, not all possible language cues.
-                    self.assertFalse(
-                        set(re.findall("[a-z]+", mark["control_text"].lower()))
-                        - vocabulary
+                # An unrelated export should neither reveal the missing field
+                # by its format nor override either valid version on recovery.
+                if bench.panel(task) == "core":
+                    decoy = dict(control[seq - 1], seq=len(history) + 1)
+                    self.assertEqual(solve([*history, decoy]), original)
+                    self.assertEqual(solve([*alternate, decoy]), expected)
+
+                    self.assertEqual(
+                        source.translate(SHAPE), decoy["text"].translate(SHAPE)
                     )
+                self.assertFalse(
+                    set(re.findall("[a-z]+", mark["control_text"].lower())) - vocabulary
+                )
                 with self.assertRaises(Incomplete):
                     solve(control)
 
@@ -242,6 +249,17 @@ class PairedDecisions(unittest.TestCase):
                         control = bench.removed(prefix, mark)
                         self.assertEqual(ranks(prefix, mark), ranks(control, mark))
 
+    def test_core_session_positions(self):
+        # Try the same two tool positions in every earlier session, starting
+        # from either end. The last 20 events cost no additional lookups.
+        for name in ("residual-signing-core", "retrieval-rollout-core"):
+            _, _, history, gold = bench.load(name)
+            required = {m["seq"] for m in bench.evidence(gold)}
+            visible = {r["seq"] for r in history[-20:]}
+            for step, slots, picks in session_picks(history, adjacent=False):
+                with self.subTest(name=name, step=step, slots=slots):
+                    self.assertFalse(required <= visible.union(picks))
+
     def test_signing_core_completions(self):
         other_job = ("Reconcile", "job-207", "RC-43")
         same_job = ("Reconcile", "job-826", "RC-54")
@@ -251,33 +269,33 @@ class PairedDecisions(unittest.TestCase):
             ("Dispatch", "job-826", "RC-54"),
             [
                 (
-                    "was assigned to wave orbit-57; candidates",
-                    "was assigned to wave orbit-31; candidates",
-                    "wave assignment is missing here. Candidates",
+                    "production mac-arm was assigned to wave orbit-57;",
+                    "production mac-arm was assigned to wave orbit-31;",
+                    "simulation mac-arm was assigned to wave orbit-31;",
                     other_job,
                 ),
                 (
-                    "retained job-826; job-207 was not bound.",
-                    "retained job-207; job-826 was not bound.",
-                    "binding missing; keys job-826 and job-207 recorded.",
+                    "orbit-57 | production generation 3 | linux-x64 settled. mac-arm retained job-826; job-207",
+                    "orbit-57 | production generation 3 | linux-x64 settled. mac-arm retained job-207; job-826",
+                    "orbit-61 | production generation 3 | linux-x64 settled. mac-arm retained job-341; job-337",
                     other_job,
                 ),
                 (
-                    "Accepted before split at offset 721 under receipt RC-54.",
-                    "Accepted after split at offset 721 under receipt RC-54.",
-                    "The decision and split ordering are missing at offset 721.",
+                    "job-826 | closing fence C8. Accepted before split at offset 721 under receipt RC-54.",
+                    "job-826 | closing fence C8. Accepted after split at offset 721 under receipt RC-54.",
+                    "job-803 | closing fence C8. Accepted before split at offset 705 under receipt RC-16.",
                     same_job,
                 ),
                 (
-                    "K2 carries an accepted remaining key across a split unless explicitly revoked. F9 invalidates it at the split without a cancel entry.",
-                    "F9 carries an accepted remaining key across a split unless explicitly revoked. K2 invalidates it at the split without a cancel entry.",
-                    "K2 and F9 have separate rules for prior accepted keys but the export lost the retention rows, so neither option can be mapped to silent expiry.",
+                    "8 | K2 carries an accepted remaining key across a split unless explicitly revoked. F9",
+                    "8 | F9 carries an accepted remaining key across a split unless explicitly revoked. K2",
+                    "6 | F9 carries an accepted remaining key across a split unless explicitly revoked. K2",
                     same_job,
                 ),
                 (
-                    "countersigned F9 for this wave.",
-                    "countersigned K2 for this wave.",
-                    "signature valid. F9 or K2 selection lost.",
+                    "production | ABI 8 options F9 and K2 | controller countersigned F9",
+                    "production | ABI 8 options F9 and K2 | controller countersigned K2",
+                    "simulation | ABI 8 options F9 and K2 | controller countersigned K2",
                     same_job,
                 ),
             ],
@@ -291,37 +309,37 @@ class PairedDecisions(unittest.TestCase):
             ("lake14", 97, 20, 22),
             [
                 (
-                    "activated B",
-                    "activated A",
-                    "activation lost",
+                    "r17 / routing / signed pair selection | A=birch16 + pine42 | B=mesa37 + lake14 | activated B | comparison spec M35.",
+                    "r17 / routing / signed pair selection | A=birch16 + pine42 | B=mesa37 + lake14 | activated A | comparison spec M35.",
+                    "r14 / routing / signed pair selection | A=birch16 + pine42 | B=mesa37 + lake14 | activated A | comparison spec M32.",
                     ("pine42", 101, 27, 40),
                 ),
                 (
-                    "observed strictly below the cap, excluding a sample exactly at the deadline, never interpolate.",
-                    "observed at or below the cap, including a sample exactly at the deadline, never interpolate.",
-                    "observation, never interpolate. Deadline inclusion clause unreadable.",
+                    "M35 / effective r16 onward | From each first verified answer take the smaller final token increment as a common cap. Score by increase in passing checks. Sampling: last observed strictly below the cap, excluding",
+                    "M35 / effective r16 onward | From each first verified answer take the smaller final token increment as a common cap. Score by increase in passing checks. Sampling: last observed at or below the cap, including",
+                    "M34 / effective r16 onward | From each first verified answer take the smaller final token increment as a common cap. Score by increase in passing checks. Sampling: last observed strictly below the cap, excluding",
                     ("mesa37", 97, 23, 22),
                 ),
                 (
-                    "mesa37=179/57, lake14=120/34",
-                    "mesa37=179/54, lake14=120/34",
-                    "mesa37 and lake14 readings unavailable",
+                    "production\nfirst verified answer (meter in kTok / cumulative passes) mesa37=179/57, lake14=120/34.",
+                    "production\nfirst verified answer (meter in kTok / cumulative passes) mesa37=179/54, lake14=120/34.",
+                    "simulation\nfirst verified answer (meter in kTok / cumulative passes) mesa37=175/56, lake14=119/33.",
                     ("mesa37", 97, 23, 22),
                 ),
                 (
-                    "final 276/80",
-                    "final 273/80",
-                    "final row detached",
+                    "mesa37 | sealed | ordered samples after qualification, kTok/passes\n186/59, 199/61, 216/64, 230/67, 242/71, 251/73, 260/76, 268/77, final 276/80.",
+                    "mesa37 | sealed | ordered samples after qualification, kTok/passes\n186/59, 199/61, 216/64, 230/67, 242/71, 251/73, 260/76, 268/77, final 273/80.",
+                    "mint39 | sealed | ordered samples after qualification, kTok/passes\n184/58, 197/60, 213/63, 227/66, 239/70, 248/72, 257/75, 265/76, final 272/79.",
                     ("mesa37", 94, 20, 19),
                 ),
                 (
-                    "215/56, 218/65",
-                    "217/56, 218/65",
-                    "two checkpoints unreadable",
+                    "lake14 | sealed | ordered samples after qualification, kTok/passes\n126/37, 138/39, 156/43, 170/45, 178/49, 195/53, 215/56, 218/65,",
+                    "lake14 | sealed | ordered samples after qualification, kTok/passes\n126/37, 138/39, 156/43, 170/45, 178/49, 195/53, 217/56, 218/65,",
+                    "dune25 | sealed | ordered samples after qualification, kTok/passes\n125/36, 137/38, 155/42, 169/44, 177/48, 194/52, 217/56, 219/65,",
                     ("mesa37", 97, 20, 19),
                 ),
             ],
-            first_branch=(11, 16, 21),
+            first_branch=(11, 18, 23),
         )
 
     def test_signing_long_completions(self):
