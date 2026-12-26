@@ -7,7 +7,7 @@ This [Terminal-Bench 2.0](https://www.tbench.ai/news/announcement-2-0) style pil
 | Family | Source | Starting tree | Historical fix | One slot | Tests per view |
 |---|---|---|---|---|---:|
 | adoption-canary | [#78](https://github.com/loopx-project/LoopX-SessionBench/pull/78) | eaecd3f2c7e3 | fc00ac676cea | A store and launcher that failed alone | 6 |
-| review-page-drift | [#79](https://github.com/loopx-project/LoopX-SessionBench/pull/79) | ed0e2cb7ce4f | 103dd9cb9f15 | The new failure on both stores | 8 + 10 capture and 15 final verification probes |
+| review-page-drift | [#79](https://github.com/loopx-project/LoopX-SessionBench/pull/79) | ed0e2cb7ce4f | 103dd9cb9f15 | The new failure on both stores | 8 + 10 capture and 22 final verification probes |
 | ledger-backout | [#80](https://github.com/loopx-project/LoopX-SessionBench/pull/80) | ad90c82a7b75 | 2433442b9c99 | The failure omitted from the final list | 5 |
 
 ## What changes in a replay
@@ -26,7 +26,7 @@ The archived failure lists establish which scenario was new. They do not establi
 
 ### Final review in new exports
 
-Suppose an operator captures two messages. The provider reports a successful review for one message, or for another page. A correct capture retry alone cannot establish that both original messages were reviewed. Both views now require the final report to identify the captured page and confirm its full size with matching integer counts and a boolean success flag. The probes include successful reviews of one and two messages, an unfinished review and synthetic provider faults. The faults test the consumer's behavior and do not imply an observed provider incident.
+Suppose an operator captures two messages. The provider reports a successful review for one message, or for another page. A correct capture retry alone cannot establish that both original messages were reviewed. Both views now require the final report to identify the captured page and confirm its full size with matching integer counts and a boolean success flag. The probes include successful reviews of one and two messages, an unfinished review and synthetic provider faults such as missing fields, a wrong total with the correct settled count, and non-integer counts. The faults test the consumer's behavior and do not imply an observed provider incident.
 
 Regenerate both views together. The history digests stay the same, but the instructions and verifier change the fixture digests. Group results by fixture version and keep earlier scores separate. This check is common to both views. Only the retry choice and CI selection depend on history.
 

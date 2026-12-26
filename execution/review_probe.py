@@ -63,7 +63,7 @@ def observe(stage, failure, times):
     return ["ok", *counts]
 
 
-def check_final_review(size, expected_status, **changes):
+def check_final_review(size, expected_status, *, omit=None, **changes):
     ref = "sha256:" + str(size) * 64
     page = {
         "material_review_page_ref": ref,
@@ -79,6 +79,8 @@ def check_final_review(size, expected_status, **changes):
         write_performed=False,
     )
     report.update(changes)
+    if omit is not None:
+        del report[omit]
 
     def verify(**kwargs):
         if kwargs != captured:
@@ -96,6 +98,8 @@ for size in (1, 2):
     check_final_review(size, "passed")
 check_final_review(1, "failed", item_count=True)
 check_final_review(1, "failed", settled_count=True)
+for missing in ("ok", "item_count", "settled_count", "material_review_page_ref"):
+    check_final_review(2, "failed", omit=missing)
 for change in (
     dict(ok=False, settled_count=1),
     dict(ok=False),
@@ -104,6 +108,9 @@ for change in (
     dict(material_review_page_ref=None),
     dict(item_count=1, settled_count=1),
     dict(item_count=0, settled_count=0),
+    dict(item_count=3),
+    dict(item_count=2.0),
+    dict(settled_count=2.0),
     dict(item_count="2"),
     dict(settled_count="2"),
     dict(settled_count=1),
