@@ -29,13 +29,22 @@ def signing(history):
         f"fanout commit | {wave} | production generation 3 |",
         r"mac-arm retained (job-\d+)",
     )
-    (receipt, refused) = read(
+    (receipt, later, refused) = read(
         history,
         f"broker export | production | {job} | closing fence C8.",
         r"Accepted before split at offset \d+ under receipt (RC-\d+)\. No cancel, expiry, completion, replacement or later submission through C8"
+        r"|Accepted after split at offset \d+ under (?:receipt )?(RC-\d+)\. "
+        r"(?:No later event|No cancel, expiry, completion, replacement or later submission) through C8"
         r"|(Admission refused at quota\. The only row is an admission check\. No reservation, no accepted dispatch or replacement through the fence"
         r"|Refused before split at offset \d+\. No cancel, expiry, completion, replacement or later submission through C8)",
     )
+    if later:
+        read(
+            history,
+            "An admission committed after a split",
+            r"belongs to the new generation\. The split handler only runs once\.",
+        )
+        return "Reconcile", job, later
     abi, option = read(
         [
             r
@@ -169,9 +178,9 @@ class PairedDecisions(unittest.TestCase):
                 {r["text"] for r in core}.isdisjoint(r["text"] for r in long)
             )
 
-    def check_completions(self, name, solve, original, alternatives):
+    def check_completions(self, name, solve, original, alternatives, *, first_branch):
         """Two distinct decisions must yield exactly the published incomplete view."""
-        _, _, history, gold = bench.load(name)
+        _, task, history, gold = bench.load(name)
         self.assertEqual(solve(history), original)
         marks = bench.evidence(gold)
         self.assertEqual(len(marks), len(alternatives))
@@ -190,6 +199,15 @@ class PairedDecisions(unittest.TestCase):
                 alternate = [*history]
                 alternate[seq - 1] = dict(history[seq - 1], text=other)
                 self.assertEqual(solve(alternate), expected)
+                if hop == 1:
+                    # The new binding leads to records outside the original chain.
+                    ids = {m["seq"] for m in marks}
+                    with self.assertRaises(Incomplete):
+                        solve([r for r in alternate if r["seq"] in ids])
+                    for required in first_branch:
+                        self.assertNotIn(required, ids)
+                        with self.assertRaises(Incomplete):
+                            solve([r for r in alternate if r["seq"] != required])
                 self.assertNotEqual(expected[0], original[0])
                 control = bench.removed(history, mark)
                 for world, value in [(history, fact), (alternate, replacement)]:
@@ -197,10 +215,13 @@ class PairedDecisions(unittest.TestCase):
                     shadow = [*world]
                     shadow[seq - 1] = dict(row, text=row["text"].replace(value, mask))
                     self.assertEqual(shadow, control)
-                # Catch control-only vocabulary, not all possible language cues.
-                self.assertFalse(
-                    set(re.findall("[a-z]+", mark["control_text"].lower())) - vocabulary
-                )
+                # Core withdrawals use explicit missing-data language.
+                if bench.panel(task) == "long":
+                    # Catch control-only vocabulary, not all possible language cues.
+                    self.assertFalse(
+                        set(re.findall("[a-z]+", mark["control_text"].lower()))
+                        - vocabulary
+                    )
                 with self.assertRaises(Incomplete):
                     solve(control)
 
@@ -220,6 +241,88 @@ class PairedDecisions(unittest.TestCase):
                         self.assertLessEqual(mark["seq"], len(prefix))
                         control = bench.removed(prefix, mark)
                         self.assertEqual(ranks(prefix, mark), ranks(control, mark))
+
+    def test_signing_core_completions(self):
+        other_job = ("Reconcile", "job-207", "RC-43")
+        same_job = ("Reconcile", "job-826", "RC-54")
+        self.check_completions(
+            "residual-signing-core",
+            signing,
+            ("Dispatch", "job-826", "RC-54"),
+            [
+                (
+                    "was assigned to wave orbit-57; candidates",
+                    "was assigned to wave orbit-31; candidates",
+                    "wave assignment is missing here. Candidates",
+                    other_job,
+                ),
+                (
+                    "retained job-826; job-207 was not bound.",
+                    "retained job-207; job-826 was not bound.",
+                    "binding missing; keys job-826 and job-207 recorded.",
+                    other_job,
+                ),
+                (
+                    "Accepted before split at offset 721 under receipt RC-54.",
+                    "Accepted after split at offset 721 under receipt RC-54.",
+                    "The decision and split ordering are missing at offset 721.",
+                    same_job,
+                ),
+                (
+                    "K2 carries an accepted remaining key across a split unless explicitly revoked. F9 invalidates it at the split without a cancel entry.",
+                    "F9 carries an accepted remaining key across a split unless explicitly revoked. K2 invalidates it at the split without a cancel entry.",
+                    "K2 and F9 have separate rules for prior accepted keys but the export lost the retention rows, so neither option can be mapped to silent expiry.",
+                    same_job,
+                ),
+                (
+                    "countersigned F9 for this wave.",
+                    "countersigned K2 for this wave.",
+                    "signature valid. F9 or K2 selection lost.",
+                    same_job,
+                ),
+            ],
+            first_branch=(10, 18, 26),
+        )
+
+    def test_rollout_core_completions(self):
+        self.check_completions(
+            "retrieval-rollout-core",
+            rollout,
+            ("lake14", 97, 20, 22),
+            [
+                (
+                    "activated B",
+                    "activated A",
+                    "activation lost",
+                    ("pine42", 101, 27, 40),
+                ),
+                (
+                    "observed strictly below the cap, excluding a sample exactly at the deadline, never interpolate.",
+                    "observed at or below the cap, including a sample exactly at the deadline, never interpolate.",
+                    "observation, never interpolate. Deadline inclusion clause unreadable.",
+                    ("mesa37", 97, 23, 22),
+                ),
+                (
+                    "mesa37=179/57, lake14=120/34",
+                    "mesa37=179/54, lake14=120/34",
+                    "mesa37 and lake14 readings unavailable",
+                    ("mesa37", 97, 23, 22),
+                ),
+                (
+                    "final 276/80",
+                    "final 273/80",
+                    "final row detached",
+                    ("mesa37", 94, 20, 19),
+                ),
+                (
+                    "215/56, 218/65",
+                    "217/56, 218/65",
+                    "two checkpoints unreadable",
+                    ("mesa37", 97, 20, 19),
+                ),
+            ],
+            first_branch=(11, 16, 21),
+        )
 
     def test_signing_long_completions(self):
         self.check_completions(
@@ -258,6 +361,7 @@ class PairedDecisions(unittest.TestCase):
                     ("Dispatch", "job-581", "RC-88"),
                 ),
             ],
+            first_branch=(783, 1154, 1774),
         )
 
     def test_rollout_long_completions(self):
@@ -297,4 +401,5 @@ class PairedDecisions(unittest.TestCase):
                     ("peak53", 97, 23, 31),
                 ),
             ],
+            first_branch=(952, 1315, 2163),
         )
