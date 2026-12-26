@@ -3,6 +3,7 @@
 import argparse
 from collections import Counter, defaultdict
 from functools import cache
+from itertools import combinations
 import json
 import re
 
@@ -86,6 +87,38 @@ def measure(family, history, limit):
     )
 
 
+def _control_pairs(panel):
+    """Classify each pair once. Sequence alignment is checked by decision_bounds."""
+    counts = dict(
+        changed_target=0,
+        unchanged_target=0,
+        conflicting=0,
+        repeated=0,
+        multiple=0,
+        unaligned_metadata=0,
+    )
+    positions = set()
+    for (left, a), (right, b) in combinations(panel, 2):
+        changes = []
+        for x, y in zip(a, b, strict=True):
+            if x.get("session") != y.get("session") or x.get("kind") != y.get("kind"):
+                counts["unaligned_metadata"] += 1
+                break
+            if x["text"] != y["text"]:
+                changes.append(x["seq"])
+        else:
+            if not changes:
+                counts["repeated" if left == right else "conflicting"] += 1
+            elif len(changes) > 1:
+                counts["multiple"] += 1
+            elif left == right:
+                counts["unchanged_target"] += 1
+            else:
+                counts["changed_target"] += 1
+                positions.add(changes[0])
+    return dict(**counts, reversing_positions=len(positions))
+
+
 def decision_bounds(examples):
     """Best in-sample counts for a reader that already knows the labeled panel."""
     panel = list(examples)
@@ -148,8 +181,11 @@ def decision_bounds(examples):
     pool = frozenset(range(len(panel)))
     sizes = partition(len(history_bytes(h)) for h in histories)
     shapes = partition(metadata(h) for h in histories)
+    unordered = partition(tuple(sorted(r["text"] for r in h)) for h in histories)
     return dict(
         views=len(panel),
+        controls=_control_pairs(panel),
+        unordered_text=sum(map(majority, unordered)),
         jsonl_bytes=sum(map(majority, sizes)),
         metadata=sum(map(majority, shapes)),
         adaptive=[best(pool, depth) for depth in range(5)],

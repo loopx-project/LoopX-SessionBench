@@ -190,3 +190,56 @@ class DecisionBounds(unittest.TestCase):
         self.assertEqual(result["decision_bounds"]["jsonl_bytes"], 2)
         self.assertFalse(result["both_correct"])
         self.assertEqual([r["status"] for r in result["views"]], ["abstained"] * 2)
+
+    def test_matched_changes_and_placebos(self):
+        from itertools import product
+
+        # A delivery depends on the installed image, the active slot and
+        # the signed build. A stale deployment plan is independent of all three.
+        rows = [(str(v[:3].count("1") % 2), v) for v in product("01", repeat=4)]
+        result = self.bounds(rows)
+        self.assertEqual(result["adaptive"], [8, 8, 8, 16, 16])
+        self.assertEqual(
+            result["controls"],
+            dict(
+                changed_target=24,
+                unchanged_target=8,
+                reversing_positions=3,
+                conflicting=0,
+                repeated=0,
+                multiple=88,
+                unaligned_metadata=0,
+            ),
+        )
+        self.assertEqual(result, self.bounds(reversed(rows)))
+
+    def test_order_and_text_changes_are_different_controls(self):
+        result = self.bounds([("north", ["hot", "cold"]), ("south", ["cold", "hot"])])
+        self.assertEqual(result["unordered_text"], 1)
+        self.assertEqual(result["adaptive"][1], 2)
+        self.assertEqual(result["controls"]["multiple"], 1)
+        self.assertEqual(result["controls"]["reversing_positions"], 0)
+        # Preserve multiplicity even when the vocabulary is identical.
+        self.assertEqual(self.bounds([("x", "aab"), ("y", "abb")])["unordered_text"], 2)
+
+    def test_conflicts_and_session_changes_are_not_reversals(self):
+        record = dict(seq=72, session="alpha", kind="message", text="restart")
+        panel = [
+            ("x", [record]),
+            ("x", [record]),
+            ("y", [record]),
+            ("z", [dict(record, session="beta", text="abort")]),
+            ("z", [dict(record, kind="tool", text="abort")]),
+        ]
+        controls = decision_bounds(panel)["controls"]
+        self.assertEqual(controls["repeated"], 1)
+        self.assertEqual(controls["conflicting"], 2)
+        self.assertEqual(controls["unaligned_metadata"], 7)
+        self.assertEqual(controls["changed_target"], 0)
+        self.assertEqual(controls["reversing_positions"], 0)
+
+    def test_a_position_can_flip_the_target_only_in_some_contexts(self):
+        result = self.bounds([("x", "00"), ("x", "10"), ("y", "01"), ("x", "11")])
+        self.assertEqual(result["controls"]["changed_target"], 2)
+        self.assertEqual(result["controls"]["unchanged_target"], 2)
+        self.assertEqual(result["controls"]["reversing_positions"], 2)
