@@ -60,3 +60,35 @@ A view needs all three checks. A family needs both independently solved views. T
 Export `--state-only` separately to omit the history contents while preserving the original brief and starting code. Compare `regression` and `canary` with the original at equal budget, ignoring citations in both for this comparison. Report each component and the paired result separately per [metrics](METRICS.md). Reserve held-out claims for new private families. Oracle runs test the harness. Independently inspect solutions for fixture-specific logic, pytest interference and alternate evidence before accepting agent scores. Python submissions share a process with pytest, so these checks alone cannot certify hostile submissions.
 
 To add a family, pin its reviewed task tree and a direct parent/fix pair in `CASES`. Choose a real operational decision with mutually exclusive answers, a single historical replacement that changes it, a parameterized regression and an adjacent valid path. Check pre-fix failure, both repairs, both crossed submissions and missing evidence. Recheck the public/private boundary before any publication.
+
+## Check access before a study
+
+Use a trusted **public** export with multiple sessions and its local Docker
+image. Set the [native dependencies and task path](EXPERIMENTS.md#operate-a-single-trial)
+first. These checks make no model requests.
+
+```bash
+python3 -m unittest -v test_native_access
+python3 test_native_access.py "$SESSIONBENCH_NATIVE_TASK" "$run/final/submission.mjs"
+```
+
+The first command checks sess, Obelisk, BM25 and free file access. Two
+disposable copies of the history contain the same two build records. Only
+the final dispatch changes. The driver looks up the ticket, reads the
+selected build from the response and uses it to find an earlier receipt.
+The state-only control gets no match for the same file search. An idle
+BM25 solver makes zero calls even though setup checks the CLI. Neither
+the exported tasks nor the original images are changed.
+
+The second command is optional for a frozen module that accepts
+`recall TERM` and returns verbatim text. It reports two views separately.
+`selected_proof` checks each response for the receipt **bound to the
+selected build**. For example, `[false, true]` means only the follow-up
+returned that receipt. `[true, false]` means it appeared early and was
+missing on the retry. An empty list means the first response gave no
+unambiguous build to follow. Check errors, clipping and timeout as well.
+Other interfaces may need different commands.
+
+Keep these synthetic controls out of the scored panel. They test access
+and scripted follow-ups. They cannot establish which commands an agent
+would choose or whether the information improved a repair.
