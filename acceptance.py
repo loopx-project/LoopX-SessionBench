@@ -125,8 +125,13 @@ def diagnosis(row):
 
 def outcome(row):
     validate_budget(row)
-    if row.get("invalid") is True and row["full"] is False:
-        if any(row.get(k) for k in ("common", "regression", "canary", "evidence")):
+    invalid = row.get("invalid", False)
+    if type(invalid) is not bool:
+        raise ValueError("expected boolean invalid flag")
+    if invalid:
+        if row.get("full") is not False or any(
+            row.get(k) for k in ("common", "regression", "canary", "evidence")
+        ):
             raise ValueError("contradictory invalid submission")
         return False, False
     if any(type(row[k]) is not bool for k in ("regression", "canary", "evidence")):

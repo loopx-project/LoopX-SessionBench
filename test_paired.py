@@ -239,6 +239,7 @@ console.log(argv[0] === 'second' ? 'next page' : 'ok');""")
             ("study", "other"),
             ("round", 1),
             ("view", "aw"),
+            ("invalid", True),
             ("model", "other"),
             ("arm", "free"),
             ("sha256", "wrong"),
