@@ -1,0 +1,122 @@
+{
+  "schema": "loopx_sessionbench_canonical_trajectory_v1",
+  "pair": "demo-pair-a",
+  "target": "mode_strict",
+  "provenance": {
+    "harness": "synthetic",
+    "teacher_model": "synthetic-teacher-v1",
+    "source_run": "fixture_v1"
+  },
+  "verification": {
+    "checks": {
+      "regression": true,
+      "behavior": true,
+      "canary": true,
+      "evidence": true,
+      "full": true
+    },
+    "interface_ok": true,
+    "gate": {
+      "target": "mode_strict",
+      "evidence": [
+        104
+      ],
+      "sha256": "be8b683a1971fc6afdf490fbc6e849b86f48ead12e7645ab2a704526c63aea5f",
+      "tool_call_id": "call_2",
+      "script_sha256": "31c93824aaee5fa8e16f2064df263df7fb1933636db4b669935e251bc04dc3a0"
+    },
+    "submission": {
+      "sha256": "9d38b5c34fb470bc28ee5cb59471449ceb77f925f478bcc0944c9397c532f550",
+      "files": [
+        "gate.json",
+        "policy.py"
+      ],
+      "exit_code": 0,
+      "tool_call_id": "call_2",
+      "script_sha256": "31c93824aaee5fa8e16f2064df263df7fb1933636db4b669935e251bc04dc3a0"
+    }
+  },
+  "token_accounting": {
+    "status": "measured",
+    "prompt_tokens": 1200,
+    "cache_read_tokens": 800,
+    "completion_tokens": 220,
+    "thinking_tokens": 0,
+    "total_tokens": 1420
+  },
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "shell",
+        "description": "Run a shell command in the isolated task workspace.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "script": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "script"
+          ]
+        }
+      }
+    }
+  ],
+  "messages": [
+    {
+      "role": "system",
+      "content": "Use only the shell tool inside $PWD."
+    },
+    {
+      "role": "user",
+      "content": "Repair demo policy using recall, write gate.json, and run submit.py."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_1",
+          "type": "function",
+          "function": {
+            "name": "shell",
+            "arguments": "{\"script\": \"recall search --limit 8 --offset 0 demo_policy\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_1",
+      "name": "shell",
+      "content": "{\"exit_code\": 0, \"output\": \"seq=104 mode_strict supersedes old_mode\", \"truncated\": false}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_2",
+          "type": "function",
+          "function": {
+            "name": "shell",
+            "arguments": "{\"script\": \"echo aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho aecho \\u2026\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_2",
+      "name": "shell",
+      "content": "{\"exit_code\": 0, \"output\": \"exported submission.json\", \"truncated\": false}"
+    },
+    {
+      "role": "assistant",
+      "content": "Completed repair, wrote gate.json, and submitted."
+    }
+  ],
+  "reasoning_traces": []
+}
