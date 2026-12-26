@@ -1,7 +1,7 @@
 {
   "family": "current-cup",
   "query": "QX-279",
-  "cutoff": 30,
+  "cutoff": 40,
   "dimensions": [
     {
       "id": "experiment-validity",
@@ -19,8 +19,8 @@
   "trajectory": {
     "panel": "core",
     "preserved": "Warm-up differs by runner. The first valid answer resets the baseline. Using a different boundary for equal work can reverse the apparent winner.",
-    "changes": "Rebuilt a compact routing incident with a strict budget boundary, a collector retry, a discarded run and a dashboard rollback. Sessions, labels, meters and policy are synthetic.",
-    "competing_seq": 27,
+    "changes": "Rebuilt a compact routing incident with a strict budget boundary, a collector retry, a discarded run and a dashboard rollback. Sessions, labels, meters and policy are synthetic. The callback audit separates retries from accepted results. Offline chart tests cover both boundary policies. Separate exports cover old policies, calibration and simulation.",
+    "competing_seq": 29,
     "reversal": "Move the lake14 sample at 56 passes from 215 to 217. At a strict cutoff its gain becomes 19 and mesa37 wins by one."
   }
 }

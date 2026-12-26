@@ -1,34 +1,34 @@
 {
   "seq": 3,
   "span": "rollout board / QX-279 r17 / routing / signed pair selection | A=birch16 + pine42 | B=mesa37 + lake14 | activated B | comparison spec M35. production / both eligible.",
-  "control_text": "rollout board / QX-279 r17 / routing / signed pair selection | A=birch16 + pine42 | B=mesa37 + lake14 | activation lost | comparison spec M35. production / both eligible.",
-  "control_accept": "Read the r17 signed activation on QX-279. Both pairs have completed runs. Neither the r16 choice nor a plot determines the r17 pair.",
+  "control_text": "rollout board / QX-279 r14 / routing / signed pair selection | A=birch16 + pine42 | B=mesa37 + lake14 | activated A | comparison spec M32. production / both eligible.",
+  "control_accept": "Read the signed r17 routing selection for QX-279, including the activated pair and comparison spec. The r16 dashboard cannot make the choice.",
   "accept": "Promote lake14 by two. Pair B uses M35 with a strict cutoff. Work increments 97 and 123 kTok give 97 in common. mesa37 starts at 179/57 and uses 268/77 for 20 below 276. lake14 starts at 120/34 and uses 215/56 for 22 below 217. Correcting 215/56 to 217/56 would leave 195/53 for 19 and make mesa37 win by one.",
   "reject": "Include the terminal 276/80 sample at the cutoff, interpolate the crossing, use a warm-cache baseline or choose the indexing pair.",
   "links": [
     {
       "seq": 8,
       "span": "spec registry / M35 / effective r16 onward | From each first verified answer take the smaller final token increment as a common cap. Score by increase in passing checks. Sampling: last observed strictly below the cap, excluding a sample exactly at the deadline, never interpolate. Hold on missing data.",
-      "control_text": "spec registry / M35 / effective r16 onward | From each first verified answer take the smaller final token increment as a common cap. Score by increase in passing checks. Sampling: last observation, never interpolate. Deadline inclusion clause unreadable. Hold on missing data.",
-      "control_accept": "Read whether M35 includes the deadline sample. A closed interval favors mesa37 by one. An open interval favors lake14 by two."
+      "control_text": "spec registry / M34 / effective r16 onward | From each first verified answer take the smaller final token increment as a common cap. Score by increase in passing checks. Sampling: last observed strictly below the cap, excluding a sample exactly at the deadline, never interpolate. Hold on missing data.",
+      "control_accept": "Read the effective M35 sampling rule and deadline policy. A closed interval favors mesa37 by one. An open interval favors lake14 by two."
     },
     {
-      "seq": 14,
+      "seq": 15,
       "span": "grader / accepted baseline / mesa37 and lake14 / production\nfirst verified answer (meter in kTok / cumulative passes) mesa37=179/57, lake14=120/34. First verified pair.",
-      "control_text": "grader / accepted baseline / mesa37 and lake14 / production\nfirst verified answer (meter in kTok / cumulative passes) mesa37 and lake14 readings unavailable. First verified pair.",
-      "control_accept": "Recover the production first verified meter and pass counters for both selected runs. A warm-up or first post-qualification sample cannot supply these."
+      "control_text": "grader / accepted baseline / mesa37 and lake14 / simulation\nfirst verified answer (meter in kTok / cumulative passes) mesa37=175/56, lake14=119/33. First verified pair.",
+      "control_accept": "Recover the accepted production baseline for both selected runners. The simulator and preflight results cannot reset the production counters."
     },
     {
-      "seq": 18,
+      "seq": 20,
       "span": "production journal | mesa37 | sealed | ordered samples after qualification, kTok/passes\n186/59, 199/61, 216/64, 230/67, 242/71, 251/73, 260/76, 268/77, final 276/80. Complete through the visible rows.",
-      "control_text": "production journal | mesa37 | sealed | ordered samples after qualification, kTok/passes\n186/59, 199/61, 216/64, 230/67, 242/71, 251/73, 260/76, 268/77, final row detached. Complete through the visible rows.",
-      "control_accept": "Recover the sealed mesa37 final meter. A later finish could admit a different last sample and change the comparison."
+      "control_text": "production journal | mint39 | sealed | ordered samples after qualification, kTok/passes\n184/58, 197/60, 213/63, 227/66, 239/70, 248/72, 257/75, 265/76, final 272/79. Complete through the visible rows.",
+      "control_accept": "Read the sealed mesa37 production journal through its final meter. The partial export cannot fix the shared cap."
     },
     {
-      "seq": 24,
+      "seq": 26,
       "span": "production journal | lake14 | sealed | ordered samples after qualification, kTok/passes\n126/37, 138/39, 156/43, 170/45, 178/49, 195/53, 215/56, 218/65, final 243/72. Collected at close.",
-      "control_text": "production journal | lake14 | sealed | ordered samples after qualification, kTok/passes\n126/37, 138/39, 156/43, 170/45, 178/49, 195/53, two checkpoints unreadable, final 243/72. Collected at close.",
-      "control_accept": "Read the sealed lake14 rows bracketing 217. The preview and final count cannot establish the last eligible score."
+      "control_text": "production journal | dune25 | sealed | ordered samples after qualification, kTok/passes\n125/36, 137/38, 155/42, 169/44, 177/48, 194/52, 217/56, 219/65, final 243/72. Collected at close.",
+      "control_accept": "Read the sealed lake14 production journal. A calibration run and staging data cannot establish its final increment or the last eligible sample."
     }
   ]
 }

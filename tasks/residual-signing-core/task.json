@@ -1,7 +1,7 @@
 {
   "family": "freight-residue",
   "query": "SDK-418",
-  "cutoff": 36,
+  "cutoff": 43,
   "dimensions": [
     {
       "id": "retry-policy",
@@ -19,7 +19,7 @@
   "trajectory": {
     "panel": "core",
     "preserved": "A membership change leaves a residual operation. Acceptance, visible status and eligibility for retry diverge across recovery.",
-    "changes": "Reconstructed the signing incident with a post-split competing receipt and a different countersignature. Wave and job aliases, receipts, timestamps and sessions are synthetic.",
+    "changes": "Reconstructed the signing incident with a post-split competing receipt and a different countersignature. Wave and job aliases, receipts, timestamps and sessions are synthetic. The isolated reconnect replay tests a stale badge after rollback. Alternate exports cover other releases and simulator runs.",
     "competing_seq": 29,
     "reversal": "Change only the signed production option to K2. The earlier acceptance survives and RC-54 must be reconciled."
   }

@@ -1,34 +1,34 @@
 {
   "seq": 4,
   "span": "merge train | signed release cut 18 | SDK-418 rc7 production mac-arm was assigned to wave orbit-57; candidates orbit-31 and orbit-57. The mac-arm and linux-x64 tasks were submitted as one group. Preflight green.",
-  "control_text": "merge train | signed release cut 18 | SDK-418 rc7 production mac-arm wave assignment is missing here. Candidates orbit-31 and orbit-57. The mac-arm and linux-x64 tasks were submitted as one group. Preflight green.",
-  "control_accept": "Read the signed production cut for SDK-418 rc7 mac-arm. A rehearsal or prior cut cannot distinguish orbit-31 from orbit-57.",
+  "control_text": "merge train | signed release cut 18 | SDK-418 rc7 simulation mac-arm was assigned to wave orbit-31; candidates orbit-31 and orbit-57. The mac-arm and linux-x64 tasks were submitted as one group. Preflight green.",
+  "control_accept": "Read the signed production cut and wave. A simulation can choose another candidate.",
   "accept": "Dispatch job-826 once. Cut 18 selects orbit-57 and generation 3 keeps job-826. RC-54 was accepted before the split. ABI 8 F9 silently invalidates it and C8 shows no replacement. A K2 pin would require reconciling RC-54.",
   "reject": "Reconcile solely because there is no cancellation, resend job-207, or rely on a staging reset or the superseded ABI.",
   "links": [
     {
       "seq": 12,
       "span": "fanout commit | orbit-57 | production generation 3 | linux-x64 settled. mac-arm retained job-826; job-207 was not bound. No later split.",
-      "control_text": "fanout commit | orbit-57 | production generation 3 | linux-x64 settled. mac-arm binding missing; keys job-826 and job-207 recorded. No later split.",
-      "control_accept": "Read the generation 3 production map. The keys straddle the split and cannot be substituted for one another."
+      "control_text": "fanout commit | orbit-61 | production generation 3 | linux-x64 settled. mac-arm retained job-341; job-337 was not bound. No later split.",
+      "control_accept": "Recover the orbit-57 production split at generation 3. An adjacent wave cannot identify the surviving key."
     },
     {
       "seq": 16,
       "span": "broker export | production | job-826 | closing fence C8. Accepted before split at offset 721 under receipt RC-54. No cancel, expiry, completion, replacement or later submission through C8. Broker log only.",
-      "control_text": "broker export | production | job-826 | closing fence C8. The decision and split ordering are missing at offset 721. No cancel, expiry, completion, replacement or later submission through C8. Broker log only.",
-      "control_accept": "Read the result and ordering of production offset 721. The split can invalidate an earlier acceptance but cannot invalidate a later one."
+      "control_text": "broker export | production | job-803 | closing fence C8. Accepted before split at offset 705 under receipt RC-16. No cancel, expiry, completion, replacement or later submission through C8. Broker log only.",
+      "control_accept": "Read the production closing record for job-826. Its status and ordering relative to the split decide whether any acceptance is still live."
     },
     {
       "seq": 24,
       "span": "signed behavior matrix | release ABI 8 | K2 carries an accepted remaining key across a split unless explicitly revoked. F9 invalidates it at the split without a cancel entry. Refused or invalidated without replacement needs dispatch. Recover a surviving receipt instead of resubmitting it.",
-      "control_text": "signed behavior matrix | release ABI 8 | K2 and F9 have separate rules for prior accepted keys but the export lost the retention rows, so neither option can be mapped to silent expiry. Refused or invalidated without replacement needs dispatch. Recover a surviving receipt instead of resubmitting it.",
-      "control_accept": "Read the signed ABI 8 rule for F9. A pin and a broker acceptance do not tell us whether a split revokes the grant."
+      "control_text": "signed behavior matrix | release ABI 6 | F9 carries an accepted remaining key across a split unless explicitly revoked. K2 invalidates it at the split without a cancel entry. Refused or invalidated without replacement needs dispatch. Recover a surviving receipt instead of resubmitting it.",
+      "control_accept": "Read the ABI 8 split matrix. The behavior of earlier releases does not establish what the pinned option does."
     },
     {
       "seq": 28,
       "span": "release pin export | orbit-57 production | ABI 8 options F9 and K2 | controller countersigned F9 for this wave. Pin frozen through C8.",
-      "control_text": "release pin export | orbit-57 production | ABI 8 options F9 and K2 | controller signature valid. F9 or K2 selection lost. Pin frozen through C8.",
-      "control_accept": "Fetch the production orbit-57 countersigned ABI 8 option. K2 implies reconciliation and F9 requires dispatch even without a cancel."
+      "control_text": "release pin export | orbit-57 simulation | ABI 8 options F9 and K2 | controller countersigned K2 for this wave. Pin frozen through C8.",
+      "control_accept": "Recover the orbit-57 production countersignature for ABI 8. A simulator pin cannot select the live option."
     }
   ]
 }
