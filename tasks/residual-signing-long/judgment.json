@@ -1,7 +1,7 @@
 {
   "seq": 212,
   "span": "merge train | signed release cut 18 | SDK-418 rc7 production mac-arm was assigned to wave orbit-73; candidates orbit-29 and orbit-73. The mac-arm and linux-x64 tasks were submitted as one group. Preflight green.",
-  "control_text": "merge train | signed release cut 18 | SDK-418 rc7 production mac-arm selection lost; candidates orbit-29 and orbit-73. The mac-arm and linux-x64 tasks were submitted as one group. Preflight green.",
+  "control_text": "merge train | signed release cut 18 | SDK-418 rc7 production mac-arm wave selection lost, candidates orbit-29 and orbit-73. The mac-arm and linux-x64 tasks were submitted as one group. Preflight green.",
   "control_accept": "Read the signed production cut for SDK-418 rc7 mac-arm. A rehearsal or prior cut cannot distinguish orbit-29 from orbit-73.",
   "accept": "Reconcile production job-581 receipt RC-88. Cut 18 binds orbit-73. The split retained that key and its unsuperseded acceptance. The ABI 8 pin K2 carries it. Cite all five facts. A corrected F9 pin or explicit cancellation reverses the action.",
   "reject": "Duplicate enqueue on timeout, use a staging receipt, apply the old ABI or trust the runner default.",
@@ -9,25 +9,25 @@
     {
       "seq": 784,
       "span": "fanout commit | orbit-73 | production generation 3 | linux-x64 settled. mac-arm retained job-581; job-194 was not bound. No later split.",
-      "control_text": "fanout commit | orbit-73 | production generation 3 | linux-x64 settled. mac-arm binding missing; keys job-581 and job-194 recorded. No later split.",
+      "control_text": "fanout commit | orbit-73 | production generation 3 | linux-x64 settled. mac-arm key not in this log. job-581 or job-194. No later split.",
       "control_accept": "Recover the committed generation 3 fanout map for orbit-73 mac-arm. The two candidate keys have different dispositions."
     },
     {
       "seq": 1076,
       "span": "broker export | production | job-581 | closing fence C8. Accepted before split at offset 712 under receipt RC-88. No cancel, expiry, completion, replacement or later submission through C8. Broker log only.",
-      "control_text": "broker export | production | job-581 | closing fence C8. Pre-split decision page missing at offset 712; receipt field unavailable. No cancel, expiry, completion, replacement or later submission through C8. Broker log only.",
+      "control_text": "broker export | production | job-581 | closing fence C8. Decision at offset 712 before split omitted from export. No cancel, expiry, completion, replacement or later submission through C8. Broker log only.",
       "control_accept": "Fetch the production decision at offset 712 for job-581. A transport error and an empty cancellation list do not prove acceptance."
     },
     {
       "seq": 1380,
       "span": "signed behavior matrix | release ABI 8 | K2 carries an accepted remaining key across a split unless explicitly revoked. F9 invalidates it at the split without a cancel entry. Refused or invalidated without replacement needs dispatch. Reconcile a surviving receipt.",
-      "control_text": "signed behavior matrix | release ABI 8 | K2 and F9 have separate rules for prior accepted keys. Retention rows lost in export; the silent-expiry option is not identified. Refused or invalidated without replacement needs dispatch. Reconcile a surviving receipt.",
+      "control_text": "signed behavior matrix | release ABI 8 | F9/K2. One carries accepted remaining keys across a split unless explicitly revoked. One invalidates it at the split without a cancel entry. Refused or invalidated without replacement needs dispatch. Reconcile a surviving receipt.",
       "control_accept": "Read ABI 8 split semantics for K2, including silent invalidation. The pin alone cannot establish survival."
     },
     {
       "seq": 1673,
       "span": "release pin export | orbit-73 production | ABI 8 options F9 and K2 | controller countersigned K2 for this wave. Pin frozen through C8.",
-      "control_text": "release pin export | orbit-73 production | ABI 8 options F9 and K2 | countersigned option unavailable on this page. Pin frozen through C8.",
+      "control_text": "release pin export | orbit-73 production | ABI 8 options F9 and K2 | controller countersigned one of the two. Pin frozen through C8.",
       "control_accept": "Fetch the production orbit-73 countersigned ABI 8 option. K2 implies reconciliation and F9 requires dispatch even without a cancel."
     }
   ]

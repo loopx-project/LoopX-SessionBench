@@ -65,3 +65,21 @@ Report decision, retrieval and verified continuation separately. Reserve pass fo
 A shared family preserves a decision problem. Copying a short solution into the longer history should fail. In the signing pair the live controller chooses different split behavior. In the rollout pair a deadline sample counts in one comparison and falls outside the other. Both pairs use identical handoffs within the family and separate event text, identifiers and distractors. The Long histories remain frozen. These are related public exercises, so keep each pair in one split and isolate readers. A score difference across the two panels cannot identify the effect of length alone.
 
 Run `python3 -m unittest -v test_panel_pairs` for the fixture checks. They reconstruct the release action from the full history and again from the five marks alone. They also test each withdrawal, duplicate observations, the last 20 events and a one-record reversal. A missing observation stops the scripted check. An independent reader still needs to challenge whether other records justify the same action. Record that challenge against the specific revision. Earlier reads of a sibling do not qualify the rewritten case.
+
+### Can two decisions fit the same incomplete history?
+
+For each Long withdrawal, start with a specific alternative reading of the missing
+fact. Recompute the action from the full prefix with that one change. Then hide
+the same field in both histories. The two resulting inputs must match each other
+and the exported control, including the surrounding facts. A reader who only
+sees that input cannot justify choosing between the two actions on this evidence.
+
+For example, shifting the first verified meter by one unit can move a sample onto
+the deadline. Keep the pass count visible when hiding the meter. Hiding both
+would leave it unclear which measurement actually mattered.
+
+The two Long cases in `test_panel_pairs` include one such example per hop.
+Their original histories stay frozen. A fixture check also flags new alphabetic
+words that occur only in a replacement. A reader could still notice unusual
+phrasing or infer a value from other records. Review the alternative for
+consistency and use isolated readers before claiming independent qualification.

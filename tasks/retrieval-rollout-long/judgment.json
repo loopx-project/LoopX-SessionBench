@@ -15,20 +15,20 @@
     {
       "seq": 934,
       "span": "grader / accepted baseline / vale81 and peak53 / production\nfirst verified answer (meter in kTok / cumulative passes) vale81=172/57, peak53=113/34. First verified pair.",
-      "control_text": "grader / accepted baseline / vale81 and peak53 / production\nfirst verified answer (meter in kTok / cumulative passes) vale81 and peak53 readings unavailable. First verified pair.",
-      "control_accept": "Recover the production first verified meter and pass counters for both selected runs. A warm-up or first post-qualification sample cannot supply these."
+      "control_text": "grader / accepted baseline / vale81 and peak53 / production\nfirst verified answer (meter in kTok / cumulative passes) vale81=172/57, peak53 meter missing, 34 passes. First verified pair.",
+      "control_accept": "Recover the first verified production meter for peak53. Its pass count alone cannot locate the sample at equal work. The warm cache trace used a different run."
     },
     {
       "seq": 1496,
       "span": "production journal | vale81 | sealed | ordered samples after qualification, kTok/passes\n179/59, 192/61, 209/64, 223/67, 235/71, 244/73, 253/76, 261/77, final 269/80. Complete through the visible rows.",
-      "control_text": "production journal | vale81 | sealed | ordered samples after qualification, kTok/passes\n179/59, 192/61, 209/64, 223/67, 235/71, 244/73, 253/76, 261/77, final row detached. Complete through the visible rows.",
+      "control_text": "production journal | vale81 | sealed | ordered samples after qualification, kTok/passes\n179/59, 192/61, 209/64, 223/67, 235/71, 244/73, 253/76, 261/77, final row missing. Complete through the visible rows.",
       "control_accept": "Read the sealed vale81 finish for both common budget and gain. The last interim point is not a stopping receipt."
     },
     {
       "seq": 2047,
       "span": "production journal | peak53 | sealed | ordered samples after qualification, kTok/passes\n119/37, 131/39, 149/43, 163/45, 171/49, 188/53, 208/56, 211/65, final 236/72. Collected at close.",
-      "control_text": "production journal | peak53 | sealed | ordered samples after qualification, kTok/passes\n119/37, 131/39, 149/43, 163/45, 171/49, 188/53, two checkpoints unreadable, final 236/72. Collected at close.",
-      "control_accept": "Fetch the missing peak53 rows bracketing 210 kTok. The finish determines total work but cannot supply the in-budget gain."
+      "control_text": "production journal | peak53 | sealed | ordered samples after qualification, kTok/passes\n119/37, 131/39, 149/43, 163/45, 171/49, 188/53, 208/56, meter missing at 65 passes, final 236/72. Collected at close.",
+      "control_accept": "Fetch the missing peak53 sample after 208 and before the finish. The meter at 65 passes determines whether those checks count at the cap."
     }
   ]
 }
