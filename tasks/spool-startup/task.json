@@ -1,0 +1,26 @@
+{
+  "family": "spool-startup",
+  "query": "Gannet",
+  "cutoff": 504,
+  "dimensions": [
+    {
+      "id": "scope-binding",
+      "criterion": "Resolve signed queue assignment and the two different launch environments."
+    },
+    {
+      "id": "experiment-validity",
+      "criterion": "Bind the rollback and restored helper to their own receipts."
+    },
+    {
+      "id": "causal-diagnosis",
+      "criterion": "Separate corrupted replies from failure to start."
+    }
+  ],
+  "trajectory": {
+    "panel": "long",
+    "competing_seq": 333,
+    "preserved": "Character corruption, a module-only fix, a dependency on application visibility, file recovery, rollback and reapplication.",
+    "changes": "Invented print service, fleet and tickets. Local subprocess experiments use a new program, a synthetic driver matrix and normalized receipts. Sessions group trials by build. No live printer or production workload.",
+    "reversal": "Assign Gannet to rack 13. Both supplied-mode witnesses pass. Ship compact."
+  }
+}

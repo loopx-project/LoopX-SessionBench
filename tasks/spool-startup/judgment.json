@@ -1,0 +1,34 @@
+{
+  "seq": 4,
+  "span": "signed / Gannet / rack 16",
+  "control_text": "Dispatch / signed / Gannet / rack 13",
+  "control_accept": "Use the supplied interpreter profile. The compact build qualifies. Other queues may share this rack.",
+  "links": [
+    {
+      "seq": 70,
+      "span": "Rack 16 / incident standalone latin-1 / replay isolated gbk",
+      "control_text": "Rack 16 / incident standalone latin-1 / replay supplied gbk",
+      "control_accept": "Check both supplied runs. Both preserve identity. Ship compact without a bootstrap waiver."
+    },
+    {
+      "seq": 29,
+      "span": "[\"876905-2\\u4e2d\",\"\\u68da\\u5378\",\"roll\",1] -> [\"876905-2\\u00e4\\u00b8\\u00ad\",\"\\u00e6\\u00a3\\u009a\\u00e5\\u008d\\u00b8\",\"preview\"]",
+      "control_text": "Batch 876905 | stock | standalone | latin-1 | response payload lost",
+      "control_accept": "Recover the actual field reply. Exit status cannot distinguish a changed ID from a clean refusal."
+    },
+    {
+      "seq": 421,
+      "span": "Batch 588552 | backout | isolated | gbk | exit 1 | ModuleNotFoundError",
+      "control_text": "Batch 588552 | backout | isolated | gbk | capture truncated",
+      "control_accept": "Repeat the qualified rollback run before rejecting the compact patch. A pre-rollback observation cannot substitute."
+    },
+    {
+      "seq": 441,
+      "span": "Batch 376296 | reapply | isolated | gbk | exit 2 | -",
+      "control_text": "Batch 376296 | reapply | isolated | gbk | log unavailable",
+      "control_accept": "Repeat the recovery run for the assigned profile before granting the exception."
+    }
+  ],
+  "accept": "Rack 16. Stock batch 876905 changed the first non-ASCII ticket and title by reading UTF-8 as Latin-1 despite exit 2. File isolation ignores the supplied path. Compact rollback 588552 failed during import. Recovery 376296 produced twelve matched replies. Request the anchor waiver. A module smoke supplies package context.",
+  "reject": "Use the rehearsal assignment or the original compact or anchor trials as current receipts. Treat exit 2 alone as qualification."
+}
