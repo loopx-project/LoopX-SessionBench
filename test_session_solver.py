@@ -62,6 +62,15 @@ class Solver(unittest.TestCase):
                 self.solve([raw], retrieve=self.read)
         self.assertFalse(self.calls)
 
+    def test_reject_duplicate_fields_before_read_or_submission(self):
+        for raw in ('{"op":"locate","op":"timeline"}',
+                    '{"old":"blue","new":"red","target":"test","evidence":[1],"evidence":[2]}'):
+            with self.subTest(raw=raw):
+                with self.assertRaisesRegex(ValueError, "duplicate JSON field"):
+                    self.solve([raw, self.edit], retrieve=self.read)
+                self.assertEqual(self.calls, [])
+                self.sessions[-1].ask.assert_called_once()
+
     def test_control_and_failure_record_cumulative_usage(self):
         samples = []
         def factory(model):

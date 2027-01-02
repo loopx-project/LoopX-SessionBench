@@ -2,6 +2,7 @@
 
 import json
 
+from bench import unique
 from codex_session import CodexSession
 
 
@@ -47,7 +48,7 @@ def solve_edit(model, instruction, path, source, *, retrieve=None, calls=3,
             finally:
                 if record:
                     record(session.thread_id, dict(session.usage))
-            action = json.loads(raw)
+            action = json.loads(raw, object_pairs_hook=unique)
             if not isinstance(action, dict):
                 raise ValueError("expected a single object")
             if "op" not in action:
