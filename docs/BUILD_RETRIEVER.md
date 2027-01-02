@@ -706,6 +706,34 @@ interrupted writeback separately. Only grade after collection and model checks.
 For a time curve, predeclare observation times and replay the most recent
 save at each point offline. Count missing saves as missing deliveries.
 
+For assigned fixed-window builds, archive the **completed** operator journal
+(`events.jsonl`) and store its SHA-256 separately against the assignment before
+analysis. Use a read-only copy of the run. After the roster check, replay the
+same predeclared whole seconds on each sealed archive from Python.
+
+```python
+from audit_roster import capture_curve
+
+curve = capture_curve(
+    run, [300, 600, 900, 1200],  # run is a pathlib.Path
+    expect_assignment=label,
+    expect_events_sha256=journal_digest,
+)
+```
+
+Each value is the last module digest observed at or before that second,
+or `None` before the first capture. An early exit leaves the last capture in
+place. The helper verifies every captured file, even a change reverted between
+two observations. A missing file or a changed journal makes the curve
+unverified. Keep the attempt in the denominator and report its final result
+separately. A successful client save only queues bytes. Two saves may yield
+one capture. A digest computed from the archive under review cannot establish
+that its journal is complete. Keep labels, digests and archive paths private.
+
+中文说明　在开跑前定好观察时点。每次构建结束后按分配号另存完整事件日志的
+SHA-256。用只读归档核对所有候选，按操作者实际读到的版本回放。首次捕获前
+记未交付。缺文件或日志对不上时，曲线标为无法核验，保留该次尝试并另报终局成绩。
+
 **Local execution.** This path runs the shared workers and scheduler on a
 disposable POSIX host. It uses workspace-write, disabled web search, stdio and
 fresh skill, registry and runtime state. Heartbeat gets narrow write access for
