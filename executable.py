@@ -264,9 +264,9 @@ def views(case):
     if any(m["span"] not in history[m["seq"] - 1]["text"] for m in marks):
         raise ValueError("stale evidence")
     other = bench.removed(history, marks[case.change])
-    if case.targets[0] == case.targets[1] or other == history:
-        raise ValueError("execution pairs require a changed action and observation")
     pair = [[render(case, row) for row in h] for h in (history, other)]
+    if case.targets[0] == case.targets[1] or pair[0] == pair[1]:
+        raise ValueError("execution pairs require a changed action and rendered observation")
     return [
         (target, rows, ids.copy())
         for target, rows in zip(case.targets, pair, strict=True)

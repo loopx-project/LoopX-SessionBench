@@ -12,6 +12,13 @@ This [Terminal-Bench 2.0](https://www.tbench.ai/news/announcement-2-0) style pil
 
 ## What changes in a replay
 
+Check the observation that reaches the solver. For example, adding spaces
+to the JSON for a failed test changes the raw evidence span but yields
+the same failure list. The exporter rejects such a pair before writing
+the task. A visible difference alone still needs a reviewer to verify
+that it changes the required repair. Freeze new studies with the updated
+exporter and keep previous runs with their original runtime.
+
 The executable exports reconstruct pytest reports and backout steps as path-led text across all three families. Previously, filtering for two JSON key prefixes isolated all five citations among just 15–19 events per history. The export preserves chronology, variant membership, counts, edit scope, failure reasons and restoration results. The four-file retrieval tasks stay pinned. Regenerate exports and keep older results separate. Exact test names and short drill sessions still narrow the search, so use these public cases for development only.
 
 All three releases add **synthetic requirements** to a real historical fix. Each pair uses the same parent, instructions and probes. A submitted CI choice never selects the expected runtime behavior.

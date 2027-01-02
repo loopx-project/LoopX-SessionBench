@@ -66,6 +66,20 @@ class HistoryRecords(unittest.TestCase):
             with self.subTest(reader="search", sep=sep, end=end):
                 self.assertEqual(self.search(data), self.rows[1:])
 
+    def test_format_only_control_cannot_change_the_required_repair(self):
+        report = dict(pytest="test_route", reported_failed=["west"])
+        text = json.dumps(report, separators=(",", ":"))
+        row = dict(self.rows[1], text=text)
+        data = self.encoded[0] + b"\n" + json.dumps(row).encode()
+        gold = dict(
+            seq=2, span=text, accept="West.", reject="Skip.",
+            control_text=json.dumps(report), control_accept="East.",
+        )
+        self.assertNotEqual(text, gold["control_text"])
+        with patch("executable.git", side_effect=[data, json.dumps(gold).encode()]):
+            with self.assertRaisesRegex(ValueError, "rendered observation"):
+                views(replace(CASES["ledger-backout"], change=0))
+
     def test_unicode_is_not_a_record_boundary(self):
         escaped = [json.dumps(row).encode() for row in self.rows]
         for reader in (self.pair, self.search):
