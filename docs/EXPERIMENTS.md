@@ -531,3 +531,34 @@ For valid pairs compare `available` (required turns observed in the pool) with `
 A failed provider call invalidates the arm even if the policy catches the error. Check [index projection](MULTIHOP.md) when provider setup fails. Keep policy hashes, provider revision, receipts and search counts. `seconds` measures successful policy execution including process startup. `elapsed_seconds` covers each attempted arm including setup and cleanup.
 
 This development diagnostic neither modifies native Agent access nor grades delivery. Use the existing [paired evaluation](AGENTIC_RETRIEVAL_RFC.md) for verified handoffs and full costs.
+
+### Optional single-page timeline comparison
+
+For a controlled offline run, compare the latest five summaries with
+`timeline_window.evidence_window` on the same authorized Workbench session.
+This helper does not change native retrieval or scoring.
+
+```python
+from timeline_window import evidence_window
+
+pairs = evidence_window(
+    task_text,
+    current_supersedes_history=current_snapshot_is_authoritative,
+    timeline=lambda: client.timeline()["context"]["timeline"],
+    read_slice=lambda session, event: client.read_slice(session, event)["context"]["slice"],
+)
+```
+
+Supply callbacks bound to the same authorized snapshot and cutoff. The caller
+must enforce access on each read and keep the session binding with the returned
+event references. Pass true only when the current observation explicitly
+supersedes history. The helper then skips both callbacks. Do not derive authority
+from historical text or a hidden answer.
+
+The selector uses lexical overlap, change and failure cues, and nearby rows.
+It returns at most five excerpts of 160 characters each, or one bound tool
+excerpt of up to 320 and four previews of up to 120. This limits displayed
+characters, not model tokens. Record full usage, elapsed time, and both read
+counts. Compare the actual visible text across views before attributing a
+repair to recall. Unrelated assertions can outrank the relevant retry.
+Report paired delivery and strict evidence credit separately.
