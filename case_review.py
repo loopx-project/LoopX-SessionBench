@@ -78,6 +78,14 @@ def require_commit(head):
 
 
 def read_case(head, slug):
+    return _read_blobs(head, slug, bench.load)
+
+
+def read_archived_evidence(head, slug):
+    return _read_blobs(head, slug, bench.archived_evidence)
+
+
+def _read_blobs(head, slug, reader):
     """Use only the four regular data blobs. Never check out the proposed runner."""
     require_commit(head)
     bench.location(slug)
@@ -95,7 +103,7 @@ def read_case(head, slug):
             )
             (folder / name).write_bytes(git("cat-file", "blob", oid))
         try:
-            return bench.load(slug, root=root)
+            return reader(slug, root=root)
         except ValueError as exc:
             raise IncompatibleCase(str(exc)) from exc
 

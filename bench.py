@@ -175,6 +175,20 @@ def panel(task):
 
 
 def load(name, *, root=None, expected_hashes=None):
+    return _load(name, root, expected_hashes, metadata)
+
+
+def archived_evidence(name, *, root):
+    """Read only exposure data from the original three-field task format."""
+
+    def original(raw):
+        return record(raw, {"family", "query", "cutoff"})
+
+    _, _, history, gold = _load(name, root, None, original)
+    return history, gold
+
+
+def _load(name, root, expected_hashes, parse_metadata):
     folder = location(name, root=root)
     require(not folder.is_symlink() and folder.is_dir(), "missing or linked task")
     require(
@@ -197,7 +211,7 @@ def load(name, *, root=None, expected_hashes=None):
 
     ask = read("instruction.md").strip()
     require(ask and not PRIVATE.search(ask), "missing or sensitive instruction")
-    task = metadata(read("task.json").strip())
+    task = parse_metadata(read("task.json").strip())
     require(NAME.fullmatch(task["family"]), "family must be a slug")
     gold = judgment(read("judgment.json").strip())
     history = []

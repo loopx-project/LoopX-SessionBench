@@ -99,6 +99,24 @@ def published_evidence(refs, *, incompatible=None):
     return events, controls, spans, backgrounds
 
 
+def archived_exposures(gaps):
+    """Supplement content probes only. Keep every gap in the partial report."""
+    import case_review
+
+    recovered, texts, spans = [], set(), set()
+    for ref in gaps:
+        try:
+            history, gold = case_review.read_archived_evidence(*ref.split(":", 1))
+        except case_review.IncompatibleCase:
+            continue
+        recovered.append(ref)
+        for mark in bench.evidence(gold):
+            texts.add(private_pack.event_key(history[mark["seq"] - 1]["text"]))
+            texts.add(private_pack.event_key(mark["control_text"]))
+            spans.add(private_pack.collapse_whitespace(mark["span"]))
+    return recovered, texts, spans
+
+
 def background_predictions(keys, backgrounds):
     """Separate a unique alignment from several that predict identical addresses."""
     current = unique_positions(keys)
@@ -164,6 +182,7 @@ def audit_pack(pack, *, published=(), tips=()):
         refs = sorted(set(refs) - set(gaps))
         bench.require(refs, "no compatible published cases")
         collapsed = {private_pack.collapse_whitespace(s) for s in spans}
+        recovered, old_texts, old_spans = archived_exposures(gaps)
     stages = {}
     for stage in ("checkpoint", "final"):
         targets = [r for r in release.rows if r["stage"] == stage]
@@ -172,7 +191,7 @@ def audit_pack(pack, *, published=(), tips=()):
         for name, pool in pools.items():
             counts[name] = dict(candidates=len(pool), attempted=0, exact=0, complete=0)
         if refs:
-            for name in (
+            probes = [
                 "published_text",
                 "published_control",
                 "published_text_or_control",
@@ -180,7 +199,12 @@ def audit_pack(pack, *, published=(), tips=()):
                 "published_span_collapsed",
                 "published_background",
                 "published_background_tie",
-            ):
+            ]
+            if recovered:
+                probes.extend(
+                    ["with_archive_text_or_control", "with_archive_span_collapsed"]
+                )
+            for name in probes:
                 hits[name] = set()
                 counts[name] = dict(attempted=0, exact=0, complete=0, overflow=0)
         for row in targets:
@@ -203,7 +227,7 @@ def audit_pack(pack, *, published=(), tips=()):
                 predictions["published_text_or_control"] = (matches | replacements) or None
                 # A timestamp or log wrapper changes the event key while leaving
                 # the published quote searchable. Count each address only once.
-                literal, reflowed = set(), set()
+                literal, reflowed, archived = set(), set(), set()
                 for i, event in enumerate(history, 1):
                     text = event["text"]
                     if any(span in text for span in spans):
@@ -211,6 +235,16 @@ def audit_pack(pack, *, published=(), tips=()):
                     compact = private_pack.collapse_whitespace(text)
                     if any(span in compact for span in collapsed):
                         reflowed.add(i)
+                    elif old_spans and any(span in compact for span in old_spans):
+                        archived.add(i)
+                if recovered:
+                    extra = {i for i, key in enumerate(keys, 1) if key in old_texts}
+                    predictions["with_archive_text_or_control"] = (
+                        matches | replacements | extra
+                    ) or None
+                    predictions["with_archive_span_collapsed"] = (
+                        reflowed | archived
+                    ) or None
                 predictions["published_span"] = literal or None
                 predictions["published_span_collapsed"] = reflowed or None
             for name, prediction in predictions.items():
@@ -241,6 +275,10 @@ def audit_pack(pack, *, published=(), tips=()):
         report["published_history"] = dict(
             tips=reference_summary(pins), incompatible=reference_summary(gaps)
         )
+        if recovered:
+            report["published_history"]["archived_evidence"] = reference_summary(
+                recovered
+            )
     return report
 
 

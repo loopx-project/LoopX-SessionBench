@@ -222,7 +222,7 @@ unique arguments joined with a newline and no trailing newline.
 
 A citation may have been public on a side branch even if the merge removed
 it. For a broader check, freeze the full commit IDs of the public main branch
-and any public PR heads you want to include. Fetch those objects in advance
+and relevant public PR heads, including closed proposals. Fetch the objects
 in a full local clone. Use this option instead of `--published-case`.
 
 ```bash
@@ -240,14 +240,32 @@ and copies outside this layout remain out of scope.
 Keep the pins privately with the report. The same count and digest format
 above applies to `published_history.tips`, `published_cases` (readable versions)
 and `published_history.incompatible`. Exit 3 means the report is partial.
-Some versions failed current data validation and are excluded from every
-probe. Inspect them separately before drawing conclusions. Missing objects,
+The standard probes exclude every incompatible version. Review those gaps
+separately before drawing conclusions.
+
+Some early tasks stored only `family`, `query` and `cutoff`. If those three
+fields and the other case data validate, `published_history.archived_evidence`
+identifies the subset of incompatible versions used for two extra probes.
+Both use the same five-position limit across current and archived matches.
+
+- `with_archive_text_or_control` pools marked events and their replacements.
+- `with_archive_span_collapsed` searches for quoted spans after normalizing
+  whitespace. A wrapper can change the event key while preserving a quote.
+
+For example, a removed replacement may now be the evidence for a new task.
+Compare the extra probe with `published_text_or_control` and check overflow.
+Extra hits can exceed the limit. These versions add no background votes,
+remain incompatible and still cause exit 3. Explicit `--published-case` and
+task admission continue to require the current format. Missing objects,
 shallow clones, unsafe case files or no readable versions stop the audit
 without a report. An exit of 0 does not confer eligibility for a blind test.
 
 合并时删掉的旧证据也可能已经公开。先固定并取回主线及待查公开 PR 的完整提交，
 用上面的命令沿全部父提交复查。按题名和目录版本去重，同源改写仍只算一个来源。
-退出码 3 表示仅统计了可读版本，不兼容的版本必须另查，不能算作未命中。
+退出码 3 表示常规检查仍有缺口。若旧版元数据只有 family、query 和 cutoff，
+且其余内容通过校验，另列合并新旧版本的正文与替换检索、空白归一化引文检索。
+每项各限五个位置，留意新增命中导致的超限。旧版仍计入不兼容，不参与背景投票。
+未覆盖的版本必须另查，不能算作未命中。
 未指定的分支和已不可达的版本仍可能遗漏，来源独立性需要另行核实。
 
 #### Interpret the probes
