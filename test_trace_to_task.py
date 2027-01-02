@@ -389,6 +389,39 @@ def _diverse_native_spec(
 
 
 class AntiShortcutGateTest(unittest.TestCase):
+    def test_rejects_colliding_session_aliases(self):
+        url = "https://example.invalid/"
+        for first, second in (
+            (url + "s01", url + "s02"),
+            (url + "s01", "[REDACTED]_URL"),
+            ("phase-a", " phase-a "),
+        ):
+            with self.subTest(second=second), TemporaryDirectory() as tmp:
+                spec = _diverse_native_spec(primary_seq=190)
+                aliases = {"s01": first, "s02": second}
+                for row in spec["history"]:
+                    row["session"] = aliases.get(row["session"], row["session"])
+                report = trace_to_task.compile_spec(spec, tmp)
+                self.assertFalse(report["accepted"])
+                self.assertIn("session alias", report["rejected"][0]["reason"])
+                for name in (first, second):
+                    self.assertNotIn(name, str(report))
+                self.assertFalse((Path(tmp) / spec["slug"]).exists())
+
+    def test_repeated_session_names_are_scoped_to_each_task(self):
+        specs = []
+        for slug in ("before", "after"):
+            spec = _diverse_native_spec(primary_seq=190)
+            spec["slug"] = slug
+            for row in spec["history"]:
+                if row["session"] in {"s01", "s02"}:
+                    row["session"] = "https://example.invalid/" + slug
+            specs.append(spec)
+        with TemporaryDirectory() as tmp:
+            report = trace_to_task.compile_spec(specs, tmp)
+            self.assertEqual(report["rejected"], [])
+            self.assertEqual([r["sessions"] for r in report["accepted"]], [3, 3])
+
     def test_clean_high_diversity_native_passes(self):
         with TemporaryDirectory() as tmp:
             spec = _diverse_native_spec()

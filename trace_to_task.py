@@ -327,16 +327,21 @@ def _normalize_history(raw_history: list[dict]) -> list[dict]:
     if not isinstance(raw_history, list) or not raw_history:
         raise ValueError("history must be a non-empty list")
     rows: list[dict] = []
+    source_by_alias: dict[str, str] = {}
     for seq, item in enumerate(raw_history, 1):
         if not isinstance(item, dict):
             raise ValueError(f"history row {seq} must be an object")
-        session = item.get("session")
-        bench.require(isinstance(session, str), f"history row {seq} missing session")
-        session = redact_text(session).strip()
+        raw_session = item.get("session")
+        bench.require(isinstance(raw_session, str), f"history row {seq} missing session")
+        session = redact_text(raw_session).strip()
         kind = _label(item.get("kind"))
         text = redact_text(item.get("text", ""))
         if not session:
             raise ValueError(f"history row {seq} missing session")
+        if source_by_alias.setdefault(session, raw_session) != raw_session:
+            raise ValueError(
+                f"history row {seq} has a session alias collision. Use distinct local aliases."
+            )
         if kind not in VALID_KINDS:
             raise ValueError(f"history row {seq} invalid kind: {kind!r}")
         if not text.strip():
