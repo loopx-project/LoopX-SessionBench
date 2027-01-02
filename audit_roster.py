@@ -1,8 +1,10 @@
 """Check assigned fixed-window builds against their frozen studies before solving."""
 
 import argparse
+from bisect import bisect_right
 import hashlib
 import json
+import re
 from pathlib import Path
 
 import acceptance
@@ -23,6 +25,45 @@ def canonical(value):
 def design_sha256(design):
     """Digest a private, independently prepared experiment design."""
     return hashlib.sha256(canonical(design).encode()).hexdigest()
+
+
+def capture_curve(run, cutoffs, *, expect_assignment, expect_events_sha256):
+    """Return private module digests at predeclared seconds in a sealed build."""
+    autonomous.assignment_digest(expect_assignment)
+    raw = (run / "events.jsonl").read_bytes()
+    if hashlib.sha256(raw).hexdigest() != expect_events_sha256:
+        raise Mismatch("capture journal differs from independent record")
+    final = acceptance.frozen(run, expect_assignment=expect_assignment)
+    start = acceptance.load(run / "started.json")
+    times = list(cutoffs)
+    if (
+        start["settings"].get("fixed_window") is not True
+        or not times
+        or any(type(t) is not int or not 0 < t <= start["seconds"] for t in times)
+        or times != sorted(set(times))
+    ):
+        raise Mismatch("expected strictly increasing seconds within a fixed window")
+
+    # frozen checks the clock, seal and checkpoint. Also verify intermediate
+    # bytes, including changes between observation times and reverted edits.
+    elapsed = []
+    modules = [None]
+    for line in raw.splitlines():
+        event = acceptance.decode(line)
+        if event["event"] != "candidate":
+            continue
+        digest = event["sha256"]
+        if not isinstance(digest, str) or not re.fullmatch("[0-9a-f]{64}", digest):
+            raise Mismatch("invalid candidate digest")
+        module = autonomous.snapshot(run / "candidates" / digest)
+        if module is None or hashlib.sha256(module).hexdigest() != digest:
+            raise Mismatch("missing or changed candidate")
+        elapsed.append(event["elapsed"])
+        modules.append(digest)
+
+    if modules[-1] != final:
+        raise Mismatch("last capture differs from final")
+    return {t: modules[bisect_right(elapsed, t)] for t in times}
 
 
 def check(roster, paths, *, expect_design_sha256=None):

@@ -7,6 +7,7 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
+import acceptance
 import audit_roster
 import autonomous
 import build_retriever as build
@@ -123,6 +124,63 @@ class Roster(unittest.TestCase):
                 providers={},
             ),
         )
+
+    def test_curve_follows_operator_time_including_a_revert(self):
+        run = self.root / "left"
+        digest = acceptance.frozen(run, expect_assignment="left")
+        events = run / "events.jsonl"
+        first, seal = map(json.loads, events.read_bytes().splitlines())
+        other = b"export default () => []"
+        middle = hashlib.sha256(other).hexdigest()
+        module = run / "candidates" / middle
+        module.write_bytes(other)
+        rows = [
+            dict(first, elapsed=10),
+            dict(first, elapsed=20, sha256=middle),
+            dict(first, elapsed=21),
+            dict(seal, elapsed=22, remaining=38),
+        ]
+        raw = b"".join(json.dumps(row).encode() + b"\n" for row in rows)
+        events.write_bytes(raw)
+
+        def replay(times, label="left"):
+            return audit_roster.capture_curve(
+                run,
+                times,
+                expect_assignment=label,
+                expect_events_sha256=hashlib.sha256(raw).hexdigest(),
+            )
+
+        self.assertEqual(
+            replay([5, 10, 19, 20, 21, 60]),
+            {5: None, 10: digest, 19: digest, 20: middle, 21: digest, 60: digest},
+        )
+        with self.assertRaises(ValueError):
+            replay([10], "right")
+        with self.assertRaises(ValueError):
+            replay([10], None)
+        for invalid in ([], [0], [True], [61], [10, 10], [11, 10], [1.5]):
+            with self.subTest(times=invalid), self.assertRaises(ValueError):
+                replay(invalid)
+
+        # Each change still permits the original final-only audit.
+        for replacement in ([], [dict(rows[1], elapsed=20.5)]):
+            changed = rows[:1] + replacement + rows[2:]
+            events.write_text("".join(json.dumps(e) + "\n" for e in changed))
+            self.audit()
+            with self.assertRaisesRegex(ValueError, "journal"):
+                replay([20])
+        events.write_bytes(raw)
+        for damaged in (None, b"changed"):
+            if damaged is None:
+                module.unlink()
+            else:
+                module.write_bytes(damaged)
+            self.audit()
+            with self.assertRaisesRegex(ValueError, "candidate"):
+                replay([10, 60])
+        module.write_bytes(other)
+        self.assertEqual(replay([60]), {60: digest})
 
     def test_pin_detects_a_consistent_subset_or_shared_drift(self):
         pin = audit_roster.design_sha256(self.design())
