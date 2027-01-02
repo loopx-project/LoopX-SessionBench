@@ -8,6 +8,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from uuid import UUID
 
+HIT_LIMIT = 5
+
 
 def project(home, history, *, event_roles=False):
     sessions = home / ".codex/sessions"
@@ -64,12 +66,16 @@ def validate_inventory(counts, index):
 
 def map_hits(counts, messages, index, hits):
     validate_inventory(counts, index)
+    if not isinstance(hits, list) or len(hits) > HIT_LIMIT:
+        raise ValueError("invalid Obelisk search page")
     result = []
     for hit in hits:
         msg = hit["message"]
         sid, text, seq = messages[msg["uuid"]]
         if sid != hit["session"]["id"] or msg["text"] != text:
             raise ValueError("Obelisk returned a mismatched event")
+        if seq in result:
+            raise ValueError("Obelisk returned a duplicate event")
         result.append(seq)
     return result
 
@@ -121,9 +127,10 @@ def search_many(cli, history, queries):
             index = json.loads(run("--query", "inventory.js"))
             results = []
             for query in queries:
-                hits = json.loads(
-                    run("--search", query, "--limit", "5", "--context-limit", "0")
+                output = run(
+                    "--search", query, "--limit", str(HIT_LIMIT), "--context-limit", "0"
                 )
+                hits = json.loads(output)
                 results.append(map_hits(counts, messages, index, hits))
             return results
         except (KeyError, TypeError, IndexError):
