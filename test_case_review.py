@@ -18,7 +18,7 @@ class Worksheet(unittest.TestCase):
     def setUp(self):
         tmp = TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
-        self.root = Path(tmp.name)
+        self.root = Path(tmp.name).resolve()
         self.slug = "adoption-canary"
         self.case = self.root / "tasks" / self.slug
         shutil.copytree(bench.TASKS / self.slug, self.case)
@@ -121,7 +121,9 @@ class Worksheet(unittest.TestCase):
         tasks = patch.object(bench, "TASKS", current)
         tasks.start()
         self.addCleanup(tasks.stop)
-        pack = self.root / "pack"
+        external = TemporaryDirectory()
+        self.addCleanup(external.cleanup)
+        pack = Path(external.name) / "pack"
         example(pack)
         old = self.root / "tasks" / "old"
         shutil.copytree(pack / "tasks/east", old)
