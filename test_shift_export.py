@@ -67,6 +67,45 @@ class ShiftExport(unittest.TestCase):
         self.assertEqual(repeat["extra"], 1)
         self.assertFalse(repeat["delivery"])
 
+    def test_check_and_audit_launches(self):
+        # Count actual child runs. An interrupted reply can hide completed work.
+        with TemporaryDirectory() as tmp:
+            log = Path(tmp) / "calls.jsonl"
+            exporter = Path(tmp) / "observed.py"
+            exporter.write_text(
+                (shift.ROOT / "exporter.py").read_text()
+                + f'\nwith open({str(log)!r}, "a") as out:\n    print(json.dumps(data), file=out)\n'
+            )
+
+            def calls():
+                return [json.loads(line) for line in log.read_text().splitlines()]
+
+            case = shift.Case(2, "returns", interrupt="parcels")
+            commands = iter((PINE, PINE, DONE))
+            seen = []
+            report = shift.play(
+                case, lambda: next(commands, ""), lambda _: seen.append(len(calls())),
+                exporter=exporter,
+            )
+            self.assertTrue(report["delivery"])
+            self.assertEqual(seen, [2, 3, 4])
+            launched = calls()
+            self.assertEqual(len(launched), 6)
+            setup, work, audit = launched[:2], launched[2:4], launched[4:]
+
+            def checks(rows):
+                return sorted((r["queue"], r["start"]) for r in rows)
+
+            self.assertEqual(checks(setup), [("parcels", 0), ("returns", 0)])
+            self.assertEqual(checks(work), [("parcels", 4)] * 2)
+            self.assertEqual(checks(audit), [("parcels", 4), ("returns", 0)])
+
+            def inputs(row):
+                return sorted((queue, hour) for _, queue, hour in row["scans"])
+
+            for row in audit:
+                self.assertNotIn(inputs(row), [inputs(r) for r in setup + work])
+
     def test_routing_and_missing_response(self):
         case = shift.Case(2, "parcels", interrupt="returns", reroute=True, legacy=True)
         missed, _ = scripted(case, REED, '{"finish":"hold"}')
