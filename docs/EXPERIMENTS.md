@@ -491,6 +491,54 @@ original checkout to reproduce older studies. Keep their receipts unchanged.
   repeatedly, page beyond five results and request slices, for example
   `recall rollback --offset 5 --limit 8 --start 0 --chars 300`.
 
+### Controlled single-file handoffs with one reusable thread
+
+The opt-in Python API below runs a separate experiment from Native and paired
+leaderboards. Use an authorized model and a Codex app-server supporting isolated
+dynamic tools. The operator supplies the editable file and a read-only callback
+bound to one view. Keep the source snapshot, prompt, model, effort, callback,
+call budget and stopping rule fixed across comparisons. Never pass keys,
+verifier output, another view or unrestricted shell access to the solver.
+
+```python
+from session_solver import solve_edit
+
+samples = []
+submission = solve_edit(
+    model, instruction, path, source,
+    retrieve=read_authorized_view, calls=3,
+    record=lambda thread, usage: samples.append((thread, usage)),
+)
+```
+
+Use a fresh invocation per attempt. Omit retrieve for no history or supply
+only the approved fixed evidence in the instruction for a direct-evidence
+control. The callback receives an operation dictionary for locate, timeline,
+search or read-slice. Bind the scope, cutoff, page limits and permitted
+references in the provider. Treat arguments as untrusted. Never interpolate
+them into a shell command. Return a JSON-serializable receipt. Retain requests
+and actual replies privately with the trial identifier.
+
+The first turn sees the task. Later turns receive only the latest receipt and
+a budget reminder on the same ephemeral thread. The model decides whether it
+has enough evidence. A final edit ends retrieval immediately. No grading
+predicate or expected citation list controls stopping. Invalid actions fail
+the attempt. Pass the returned files and gate to the existing independent
+offline verifier. Never execute returned code on the host.
+
+Usage samples are cumulative. Take the final input plus output once. Cached
+tokens are part of input. Preserve failures and the last available samples.
+If a turn fails without a final usage event, mark cost incomplete even if an
+earlier sample exists. Report startup, provider and verification time separately.
+
+After verification, call `joint_diagnostics.diagnose_joint` with the original
+checks, integer reward, expected IDs, predeclared required distinguishing IDs
+and cited IDs bound to the same submission. Keep the original reward. Report
+code plus target, required ID coverage and exact auxiliary match separately.
+Unreviewed substitutions receive no credit. An ID alone cannot establish
+that the relevant text was visible. Check receipts separately. These fields
+do not establish the independent paired L1/L2 joint metric.
+
 ## Can a new engineer recover the end of a record?
 
 Run this optional diagnostic on a reviewed stateless submission before scheduling solvers. Two nonempty help responses can coexist with a tool that only shows prefixes. Read the module's help and choose its own arguments to inspect event 2, the release notebook. Provide one JSON array per invocation, without the executable. For a product with a `show` command, for example, run
