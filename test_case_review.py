@@ -111,6 +111,75 @@ class Worksheet(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "full clone"):
             review.published_versions([legacy])
 
+    @patch("audit_decisions.build_retriever.groups", lambda: [])
+    def test_old_evidence_is_visible_only_in_supplementary_probes(self):
+        from test_private_pack import example, write_history
+
+        # Isolate the pinned history from the moving checkout.
+        current = self.root / "current"
+        current.mkdir()
+        tasks = patch.object(bench, "TASKS", current)
+        tasks.start()
+        self.addCleanup(tasks.stop)
+        pack = self.root / "pack"
+        example(pack)
+        old = self.root / "tasks" / "old"
+        shutil.copytree(pack / "tasks/east", old)
+        write_history(old, ["bridge inspected span west", "bridge closed"])
+        meta = dict(family="old", query="bridge", cutoff=2)
+        bench.write(old / "task.json", meta)
+        # Its archived control is now the first event in the checkpoint.
+        gold = json.loads((old / "judgment.json").read_text())
+        gold.update(
+            span="inspected span west", control_text="bridge inspected span east"
+        )
+        bench.write(old / "judgment.json", gold)
+        head = self.commit()
+        ref = head + ":old"
+        with self.assertRaises(review.IncompatibleCase):
+            audit_decisions.audit_pack(pack, published=[ref])
+        with self.assertRaises(ValueError):
+            bench.load("old", root=self.root / "tasks")
+
+        # Unknown fields and broken evidence stay out of the supplement.
+        bench.write(old / "task.json", dict(meta, dimensions=[]))
+        wrong_fields = self.commit()
+        bench.write(old / "task.json", meta)
+        bench.write(old / "judgment.json", dict(gold, seq=3))
+        broken = self.commit()
+        report = audit_decisions.audit_pack(pack, tips=[broken])
+        info = report["published_history"]
+        self.assertEqual(
+            info["archived_evidence"], audit_decisions.reference_summary([ref])
+        )
+        gaps = sorted(h + ":old" for h in (head, wrong_fields, broken))
+        self.assertEqual(info["incompatible"], audit_decisions.reference_summary(gaps))
+        self.assertEqual(report["published_cases"]["count"], 1)
+        for stage in ("checkpoint", "final"):
+            data = report["stages"][stage]
+            self.assertEqual(data["published_text_or_control"]["complete"], 0)
+            self.assertEqual(data["with_archive_text_or_control"]["complete"], 1)
+            self.assertEqual(
+                data["with_archive_span_collapsed"]["complete"], int(stage == "final")
+            )
+        self.assertNotIn("inspected span", json.dumps(report))
+        self.assertNotIn(head, json.dumps(report))
+
+        # Repeated matches cannot be trimmed to the correct address.
+        p = pack / "tasks/west/judgment.json"
+        bench.write(
+            p,
+            dict(gold, span="inspected span west only", control_text="bridge waiting"),
+        )
+        write_history(
+            pack / "tasks/west",
+            ["bridge inspected span west only"] + ["bridge inspected span west"] * 6,
+        )
+        data = audit_decisions.audit_pack(pack, tips=[head])["stages"]["final"]
+        for key in ("with_archive_text_or_control", "with_archive_span_collapsed"):
+            self.assertEqual(data[key]["overflow"], 1)
+            self.assertEqual(data[key]["complete"], 0)
+
     def test_reader_inputs_follow_the_reviewed_commit(self):
         dest = self.root / "packets"
         case = self.sheet()["case"]
